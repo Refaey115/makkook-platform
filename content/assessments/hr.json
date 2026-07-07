@@ -1,0 +1,251 @@
+{
+  "role_key": "hr",
+  "language": "en",
+  "_note": "SAMPLE placeholder content — replace with authored items (spec §16.1).",
+  "sections": [
+    {
+      "section_id": "logic",
+      "title": "Logical Reasoning",
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "logic_1",
+          "type": "mcq",
+          "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely…",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lazzies",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "Razzies only",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "not Lazzies",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "none of these",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "logic_2",
+          "type": "mcq",
+          "prompt": "Which number continues the sequence 2, 4, 8, 16, …?",
+          "options": [
+            {
+              "id": "A",
+              "text": "32",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "24",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "20",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "18",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "numerical",
+      "title": "Numerical Reasoning",
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "num_1",
+          "type": "mcq",
+          "prompt": "A product costs 80 after a 20% discount. What was the original price?",
+          "options": [
+            {
+              "id": "A",
+              "text": "100",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "96",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "120",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "160",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "num_2",
+          "type": "mcq",
+          "prompt": "If a team completes 3 tasks in 2 hours, how many tasks in 8 hours at the same rate?",
+          "options": [
+            {
+              "id": "A",
+              "text": "12",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "6",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "10",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "16",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "role_knowledge",
+      "title": "Role Knowledge",
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "rk_1",
+          "type": "mcq",
+          "prompt": "An employee reports a policy concern informally. What should you do first?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Clarify the goal and constraints, then act on the highest-impact option",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "Do whatever is fastest",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "Escalate immediately without context",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "Wait and see",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "rk_2",
+          "type": "mcq",
+          "prompt": "Which best describes a strong approach to an ambiguous problem in this role?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Break it down, state assumptions, and validate early",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "Guess and move on",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "Avoid deciding",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "Only follow orders",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "communication",
+      "title": "Communication",
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "comm_1",
+          "type": "mcq",
+          "prompt": "You must deliver difficult news to a stakeholder. What is the best opening?",
+          "options": [
+            {
+              "id": "A",
+              "text": "State the situation plainly, then the impact and the plan",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "Bury it at the end",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "Blame others",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "Avoid specifics",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "comm_2",
+          "type": "mcq",
+          "prompt": "Which written update is most effective for a busy manager?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A short summary with the decision and next step up top",
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": "A long unstructured message",
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": "No update until asked",
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": "Only technical detail",
+              "score": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

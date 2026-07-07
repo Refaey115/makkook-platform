@@ -1,0 +1,23 @@
+# Per-role section weights + band thresholds (spec §5.1). Editable without a code
+# deploy. Weights within a role should sum to ~1.0. Section keys must match the
+# section_id values in content/assessments/{role}.json.
+
+bands: # composite 0-100 → band (spec §5.1). Mahmoud confirms thresholds (§16.8).
+  excellent: 85 # >= 85
+  strong: 70 # 70-84
+  meets_bar: 50 # 50-69
+  # < 50 → "Below bar"
+
+roles:
+  admin:
+    weights: { logic: 0.20, numerical: 0.20, role_knowledge: 0.30, communication: 0.30 }
+  ai_engineer:
+    weights: { logic: 0.35, numerical: 0.25, role_knowledge: 0.30, communication: 0.10 }
+  tech_lead:
+    weights: { logic: 0.30, numerical: 0.15, role_knowledge: 0.35, communication: 0.20 }
+  business_development:
+    weights: { logic: 0.15, numerical: 0.15, role_knowledge: 0.30, communication: 0.40 }
+  hr:
+    weights: { logic: 0.20, numerical: 0.10, role_knowledge: 0.35, communication: 0.35 }
+  cto:
+    weights: { logic: 0.25, numerical: 0.20, role_knowledge: 0.35, communication: 0.20 }

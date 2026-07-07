@@ -1,0 +1,6 @@
+# Feature flags (spec §12). Editable without a code deploy.
+features:
+  google_sso: true # show "Continue with Google" (also requires GOOGLE_* env vars)
+  password_login: true # show email + password login
+  shuffle_options: true # randomize option order per render (§4.5)
+  candidate_pdf: false # candidates never see scores (§4.2) — recruiter-only PDF

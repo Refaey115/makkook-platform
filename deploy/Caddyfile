@@ -1,0 +1,13 @@
+# Caddy reverse proxy for the Hetzner VM (spec §11.2) — automatic HTTPS.
+#
+#   1. Point your DNS A record (e.g. assessment.makkook.com) at the VM's IP.
+#   2. Install Caddy on the VM (https://caddyserver.com/docs/install).
+#   3. Copy this file to /etc/caddy/Caddyfile (replace the domain), then:
+#        sudo systemctl reload caddy
+#
+# Caddy obtains and renews the TLS certificate automatically.
+
+assessment.makkook.com {
+	reverse_proxy 127.0.0.1:3000
+	encode gzip
+}

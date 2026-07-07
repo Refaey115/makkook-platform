@@ -1,0 +1,149 @@
+// Makkook Hiring Assessment Platform — data model (spec §8).
+// Single-tenant (one company). Flat schema — no Organization/multi-tenancy.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Recruiters who may sign in. This table IS the allowlist (spec §3.2): an email
+/// can sign in (via password or Google) only if it has a row here.
+model RecruiterAllowlist {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  role         String    @default("recruiter") // 'admin' | 'recruiter' (§3.4)
+  addedByEmail String?
+  addedAt      DateTime  @default(now())
+  lastLoginAt  DateTime?
+  authMethod   String? // 'password' | 'google'
+}
+
+/// Candidate-selectable roles (spec §4.1). Seeded from config/roles.yaml; admins
+/// can toggle/add later.
+model Role {
+  key       String   @id // 'admin', 'ai_engineer', ...
+  label     String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  candidates Candidate[]
+}
+
+model Candidate {
+  id        String   @id @default(cuid())
+  fullName  String
+  email     String
+  phone     String?
+  roleKey   String
+  role      Role     @relation(fields: [roleKey], references: [key])
+  consent   Json // { acceptedAt, retentionMonths, ... }
+  createdAt DateTime @default(now())
+
+  sessions Session[]
+  reports  Report[]
+  notes    InterviewerNote[]
+  archived Boolean  @default(false)
+
+  @@index([roleKey])
+}
+
+model Session {
+  id             String    @id @default(cuid())
+  candidateId    String
+  candidate      Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  contentVersion String // hash of the assessment JSON at session start
+  status         String    @default("started") // 'started' | 'submitted' | 'abandoned'
+  startedAt      DateTime  @default(now())
+  submittedAt    DateTime?
+  // Server-authoritative: current section index + per-section server deadlines,
+  // shuffle seed, and telemetry (tab switches, focus loss, paste, answer changes).
+  telemetry      Json      @default("{}")
+  currentSection Int       @default(0)
+  responses      Response[]
+
+  @@index([candidateId])
+  @@index([status])
+}
+
+model Response {
+  id             String   @id @default(cuid())
+  sessionId      String
+  session        Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  itemId         String
+  sectionId      String
+  chosenOption   String
+  rawScore       Float // server-computed from the answer key (never trust client)
+  presentedAt    DateTime @default(now())
+  answeredAt     DateTime @default(now())
+  responseTimeMs Int      @default(0)
+
+  @@unique([sessionId, itemId])
+  @@index([sessionId])
+}
+
+model Report {
+  id               String   @id @default(cuid())
+  candidateId      String
+  candidate        Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  sessionId        String   @unique
+  sectionScores    Json // { logic: 91, numerical: 52, ... }
+  composite        Int
+  compositeBand    String
+  strengths        Json // [{ section, score, text }]
+  developmentAreas Json // [{ section, score, text }]
+  scoringVersion   String
+  configVersion    String
+  generatedAt      DateTime @default(now())
+  pdfUrl           String?
+
+  @@index([candidateId])
+}
+
+model InterviewerNote {
+  id             String    @id @default(cuid())
+  candidateId    String
+  candidate      Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  authorEmail    String
+  body           String    @db.Text
+  recommendation String? // 'proceed' | 'hold' | 'reject'
+  createdAt      DateTime  @default(now())
+
+  @@index([candidateId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  action     String
+  target     String?
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Interpretive report sentences keyed by (section, band) (spec §6). Editable by
+/// admins later; seeded with defaults.
+model StrengthTemplate {
+  id      String @id @default(cuid())
+  section String
+  band    String // 'Excellent' | 'Strong' | 'Meets bar' | 'Below bar'
+  text    String @db.Text
+
+  @@unique([section, band])
+}
+
+/// Login rate-limiting / lockout (spec §3.5): 5 failed attempts per email+IP =
+/// 15-minute lockout. DB-backed so it survives restarts.
+model LoginAttempt {
+  id          String    @id @default(cuid())
+  key         String    @unique // `${email}|${ip}`
+  count       Int       @default(0)
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
+}

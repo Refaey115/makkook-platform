@@ -1,0 +1,51 @@
+# Full stack for a Hetzner VM (spec §10, §11.2): the app + Postgres, one command.
+# Values come from .env.production (see .env.example). Front + back are one Next.js
+# service, so there is no separate API/CORS wiring to break.
+#
+#   docker compose --env-file .env.production up -d --build
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: makkook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-makkook}
+      POSTGRES_DB: makkook
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U makkook -d makkook"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://makkook:${POSTGRES_PASSWORD:-makkook}@db:5432/makkook
+      APP_BASE_URL: ${APP_BASE_URL}
+      NEXTAUTH_URL: ${APP_BASE_URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      AUTH_SECRET: ${NEXTAUTH_SECRET}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-7}
+      RECRUITER_PASSWORD_HASH: ${RECRUITER_PASSWORD_HASH}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      ENABLE_DEV_LOGIN: ${ENABLE_DEV_LOGIN:-false}
+      SEED_ON_START: ${SEED_ON_START:-false}
+      PUPPETEER_BASE_URL: http://127.0.0.1:3000
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

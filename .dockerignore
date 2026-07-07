@@ -1,0 +1,10 @@
+node_modules
+.next
+.pgdata
+.git
+.env
+.env.local
+.env.production
+shots
+npm-debug.log
+*.tsbuildinfo

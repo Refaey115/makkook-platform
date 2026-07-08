@@ -167,7 +167,7 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
               <div className="space-y-2">
                 {data.flags.map((f, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm">
-                    <span className="mt-1 rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: BAND_COLOR.Threshold }}>
+                    <span className="mt-0.5 shrink-0 rounded-md px-2 py-1 text-xs font-semibold leading-tight text-white" style={{ background: BAND_COLOR.Threshold }}>
                       {f.label}
                     </span>
                     <span style={{ color: "var(--muted)" }}>{f.detail}</span>

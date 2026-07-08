@@ -137,20 +137,62 @@ export async function loadReport(candidateId: string) {
     }));
   }
 
-  // ── Integrity flags (CPS spec §4) ───────────────────────────────────────────
+  // ── Integrity flags (CPS spec §4) — written in plain, HR-friendly language ──
+  // Human names for stage-sections: never expose ids like "admin_s1_st4".
+  const stageName = new Map<string, { long: string; short: string }>();
+  for (const section of assessment.sections) {
+    const n = section.scenario_id?.match(/-s(\d+)$/i)?.[1];
+    if (n && section.stage != null) {
+      stageName.set(section.section_id, {
+        long: `Scenario ${n}, Stage ${section.stage}${section.competency ? ` (${section.competency.en})` : ""}`,
+        short: `Scenario ${n} · Stage ${section.stage}`,
+      });
+    } else {
+      stageName.set(section.section_id, { long: section.title.en, short: section.title.en });
+    }
+  }
+  const nameOf = (id: string | number | undefined, form: "long" | "short") =>
+    (id != null && stageName.get(String(id))?.[form]) || "one of the sections";
+  /** "A, B, C (and K more)" — capped so lists stay readable. */
+  const listNames = (ids: (string | number | undefined)[], form: "long" | "short", cap = 3) => {
+    const names = ids.map((id) => nameOf(id, form));
+    return names.length <= cap
+      ? names.join(", ")
+      : `${names.slice(0, cap).join(", ")} (and ${names.length - cap} more)`;
+  };
+
   const flags: IntegrityFlag[] = [];
   const stages = tel.sections ?? [];
   const timeouts = stages.filter((s) => s.timeout);
   if (timeouts.length)
-    flags.push({ type: "timeout", label: `Timeout ×${timeouts.length}`, detail: `Sections not completed in time: ${timeouts.map((s) => s.section_id ?? s.index).join(", ")}` });
+    flags.push({
+      type: "timeout",
+      label: `Ran out of time ×${timeouts.length}`,
+      detail: `Did not finish in time on: ${listNames(timeouts.map((s) => s.section_id), "long")}.`,
+    });
   const pastes = stages.reduce((a, s) => a + (s.paste_events ?? 0), 0);
-  if (pastes > 0) flags.push({ type: "paste", label: `Paste events ×${pastes}`, detail: "Clipboard paste detected during the assessment." });
+  if (pastes > 0)
+    flags.push({
+      type: "paste",
+      label: `Pasted text ×${pastes}`,
+      detail: "Text was pasted into the test from outside — could indicate copied answers.",
+    });
   const tabStages = stages.filter((s) => (s.tab_switch_count ?? 0) > 2);
   if (tabStages.length)
-    flags.push({ type: "tab_switches", label: `Tab switching ×${tabStages.length}`, detail: `More than 2 tab switches in: ${tabStages.map((s) => s.section_id ?? s.index).join(", ")}` });
+    flags.push({
+      type: "tab_switches",
+      label: `Left the test window ×${tabStages.length}`,
+      detail: `Switched away from the test window several times during: ${listNames(tabStages.map((s) => s.section_id), "long")}.`,
+    });
   const fastTop = cpsItems.filter((i) => i.timeMs > 0 && i.timeMs < 8000 && i.score === i.maxScore && i.maxScore >= 3);
   if (fastTop.length)
-    flags.push({ type: "fast_top_pick", label: `Fast top-score picks ×${fastTop.length}`, detail: `Top-scoring option chosen in under 8s: ${fastTop.map((i) => i.sectionId).join(", ")}` });
+    flags.push({
+      type: "fast_top_pick",
+      label: `Very fast answers ×${fastTop.length}`,
+      detail:
+        `Chose the best answer in under 8 seconds on ${fastTop.length} of the ${cpsItems.length} scenario questions — ` +
+        `unusually fast for questions of this depth. Examples: ${listNames(fastTop.map((i) => i.sectionId), "short")}.`,
+    });
 
   // ── Big Five profile (not part of the composite) ────────────────────────────
   const b5Section = assessment.sections.find((s) => s.section_id === "big_five");

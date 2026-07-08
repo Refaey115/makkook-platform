@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { submitSection } from "@/app/candidate/actions";
-import type { PublicSection, PublicOption } from "@/lib/content";
+import type { PublicSection, PublicOption, LText } from "@/lib/content";
 
-// One section per screen (spec §4.4 "batch per screen"): fixed option order is
-// shuffled per render (§4.5); a server-authoritative deadline drives the display
-// countdown and an auto-submit; telemetry is captured for the recruiter.
+// One section per screen (§4.4): scenario intro (if any) stays visible, options
+// shuffle per render (§4.5), a server-authoritative deadline drives the display
+// countdown (red at 20s, CPS spec §2) and auto-submit, telemetry is captured,
+// and copy/select is deterred on prompts/options.
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -24,16 +25,18 @@ export function SectionRunner({
   totalSections,
   section,
   deadlineMs,
+  defaultLanguage,
 }: {
   sessionId: string;
   sectionIndex: number;
   totalSections: number;
   section: PublicSection;
   deadlineMs: number;
+  defaultLanguage: string;
 }) {
   const router = useRouter();
+  const [lang, setLang] = useState<"en" | "ar">(defaultLanguage === "ar" ? "ar" : "en");
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  // null until mounted — avoids an SSR/client hydration mismatch on the clock.
   const [remaining, setRemaining] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const shownAt = useRef(0);
@@ -41,8 +44,20 @@ export function SectionRunner({
   const telemetry = useRef({ tab_switch_count: 0, focus_loss_events: 0, paste_events: 0, answer_change_before_submit: 0 });
   const submittedRef = useRef(false);
 
-  // Option order: original on the server / first render (so hydration matches),
-  // then shuffled after mount (per render, §4.5) — no hydration mismatch.
+  const t = useCallback((lt: LText | undefined) => (lt ? (lang === "ar" ? lt.ar || lt.en : lt.en) : ""), [lang]);
+  const rtl = lang === "ar";
+
+  // Remember the language across sections of this session.
+  useEffect(() => {
+    const stored = window.sessionStorage.getItem("mk-lang");
+    if (stored === "ar" || stored === "en") setLang(stored);
+  }, []);
+  const switchLang = (l: "en" | "ar") => {
+    setLang(l);
+    window.sessionStorage.setItem("mk-lang", l);
+  };
+
+  // Option order: original on first render (hydration-safe), shuffled after mount.
   const [order, setOrder] = useState<Record<string, PublicOption[]>>(() =>
     Object.fromEntries(section.items.map((it) => [it.item_id, it.options])),
   );
@@ -65,7 +80,7 @@ export function SectionRunner({
           optionId: answers[it.item_id],
           responseTimeMs: Math.max(0, (answeredAt.current[it.item_id] ?? Date.now()) - shownAt.current),
         })),
-      telemetry: telemetry.current,
+      telemetry: { ...telemetry.current, language: lang },
     };
     try {
       const res = await submitSection(payload);
@@ -75,10 +90,9 @@ export function SectionRunner({
       submittedRef.current = false;
       setSubmitting(false);
     }
-  }, [answers, router, section.items, sectionIndex, sessionId]);
+  }, [answers, lang, router, section.items, sectionIndex, sessionId]);
 
-  // Countdown + auto-submit at 0 (deadline is server-authoritative, §4.4). Runs
-  // only on the client, so the clock never causes a hydration mismatch.
+  // Countdown + auto-submit at 0 (deadline is server-authoritative, §4.4).
   useEffect(() => {
     const tick = () => {
       const r = Math.max(0, Math.round((deadlineMs - Date.now()) / 1000));
@@ -90,11 +104,17 @@ export function SectionRunner({
     return () => clearInterval(id);
   }, [deadlineMs, doSubmit]);
 
-  // Telemetry capture (spec §4.4).
+  // Telemetry capture (§4.4).
   useEffect(() => {
-    const onVis = () => { if (document.visibilityState === "hidden") telemetry.current.tab_switch_count++; };
-    const onBlur = () => { telemetry.current.focus_loss_events++; };
-    const onPaste = () => { telemetry.current.paste_events++; };
+    const onVis = () => {
+      if (document.visibilityState === "hidden") telemetry.current.tab_switch_count++;
+    };
+    const onBlur = () => {
+      telemetry.current.focus_loss_events++;
+    };
+    const onPaste = () => {
+      telemetry.current.paste_events++;
+    };
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("blur", onBlur);
     window.addEventListener("paste", onPaste);
@@ -116,45 +136,83 @@ export function SectionRunner({
   const allAnswered = section.items.every((it) => answers[it.item_id]);
   const mm = remaining === null ? "--" : String(Math.floor(remaining / 60)).padStart(2, "0");
   const ss = remaining === null ? "--" : String(remaining % 60).padStart(2, "0");
-  const low = remaining !== null && remaining <= 30;
+  const low = remaining !== null && remaining <= 20; // red at 20s (CPS spec §2)
+  const preventCopy = (e: React.ClipboardEvent) => e.preventDefault();
 
   return (
-    <div>
-      <div className="mb-6 flex items-center justify-between">
+    <div dir={rtl ? "rtl" : "ltr"}>
+      <div className="mb-6 flex items-center justify-between gap-3">
         <div>
           <div className="text-sm" style={{ color: "var(--muted)" }}>
-            Section {sectionIndex + 1} of {totalSections}
+            {rtl ? `قسم ${sectionIndex + 1} من ${totalSections}` : `Section ${sectionIndex + 1} of ${totalSections}`}
+            {section.competency ? <> · {t(section.competency)}</> : null}
           </div>
-          <h1 className="text-xl font-semibold">{section.title}</h1>
+          <h1 className="text-xl font-semibold">{t(section.scenario_title) || t(section.title)}</h1>
         </div>
-        <div className="rounded-lg border px-3 py-1.5 font-mono text-lg tabular-nums" style={{ borderColor: low ? "#D0342C" : "var(--border)", color: low ? "#D0342C" : "var(--fg)" }}>
-          {mm}:{ss}
+        <div className="flex items-center gap-2">
+          <div className="flex overflow-hidden rounded-lg border text-xs" style={{ borderColor: "var(--border)" }}>
+            {(["en", "ar"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => switchLang(l)}
+                className="px-2.5 py-1.5 font-medium"
+                style={lang === l ? { background: "#DC5B2A", color: "#fff" } : { color: "var(--muted)" }}
+              >
+                {l === "en" ? "EN" : "ع"}
+              </button>
+            ))}
+          </div>
+          <div
+            className="rounded-lg border px-3 py-1.5 font-mono text-lg tabular-nums"
+            dir="ltr"
+            style={{ borderColor: low ? "#D0342C" : "var(--border)", color: low ? "#D0342C" : "var(--fg)" }}
+          >
+            {mm}:{ss}
+          </div>
         </div>
       </div>
 
+      {section.intro && (
+        <div
+          className="mb-4 select-none rounded-2xl border-2 p-4 text-sm leading-relaxed"
+          style={{ borderColor: "#F4BCA1", background: "#FDF3EE" }}
+          onCopy={preventCopy}
+        >
+          <div className="mb-1 text-xs font-bold uppercase tracking-wide" style={{ color: "#B8481F" }}>
+            {rtl ? "السيناريو" : "Scenario"}
+          </div>
+          {t(section.intro)}
+        </div>
+      )}
+
       <div className="space-y-4">
         {section.items.map((it, i) => (
-          <div key={it.item_id} className="rounded-2xl border p-5" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+          <div
+            key={it.item_id}
+            className="select-none rounded-2xl border p-5"
+            style={{ borderColor: "var(--border)", background: "var(--card)" }}
+            onCopy={preventCopy}
+          >
             <p className="mb-3 font-medium">
-              <span style={{ color: "var(--muted)" }}>{i + 1}. </span>
-              {it.prompt}
+              {section.items.length > 1 && <span style={{ color: "var(--muted)" }}>{i + 1}. </span>}
+              {t(it.prompt)}
             </p>
             <div className="grid gap-2">
-              {order[it.item_id].map((o) => {
+              {(order[it.item_id] ?? it.options).map((o) => {
                 const selected = answers[it.item_id] === o.id;
                 return (
                   <button
                     key={o.id}
                     type="button"
                     onClick={() => choose(it.item_id, o.id)}
-                    className="rounded-xl border px-4 py-3 text-left text-sm"
+                    className={`rounded-xl border px-4 py-3 text-sm ${rtl ? "text-right" : "text-left"}`}
                     style={{
                       borderColor: selected ? "#DC5B2A" : "var(--border)",
                       background: selected ? "#DC5B2A" : "transparent",
                       color: selected ? "#fff" : "var(--fg)",
                     }}
                   >
-                    {o.text}
+                    {t(o.text)}
                   </button>
                 );
               })}
@@ -163,16 +221,20 @@ export function SectionRunner({
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between">
+      <div className="mt-6 flex items-center justify-between gap-3">
         <span className="text-sm" style={{ color: "var(--muted)" }}>
-          You can&apos;t return to this section once submitted.
+          {rtl ? "لا يمكنك الرجوع لهذا القسم بعد الإرسال." : "You can't return to this section once submitted."}
         </span>
         <button
           onClick={() => void doSubmit()}
           disabled={submitting || !allAnswered}
           className="rounded-lg bg-brand px-6 py-2.5 font-medium text-white disabled:opacity-50"
         >
-          {submitting ? "Submitting…" : sectionIndex + 1 === totalSections ? "Finish" : "Next section"}
+          {submitting
+            ? rtl ? "جارٍ الإرسال…" : "Submitting…"
+            : sectionIndex + 1 === totalSections
+              ? rtl ? "إنهاء" : "Finish"
+              : rtl ? "القسم التالي" : "Next section"}
         </button>
       </div>
     </div>

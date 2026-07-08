@@ -10,8 +10,9 @@ describe("config layer (spec §5.1, §12)", () => {
 
   it("loads scoring config + a stable content-hash version", () => {
     const { config, configVersion } = loadScoringConfig();
-    expect(config.bands.excellent).toBe(85);
+    expect(config.bands.exceptional).toBe(80);
     expect(config.roles.ai_engineer.weights.logic).toBeGreaterThan(0);
+    expect(config.roles.admin.weights.role_specific).toBeGreaterThan(0);
     expect(configVersion).toMatch(/^cfg-[0-9a-f]{8}$/);
     clearConfigCache();
     expect(loadScoringConfig().configVersion).toBe(configVersion);
@@ -23,14 +24,14 @@ describe("config layer (spec §5.1, §12)", () => {
     expect(loadRolesSeed().length).toBe(6);
   });
 
-  it("editing a weight in YAML changes scoring + configVersion, no code deploy", () => {
+  it("editing a threshold in YAML changes scoring + configVersion, no code deploy", () => {
     const before = loadScoringConfig();
     const original = readFileSync(WEIGHTS, "utf8");
     try {
-      writeFileSync(WEIGHTS, original.replace("excellent: 85", "excellent: 90"), "utf8");
+      writeFileSync(WEIGHTS, original.replace("exceptional: 80", "exceptional: 85"), "utf8");
       clearConfigCache();
       const after = loadScoringConfig();
-      expect(after.config.bands.excellent).toBe(90);
+      expect(after.config.bands.exceptional).toBe(85);
       expect(after.configVersion).not.toBe(before.configVersion);
     } finally {
       writeFileSync(WEIGHTS, original, "utf8");

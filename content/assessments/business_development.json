@@ -1,63 +1,1721 @@
 {
   "role_key": "business_development",
-  "language": "en",
-  "_note": "SAMPLE placeholder content — replace with authored items (spec §16.1).",
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "default_language": "en",
   "sections": [
     {
-      "section_id": "logic",
-      "title": "Logical Reasoning",
+      "section_id": "big_five",
+      "title": {
+        "en": "Work Style",
+        "ar": "أسلوب العمل"
+      },
       "time_limit_seconds": 600,
+      "scored": false,
       "items": [
         {
-          "item_id": "logic_1",
-          "type": "mcq",
-          "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely…",
+          "item_id": "b5_o1",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Have a vivid imagination",
+            "ar": "عندي خيال واسع"
+          },
           "options": [
             {
               "id": "A",
-              "text": "Lazzies",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Razzies only",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o2",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Believe in the importance of art",
+            "ar": "مؤمن بأهمية الفن"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o3",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Experience my emotions intensely",
+            "ar": "بعيش مشاعري بعمق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o4",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer variety to routine",
+            "ar": "بفضّل التنوع على الروتين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o5",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer to stick with things that I know",
+            "ar": "بفضّل ألتزم بالحاجات اللي أعرفها"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c1",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Complete tasks successfully",
+            "ar": "بخلّص المهام بنجاح"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c2",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Like to tidy up",
+            "ar": "بحب الترتيب والتنظيم"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c3",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Keep my promises",
+            "ar": "بحافظ على وعودي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c4",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Work hard",
+            "ar": "بشتغل بجد"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c5",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Jump into things without thinking",
+            "ar": "بدخل في الحاجات من غير تفكير"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e1",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Make friends easily",
+            "ar": "بكوّن صداقات بسهولة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e2",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Love large parties",
+            "ar": "بحب التجمعات الكبيرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e3",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Take charge",
+            "ar": "بحب أمسك زمام المبادرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e4",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Am always busy",
+            "ar": "دايمًا مشغول ونشيط"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e5",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Avoid contacts with others",
+            "ar": "بتجنب التواصل مع الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a1",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Trust others",
+            "ar": "بثق في الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a2",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Love to help others",
+            "ar": "بحب أساعد غيري"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a3",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Sympathize with the homeless",
+            "ar": "بتعاطف مع المحتاجين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a4",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Believe that others have good intentions",
+            "ar": "بفترض حسن النية في الآخرين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a5",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Use others for my own ends",
+            "ar": "بستغل الآخرين لمصلحتي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n1",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Worry about things",
+            "ar": "بقلق من الحاجات"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n2",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Get angry easily",
+            "ar": "بتعصب بسرعة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n3",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Often feel blue",
+            "ar": "كتير بحس بالضيق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n4",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Find it difficult to approach others",
+            "ar": "بلاقي صعوبة في التقرب من الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n5",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Rarely overindulge",
+            "ar": "نادرًا ما أبالغ في أي حاجة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "logic",
+      "title": {
+        "en": "Logical Reasoning",
+        "ar": "التفكير المنطقي"
+      },
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "lg_01",
+          "type": "mcq",
+          "prompt": {
+            "en": "All team leads attend the weekly review. Some engineers are team leads. Which conclusion MUST be true?",
+            "ar": "كل الـ team leads بيحضروا المراجعة الأسبوعية. بعض المهندسين team leads. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Some engineers attend the weekly review",
+                "ar": "بعض المهندسين بيحضروا المراجعة الأسبوعية"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "All engineers attend the weekly review",
+                "ar": "كل المهندسين بيحضروا المراجعة الأسبوعية"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "not Lazzies",
+              "text": {
+                "en": "No engineer attends the weekly review",
+                "ar": "ولا مهندس بيحضر المراجعة الأسبوعية"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "none of these",
+              "text": {
+                "en": "Only engineers attend the weekly review",
+                "ar": "المهندسين بس اللي بيحضروا المراجعة"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "logic_2",
+          "item_id": "lg_02",
           "type": "mcq",
-          "prompt": "Which number continues the sequence 2, 4, 8, 16, …?",
+          "prompt": {
+            "en": "Which number continues the sequence: 3, 6, 12, 24, …?",
+            "ar": "إيه الرقم اللي يكمّل المتتالية: 3، 6، 12، 24، …؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "32",
+              "text": {
+                "en": "48",
+                "ar": "48"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "24",
+              "text": {
+                "en": "36",
+                "ar": "36"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "20",
+              "text": {
+                "en": "30",
+                "ar": "30"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "18",
+              "text": {
+                "en": "40",
+                "ar": "40"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which number continues the sequence: 2, 3, 5, 8, 12, …?",
+            "ar": "إيه الرقم اللي يكمّل المتتالية: 2، 3، 5، 8، 12، …؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "17",
+                "ar": "17"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "16",
+                "ar": "16"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "15",
+                "ar": "15"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "18",
+                "ar": "18"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which one does NOT belong: Circle, Triangle, Square, Cube?",
+            "ar": "مين اللي مالوش علاقة بالباقي: دايرة، مثلث، مربع، مكعب؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Cube — it is a 3D shape",
+                "ar": "المكعب — لأنه شكل مجسّم"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Circle — it has no corners",
+                "ar": "الدايرة — لأن ملهاش زوايا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Triangle — it has three sides",
+                "ar": "المثلث — لأن له ٣ أضلاع"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Square — it has equal sides",
+                "ar": "المربع — لأن أضلاعه متساوية"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "If FISH is written in a code as GJTI (each letter moves one step forward), how is BIRD written?",
+            "ar": "لو كلمة FISH بتتكتب بالشفرة GJTI (كل حرف بيتحرك خطوة لقدام)، إزاي تتكتب BIRD؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "CJSE",
+                "ar": "CJSE"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "CIRE",
+                "ar": "CIRE"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "BJSE",
+                "ar": "BJSE"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "CJRD",
+                "ar": "CJRD"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "Ali is taller than Omar. Omar is taller than Ziad. Who is the shortest?",
+            "ar": "علي أطول من عمر. وعمر أطول من زياد. مين الأقصر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ziad",
+                "ar": "زياد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Omar",
+                "ar": "عمر"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "All roses are flowers. No flower is made of metal. Which conclusion MUST be true?",
+            "ar": "كل الورد زهور. ولا زهرة معمولة من معدن. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "No rose is made of metal",
+                "ar": "ولا وردة معمولة من معدن"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Some roses are made of metal",
+                "ar": "بعض الورد معمول من معدن"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "All flowers are roses",
+                "ar": "كل الزهور ورد"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Metal things are sometimes flowers",
+                "ar": "الحاجات المعدنية ساعات بتكون زهور"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Doctor is to hospital as teacher is to…?",
+            "ar": "الدكتور بالنسبة للمستشفى زي المدرّس بالنسبة لـ…؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "School",
+                "ar": "المدرسة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Book",
+                "ar": "الكتاب"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Student",
+                "ar": "الطالب"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Lesson",
+                "ar": "الدرس"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "Four colleagues sit in a row. Ali sits between Dina and Sara. Dina is not next to Omar. Who sits next to Omar?",
+            "ar": "أربع زملاء قاعدين في صف. علي قاعد بين دينا وسارة. دينا مش جنب عمر. مين القاعد جنب عمر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sara",
+                "ar": "سارة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Dina",
+                "ar": "دينا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "If the day before yesterday was Thursday, what day will tomorrow be?",
+            "ar": "لو أول أمبارح كان الخميس، بكرة هيكون إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sunday",
+                "ar": "الأحد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Saturday",
+                "ar": "السبت"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Monday",
+                "ar": "الاتنين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Friday",
+                "ar": "الجمعة"
+              },
               "score": 0
             }
           ]
@@ -66,120 +1724,428 @@
     },
     {
       "section_id": "numerical",
-      "title": "Numerical Reasoning",
+      "title": {
+        "en": "Numerical Reasoning",
+        "ar": "التفكير العددي"
+      },
       "time_limit_seconds": 600,
       "items": [
         {
-          "item_id": "num_1",
+          "item_id": "nm_01",
           "type": "mcq",
-          "prompt": "A product costs 80 after a 20% discount. What was the original price?",
+          "prompt": {
+            "en": "What is 15% of 240?",
+            "ar": "كام 15% من 240؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "100",
+              "text": {
+                "en": "36",
+                "ar": "36"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "96",
+              "text": {
+                "en": "32",
+                "ar": "32"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "120",
+              "text": {
+                "en": "38",
+                "ar": "38"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "160",
+              "text": {
+                "en": "24",
+                "ar": "24"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "num_2",
+          "item_id": "nm_02",
           "type": "mcq",
-          "prompt": "If a team completes 3 tasks in 2 hours, how many tasks in 8 hours at the same rate?",
+          "prompt": {
+            "en": "A laptop costs 3,600 after a 25% discount. What was the original price?",
+            "ar": "لابتوب بقى سعره 3,600 بعد خصم 25%. كان سعره الأصلي كام؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "12",
+              "text": {
+                "en": "4,800",
+                "ar": "4,800"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "6",
+              "text": {
+                "en": "4,500",
+                "ar": "4,500"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "10",
+              "text": {
+                "en": "4,200",
+                "ar": "4,200"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "16",
-              "score": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "section_id": "role_knowledge",
-      "title": "Role Knowledge",
-      "time_limit_seconds": 600,
-      "items": [
-        {
-          "item_id": "rk_1",
-          "type": "mcq",
-          "prompt": "A prospect goes quiet after a strong first call. What is the best next step?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Clarify the goal and constraints, then act on the highest-impact option",
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": "Do whatever is fastest",
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": "Escalate immediately without context",
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": "Wait and see",
+              "text": {
+                "en": "5,000",
+                "ar": "5,000"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "rk_2",
+          "item_id": "nm_03",
           "type": "mcq",
-          "prompt": "Which best describes a strong approach to an ambiguous problem in this role?",
+          "prompt": {
+            "en": "A budget of 45,000 is split 3:2 between marketing and operations. How much does operations get?",
+            "ar": "ميزانية 45,000 متقسمة 3:2 بين التسويق والعمليات. العمليات هتاخد كام؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "Break it down, state assumptions, and validate early",
+              "text": {
+                "en": "18,000",
+                "ar": "18,000"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Guess and move on",
+              "text": {
+                "en": "27,000",
+                "ar": "27,000"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "Avoid deciding",
+              "text": {
+                "en": "22,500",
+                "ar": "22,500"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Only follow orders",
+              "text": {
+                "en": "15,000",
+                "ar": "15,000"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "6 workers finish a job in 12 days. At the same rate, how many days would 9 workers need?",
+            "ar": "6 عمال بيخلّصوا شغلانة في 12 يوم. بنفس المعدل، 9 عمال هيخلّصوها في كام يوم؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "8",
+                "ar": "8"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "9",
+                "ar": "9"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "10",
+                "ar": "10"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "6",
+                "ar": "6"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "The average of four numbers is 25. Three of them are 20, 30, and 22. What is the fourth?",
+            "ar": "متوسط أربع أرقام هو 25. تلاتة منهم 20 و30 و22. الرقم الرابع كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "28",
+                "ar": "28"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "25",
+                "ar": "25"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "30",
+                "ar": "30"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "26",
+                "ar": "26"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "An item costs 80 to buy and sells for 100. What is the gross margin as a percentage of the selling price?",
+            "ar": "منتج بيتشرى بـ 80 ويتباع بـ 100. الهامش الإجمالي كنسبة من سعر البيع كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "20%",
+                "ar": "20%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "25%",
+                "ar": "25%"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "80%",
+                "ar": "80%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "15%",
+                "ar": "15%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "Revenue grew from 200,000 to 260,000. What is the growth percentage?",
+            "ar": "الإيراد زاد من 200,000 لـ 260,000. نسبة النمو كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "30%",
+                "ar": "30%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "26%",
+                "ar": "26%"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "60%",
+                "ar": "60%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "23%",
+                "ar": "23%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Fixed costs are 30,000 per month and each unit contributes 150. How many units are needed to break even?",
+            "ar": "التكاليف الثابتة 30,000 شهريًا وكل وحدة بتساهم بـ 150. محتاجين كام وحدة عشان نوصل لنقطة التعادل؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "200",
+                "ar": "200"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "150",
+                "ar": "150"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "300",
+                "ar": "300"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "20",
+                "ar": "20"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "A price increases by 10% and then decreases by 10%. What is the net change?",
+            "ar": "سعر زاد 10% وبعدين قل 10%. صافي التغيير إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "1% decrease",
+                "ar": "نقص 1%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "No change",
+                "ar": "مفيش تغيير"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "1% increase",
+                "ar": "زيادة 1%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "2% decrease",
+                "ar": "نقص 2%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "A pack of 12 units costs 90. Buying single units costs 9 each. How much do you save per unit by buying the pack?",
+            "ar": "كرتونة فيها 12 وحدة بـ 90. الوحدة لوحدها بـ 9. بتوفر كام في الوحدة لما تشتري الكرتونة؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "1.50",
+                "ar": "1.50"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "0.75",
+                "ar": "0.75"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "2.00",
+                "ar": "2.00"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "1.00",
+                "ar": "1.00"
+              },
               "score": 0
             }
           ]
@@ -188,60 +2154,2337 @@
     },
     {
       "section_id": "communication",
-      "title": "Communication",
-      "time_limit_seconds": 600,
+      "title": {
+        "en": "Communication",
+        "ar": "التواصل"
+      },
+      "time_limit_seconds": 480,
       "items": [
         {
-          "item_id": "comm_1",
+          "item_id": "cm_01",
           "type": "mcq",
-          "prompt": "You must deliver difficult news to a stakeholder. What is the best opening?",
+          "prompt": {
+            "en": "You need the CEO's approval on a contract by Thursday. Which email subject line is best?",
+            "ar": "محتاج موافقة الـ CEO على عقد قبل الخميس. إيه أفضل عنوان للإيميل؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "State the situation plainly, then the impact and the plan",
+              "text": {
+                "en": "Approval needed by Thu: Vendor contract (2-min read)",
+                "ar": "مطلوب موافقة قبل الخميس: عقد المورد (قراءة دقيقتين)"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Bury it at the end",
+              "text": {
+                "en": "Quick question",
+                "ar": "سؤال سريع"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "Blame others",
+              "text": {
+                "en": "Contract",
+                "ar": "العقد"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Avoid specifics",
+              "text": {
+                "en": "URGENT!!! PLEASE READ",
+                "ar": "عاجل جدًا!!! أرجو القراءة"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "comm_2",
+          "item_id": "cm_02",
           "type": "mcq",
-          "prompt": "Which written update is most effective for a busy manager?",
+          "prompt": {
+            "en": "You must tell a client their delivery will slip by a week. What is the best opening?",
+            "ar": "لازم تبلّغ عميل إن التسليم هيتأخر أسبوع. إيه أفضل افتتاحية؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "A short summary with the decision and next step up top",
+              "text": {
+                "en": "State the delay plainly, its impact, and your recovery plan",
+                "ar": "قول التأخير بوضوح وتأثيره وخطة المعالجة"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "A long unstructured message",
+              "text": {
+                "en": "Start with unrelated good news to soften the mood",
+                "ar": "ابدأ بأخبار كويسة ملهاش علاقة لتلطيف الجو"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "No update until asked",
+              "text": {
+                "en": "Blame the supplier before explaining anything",
+                "ar": "احمّل المورد المسؤولية قبل أي شرح"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Only technical detail",
+              "text": {
+                "en": "Mention the delay briefly at the very end",
+                "ar": "اذكر التأخير بسرعة في آخر الرسالة"
+              },
               "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "A long email thread has gone in circles. What is the most effective next message?",
+            "ar": "سلسلة إيميلات طويلة لفّت في دواير من غير نتيجة. إيه أفضل رسالة جاية؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Summarize the decisions so far, list open points, and propose next steps with owners",
+                "ar": "لخّص القرارات، واذكر النقاط المفتوحة، واقترح خطوات جاية بمسؤولين محددين"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Reply to every point in every previous email",
+                "ar": "رد على كل نقطة في كل إيميل سابق"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Start a brand-new thread with the same content",
+                "ar": "افتح سلسلة جديدة بنفس المحتوى"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Stop replying until someone else concludes",
+                "ar": "بطّل رد لحد ما حد تاني يلخص"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "In a meeting, a colleague clearly misunderstood your point. What do you do?",
+            "ar": "في اجتماع، زميل فهم كلامك غلط بشكل واضح. تعمل إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Restate the point briefly in different words with a concrete example",
+                "ar": "أعد صياغة النقطة باختصار بكلمات مختلفة مع مثال عملي"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Repeat the same sentence louder",
+                "ar": "كرر نفس الجملة بصوت أعلى"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Let it go and correct the record later by email",
+                "ar": "سيبها وصحّح الموضوع بعدين في إيميل"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Tell them they didn't understand and move on",
+                "ar": "قولهم إنهم مش فاهمين وكمّل"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're writing to a very busy executive. Where should your main request go?",
+            "ar": "بتكتب لمدير تنفيذي مشغول جدًا. طلبك الأساسي يتحط فين؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "In the first line — bottom line up front, details after",
+                "ar": "في أول سطر — الخلاصة الأول والتفاصيل بعدها"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "At the end after full background",
+                "ar": "في الآخر بعد الخلفية الكاملة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "In an attachment",
+                "ar": "في ملف مرفق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Spread throughout the message",
+                "ar": "موزّع على طول الرسالة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "You receive an ambiguous request from your manager. What is the best move?",
+            "ar": "وصلك طلب مش واضح من مديرك. إيه أفضل تصرف؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ask one or two targeted clarifying questions before starting",
+                "ar": "اسأل سؤال أو اتنين محددين للتوضيح قبل ما تبدأ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Guess the intent and deliver something",
+                "ar": "خمّن المقصود وسلّم أي حاجة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Wait — they will probably clarify later",
+                "ar": "استنى — غالبًا هيوضحوا بعدين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Forward it to a colleague to interpret",
+                "ar": "حوّله لزميل يفسره"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "A junior teammate asks for feedback on a weak draft. What's the most useful feedback style?",
+            "ar": "زميل junior طلب رأيك في مسودة ضعيفة. إيه أفضل أسلوب للملاحظات؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Start with what works, then give specific, actionable fixes",
+                "ar": "ابدأ بالنقط الكويسة، وبعدين ملاحظات محددة قابلة للتنفيذ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Rewrite it yourself and send it back silently",
+                "ar": "اكتبها بنفسك وابعتها من غير كلام"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Say it needs work and leave it at that",
+                "ar": "قول إنها محتاجة شغل وخلاص"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "List every flaw in detail with no positives",
+                "ar": "اذكر كل العيوب بالتفصيل من غير أي إيجابيات"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "You strongly disagree with a decision announced in a public team channel. What do you do first?",
+            "ar": "معترض بشدة على قرار اتعلن في قناة عامة للفريق. تعمل إيه الأول؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Raise it privately with the decision-maker, then share the outcome if needed",
+                "ar": "اتكلم مع صاحب القرار على انفراد، وبعدين شارك النتيجة لو محتاج"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Post a detailed public rebuttal immediately",
+                "ar": "انشر رد مفصّل علني فورًا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Stay silent and comply while frustrated",
+                "ar": "اسكت ونفّذ وأنت متضايق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Rally colleagues privately against the decision",
+                "ar": "حشّد الزملاء سرًا ضد القرار"
+              },
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s1_st1",
+      "title": {
+        "en": "deal_qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S1",
+      "scenario_title": {
+        "en": "Scenario One — The Big Suspicious Deal",
+        "ar": "السيناريو الأول — الصفقة الكبيرة المشبوهة"
+      },
+      "intro": {
+        "en": "A lead arrives from a large Saudi industrial group: their digital transformation manager is very excited about your production-optimization platform, says \"the budget exists\", and wants a quote within 3 days. Meanwhile your pipeline holds two smaller Egyptian clients who have reached final contracting stage, and there's an industry conference this week you've been invited to speak at.",
+        "ar": "وصلك lead من مجموعة صناعية كبيرة في السعودية: مدير التحول الرقمي متحمس جداً لمنصة تحسين الإنتاج، بيقول \"الميزانية موجودة\" وعايز عرض سعر خلال ٣ أيام. في نفس الوقت عندك في الـ pipeline عميلين مصريين أصغر بكتير لكن وصلوا لمرحلة التعاقد النهائي، وفيه مؤتمر مهم الأسبوع ده اتدعيت تتكلم فيه."
+      },
+      "competency": {
+        "en": "Deal Qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s1_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Before preparing the quote for the Saudi client, which question MUST you answer first?",
+            "ar": "قبل ما تجهز عرض السعر للعميل السعودي، إيه أهم سؤال لازم تجاوب عليه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Who is the real decision-maker and how does the budget actually move — is the DT manager a sponsor or just an enthusiast?",
+                "ar": "مين صاحب القرار الفعلي والميزانية بتتصرف منين — هل مدير التحول الرقمي sponsor ولا مجرد متحمس؟"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Enthusiasm without decision power = a fake deal",
+                "ar": "الحماس بلا سلطة قرار = صفقة وهمية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Who are the competitors they're talking to?",
+                "ar": "مين المنافسين اللي بيكلموهم؟"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A legitimate question, but not the first",
+                "ar": "مشروع لكن مش الأول"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "How do I prepare the strongest possible quote in 3 days?",
+                "ar": "إزاي أجهز أقوى عرض تقني ممكن في ٣ أيام؟"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Effort on an unqualified lead — the artificial deadline is itself a red flag",
+                "ar": "مجهود على lead غير مؤهل — الـ deadline المصطنع red flag"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "What discount size closes the deal fast?",
+                "ar": "إيه حجم الخصم اللي ممكن يقفل الصفقة بسرعة؟"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Negotiating with yourself before the deal is qualified",
+                "ar": "تفاوض مع النفس قبل تأهيل الصفقة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s1_st2",
+      "title": {
+        "en": "pipeline_prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S1",
+      "scenario_title": {
+        "en": "Scenario One — The Big Suspicious Deal",
+        "ar": "السيناريو الأول — الصفقة الكبيرة المشبوهة"
+      },
+      "intro": {
+        "en": "A lead arrives from a large Saudi industrial group: their digital transformation manager is very excited about your production-optimization platform, says \"the budget exists\", and wants a quote within 3 days. Meanwhile your pipeline holds two smaller Egyptian clients who have reached final contracting stage, and there's an industry conference this week you've been invited to speak at.",
+        "ar": "وصلك lead من مجموعة صناعية كبيرة في السعودية: مدير التحول الرقمي متحمس جداً لمنصة تحسين الإنتاج، بيقول \"الميزانية موجودة\" وعايز عرض سعر خلال ٣ أيام. في نفس الوقت عندك في الـ pipeline عميلين مصريين أصغر بكتير لكن وصلوا لمرحلة التعاقد النهائي، وفيه مؤتمر مهم الأسبوع ده اتدعيت تتكلم فيه."
+      },
+      "competency": {
+        "en": "Pipeline Prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s1_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "This week's time won't cover everything. Your ordering?",
+            "ar": "وقتك الأسبوع ده مش هيكفي كل حاجة. ترتيبك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Close the two Egyptian clients first (closest to revenue), send the Saudi lead a discovery call to qualify instead of a rushed quote, and attend the conference only if it doesn't hit the first two",
+                "ar": "أقفل العميلين المصريين الأول (أقرب للإيراد)، أبعت للسعودي discovery call لتأهيل الصفقة بدل عرض متسرع، وأحضر المؤتمر لو مش هيأثر على القفل"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Nearest revenue first + qualify before investing time",
+                "ar": "Revenue الأقرب + تأهيل قبل استثمار وقت"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Postpone the conference and split time between the Saudi and Egyptian deals",
+                "ar": "أأجل المؤتمر وأقسم الوقت بين السعودي والمصريين"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Partially sound, but the Saudi lead is still unqualified",
+                "ar": "منطقي جزئياً لكن السعودي لسه غير مؤهل"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Focus all the time on the Saudi deal — it's the biggest",
+                "ar": "أركز كل الوقت على السعودي — الصفقة الأكبر"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "An unqualified deal just consumed your week",
+                "ar": "صفقة غير مؤهلة أكلت الأسبوع"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Split my time equally across the three",
+                "ar": "أوزع وقتي بالتساوي على التلاتة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Splitting equally is not a strategy",
+                "ar": "التساوي مش استراتيجية"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s1_st3",
+      "title": {
+        "en": "discovery_needs",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S1",
+      "scenario_title": {
+        "en": "Scenario One — The Big Suspicious Deal",
+        "ar": "السيناريو الأول — الصفقة الكبيرة المشبوهة"
+      },
+      "intro": {
+        "en": "A lead arrives from a large Saudi industrial group: their digital transformation manager is very excited about your production-optimization platform, says \"the budget exists\", and wants a quote within 3 days. Meanwhile your pipeline holds two smaller Egyptian clients who have reached final contracting stage, and there's an industry conference this week you've been invited to speak at.",
+        "ar": "وصلك lead من مجموعة صناعية كبيرة في السعودية: مدير التحول الرقمي متحمس جداً لمنصة تحسين الإنتاج، بيقول \"الميزانية موجودة\" وعايز عرض سعر خلال ٣ أيام. في نفس الوقت عندك في الـ pipeline عميلين مصريين أصغر بكتير لكن وصلوا لمرحلة التعاقد النهائي، وفيه مؤتمر مهم الأسبوع ده اتدعيت تتكلم فيه."
+      },
+      "competency": {
+        "en": "Discovery & Needs Analysis",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s1_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "On the discovery call it emerges: the factory loses money from unplanned downtime, but the DT manager has concluded they need \"an AI chatbot so operators can ask about faults\". Your take?",
+            "ar": "في الـ discovery call اتضح: المصنع بيخسر من downtime غير مخطط، لكن مدير التحول الرقمي مصمم إن اللي محتاجينه \"AI chatbot للمشغلين يسألوه عن الأعطال\". رأيك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Use his language: the chatbot could be an interface, but steer the discussion to the real problem — cutting downtime with smarter maintenance scheduling — and propose a workshop with the operations team",
+                "ar": "أستخدم لغته: الـ chatbot ممكن يكون واجهة، لكن أوجه النقاش للمشكلة الأصلية — تقليل الـ downtime بجدولة صيانة وإنتاج أذكى، وأقترح workshop مع فريق التشغيل"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Reframes to the real problem without breaking the champion",
+                "ar": "إعادة توجيه للمشكلة الحقيقية بلا كسر الـ champion"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Sell him both: the chatbot plus an optimization module",
+                "ar": "أبيعه الاتنين: chatbot + منظومة تحسين"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A middle path that inflates scope and postpones the real conversation",
+                "ar": "وسط بيضخم النطاق ويأجل المواجهة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Tell him frankly the chatbot won't solve anything and the idea is superficial",
+                "ar": "أقوله بصراحة إن الـ chatbot مش هيحل حاجة ودي فكرة سطحية"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Right content, catastrophic delivery",
+                "ar": "محتوى صح، توصيل كارثي"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Agree to the chatbot — the client wants it",
+                "ar": "أوافق على الـ chatbot — العميل عايز كده"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Selling what doesn't solve the problem = churn",
+                "ar": "بيع لا يحل المشكلة = churn"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s1_st4",
+      "title": {
+        "en": "objection_handling",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S1",
+      "scenario_title": {
+        "en": "Scenario One — The Big Suspicious Deal",
+        "ar": "السيناريو الأول — الصفقة الكبيرة المشبوهة"
+      },
+      "intro": {
+        "en": "A lead arrives from a large Saudi industrial group: their digital transformation manager is very excited about your production-optimization platform, says \"the budget exists\", and wants a quote within 3 days. Meanwhile your pipeline holds two smaller Egyptian clients who have reached final contracting stage, and there's an industry conference this week you've been invited to speak at.",
+        "ar": "وصلك lead من مجموعة صناعية كبيرة في السعودية: مدير التحول الرقمي متحمس جداً لمنصة تحسين الإنتاج، بيقول \"الميزانية موجودة\" وعايز عرض سعر خلال ٣ أيام. في نفس الوقت عندك في الـ pipeline عميلين مصريين أصغر بكتير لكن وصلوا لمرحلة التعاقد النهائي، وفيه مؤتمر مهم الأسبوع ده اتدعيت تتكلم فيه."
+      },
+      "competency": {
+        "en": "Objection Handling (CFO)",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s1_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The CFO joins the final meeting and says: \"A big global company offered us a lower price, and you're a small company — why should I take the risk with you?\"",
+            "ar": "الـ CFO دخل الاجتماع النهائي وقال: \"جالنا عرض من شركة عالمية كبيرة بنص سعركم، وانتم شركة صغيرة — ليه أخاطر معاكم؟\""
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ask first what exactly the other offer covers, then anchor on outcomes: specialized delivery, speed, direct access to our team — and propose a limited first phase to prove the value",
+                "ar": "أسأل الأول العرض التاني بيغطي إيه بالظبط، وبعدين أقارن على النتيجة: التنفيذ المتخصص، السرعة، والوصول المباشر لفريقنا — وأعرض مرحلة أولى محدودة تثبت القيمة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Examine the comparison + value-vs-price battle + de-risk via a pilot",
+                "ar": "فحص المقارنة + معركة قيمة مش سعر + de-risking بـ pilot"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Say big companies send juniors and their projects fail",
+                "ar": "أقوله الشركات الكبيرة بتبعت juniors والمشاريع بتفشل"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Attacking the competitor burns credibility",
+                "ar": "مهاجمة المنافس تقلل المصداقية"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ask for time and go back to management",
+                "ar": "أطلب مهلة وأرجع للإدارة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "The decision moment passed — this objection was predictable",
+                "ar": "لحظة القرار ضاعت — اعتراض متوقع"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Lower the price to compete",
+                "ar": "أنزل السعر عشان أنافس"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Caving to an unverified anchor",
+                "ar": "استسلام لـ anchor غير متحقق منه"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s2_st1",
+      "title": {
+        "en": "account_management",
+        "ar": "إدارة الحسابات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The At-Risk Account and the Expansion",
+        "ar": "السيناريو الثاني — الحساب المتعثر والتوسع"
+      },
+      "intro": {
+        "en": "A current client (a retail chain) renews in two months. Actual platform usage dropped 40% over the last 3 months, and your champion there resigned two weeks ago. At the same time, your management needs to announce Gulf expansion and asked you for a Bahrain market-entry plan.",
+        "ar": "عميل حالي (سلسلة ريتيل) عقده السنوي بينتهي بعد شهرين. الاستخدام الفعلي للمنصة انخفض ٤٠٪ آخر ٣ شهور، والـ champion بتاعك جوه الشركة استقال من أسبوعين. في نفس الوقت الإدارة عندك محتاجة تعمل توسع في الخليج وطلبت منك خطة دخول للسوق البحريني."
+      },
+      "competency": {
+        "en": "Account Management (At-Risk Renewal)",
+        "ar": "إدارة الحسابات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s2_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "What is your first move with the retail client?",
+            "ar": "أول تحرك مع عميل الريتيل؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Request a business review meeting with senior management now: present the achieved ROI in their numbers, document why usage dropped, and build a relationship with a new champion before renewal season",
+                "ar": "أطلب اجتماع business review مع الإدارة الأعلى فوراً: أعرض ROI المتحقق بأرقامهم، أفهم سبب انخفاض الاستخدام، وأبني علاقة مع champion جديد قبل موسم التجديد"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Proactive: value story + diagnosis + rebuilding the champion",
+                "ar": "استباقي: قيمة + تشخيص + إعادة بناء champion"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Contact the resigned champion to learn what happened inside",
+                "ar": "أتواصل مع الـ champion المستقيل أعرف منه إيه اللي حصل"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A smart information source, but not a substitute for direct action",
+                "ar": "مصدر معلومات ذكي لكن مش بديل التحرك المباشر"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Send a satisfaction-survey follow-up email",
+                "ar": "أبعت إيميل متابعة ودي للفريق أسأل عن رضاهم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Weak against three loud risk signals",
+                "ar": "ضعيف مقابل ٣ إشارات خطر قائمة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Wait until close to renewal and offer a discounted price",
+                "ar": "أستنى قرب التجديد وأقدم عرض سعر مخفض"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "A discount doesn't fix a usage problem",
+                "ar": "خصم لا يحل مشكلة استخدام منخفض"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s2_st2",
+      "title": {
+        "en": "adoption_value",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The At-Risk Account and the Expansion",
+        "ar": "السيناريو الثاني — الحساب المتعثر والتوسع"
+      },
+      "intro": {
+        "en": "A current client (a retail chain) renews in two months. Actual platform usage dropped 40% over the last 3 months, and your champion there resigned two weeks ago. At the same time, your management needs to announce Gulf expansion and asked you for a Bahrain market-entry plan.",
+        "ar": "عميل حالي (سلسلة ريتيل) عقده السنوي بينتهي بعد شهرين. الاستخدام الفعلي للمنصة انخفض ٤٠٪ آخر ٣ شهور، والـ champion بتاعك جوه الشركة استقال من أسبوعين. في نفس الوقت الإدارة عندك محتاجة تعمل توسع في الخليج وطلبت منك خطة دخول للسوق البحريني."
+      },
+      "competency": {
+        "en": "Adoption Resistance & Value Realization",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s2_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "You discover usage dropped because the new operations manager moved the team back to Excel \"because he's used to it\". Your move?",
+            "ar": "اكتشفت إن الاستخدام انخفض لأن مدير العمليات الجديد رجّع الفرق تشتغل بـ Excel \"لأنه متعود عليه\". تصرفك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Meet him on his own ground: acknowledge what Excel gives him, arrange focused training that ties the platform to his personal KPIs — and make his success the success story",
+                "ar": "أقابله على أرضه: أفهم إيه اللي بيريحه في Excel، وأرتب جلسة تدريب مركزة تربط المنصة بـ KPIs بتاعته شخصياً — وأخلي نجاحه هو قصة النجاح"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Personal resistance dissolves via personal benefit",
+                "ar": "المقاومة الشخصية تتحل بمصلحة شخصية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Ask your product team to add an Excel-export feature",
+                "ar": "أطلب من فريقنا التقني يضيف ميزة تصدير لـ Excel"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Practical, but entrenches the Excel retreat",
+                "ar": "عملي لكن يرسّخ الرجوع للـ Excel"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Escalate to his manager that the team isn't using the platform",
+                "ar": "أصعّد لمديره إن فريقه مش بيستخدم المنصة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "You won the point and lost the real decision-maker",
+                "ar": "كسبت النقطة وخسرت صاحب القرار اليومي"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Treat it as their internal problem, not yours",
+                "ar": "أعتبرها مشكلة داخلية عندهم مش شغلي"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Low usage = no renewal = very much your problem",
+                "ar": "انخفاض الاستخدام = عدم تجديد = شغلك"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s2_st3",
+      "title": {
+        "en": "market_entry",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The At-Risk Account and the Expansion",
+        "ar": "السيناريو الثاني — الحساب المتعثر والتوسع"
+      },
+      "intro": {
+        "en": "A current client (a retail chain) renews in two months. Actual platform usage dropped 40% over the last 3 months, and your champion there resigned two weeks ago. At the same time, your management needs to announce Gulf expansion and asked you for a Bahrain market-entry plan.",
+        "ar": "عميل حالي (سلسلة ريتيل) عقده السنوي بينتهي بعد شهرين. الاستخدام الفعلي للمنصة انخفض ٤٠٪ آخر ٣ شهور، والـ champion بتاعك جوه الشركة استقال من أسبوعين. في نفس الوقت الإدارة عندك محتاجة تعمل توسع في الخليج وطلبت منك خطة دخول للسوق البحريني."
+      },
+      "competency": {
+        "en": "Market Entry Strategy (Bahrain)",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s2_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The Bahrain entry plan — which path do you start with?",
+            "ar": "خطة دخول البحرين — أقوى مسار للبدء؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Start with named accounts and relationships: 5–10 targeted accounts in sectors where we hold references (industry/logistics), work through a local partner or chamber of commerce, and approach with our Egyptian references",
+                "ar": "أبدأ بالكيان القائم والعلاقات: ٥-١٠ حسابات مستهدفة بالاسم في قطاعات عندنا فيها مراجع (صناعة/لوجستيات)، وأشتغل عبر شريك محلي أو غرفة تجارة للوصول بمراجعنا المصرية"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Named accounts + provable references + local access",
+                "ar": "Named accounts + مراجع قابلة للنقل + وصول محلي"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Attend Bahrain's biggest tech exhibition and gauge reactions",
+                "ar": "أحضر أكبر معرض تقني في البحرين وأشوف ردود الفعل"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A data point, not a plan",
+                "ar": "نقطة بيانات، مش خطة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Open an office and hire a local sales team immediately",
+                "ar": "أفتح مكتب وأعين فريق مبيعات محلي فوراً"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Fixed cost before any proven demand",
+                "ar": "تكلفة ثابتة قبل إثبات demand"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "A paid ads + SEO campaign for the Bahraini market",
+                "ar": "حملة إعلانات ممولة وSEO للسوق البحريني"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Enterprise deals don't come from ads",
+                "ar": "Enterprise deals لا تأتي من إعلانات"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s2_st4",
+      "title": {
+        "en": "forecasting",
+        "ar": "التوقعات والالتزام"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The At-Risk Account and the Expansion",
+        "ar": "السيناريو الثاني — الحساب المتعثر والتوسع"
+      },
+      "intro": {
+        "en": "A current client (a retail chain) renews in two months. Actual platform usage dropped 40% over the last 3 months, and your champion there resigned two weeks ago. At the same time, your management needs to announce Gulf expansion and asked you for a Bahrain market-entry plan.",
+        "ar": "عميل حالي (سلسلة ريتيل) عقده السنوي بينتهي بعد شهرين. الاستخدام الفعلي للمنصة انخفض ٤٠٪ آخر ٣ شهور، والـ champion بتاعك جوه الشركة استقال من أسبوعين. في نفس الوقت الإدارة عندك محتاجة تعمل توسع في الخليج وطلبت منك خطة دخول للسوق البحريني."
+      },
+      "competency": {
+        "en": "Forecasting & Commitment",
+        "ar": "التوقعات والالتزام"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s2_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Management asks: \"What can we commit to investors about Bahrain in year one?\" Your answer?",
+            "ar": "الإدارة سألتك: \"إيه اللي نقدر نلتزم بيه للمستثمرين عن البحرين في أول سنة؟\" — إجابتك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Commit to staged indicators: qualified meetings, signed pilots, and one referenceable paying client — clarify that year-one revenue is modest by the nature of the sales cycle, and give a range built on the actual pipeline",
+                "ar": "ألتزم بمؤشرات مراحل: اجتماعات مؤهلة، pilots موقعة، وعميل مرجعي واحد مدفوع — وأوضح إن revenue السنة الأولى متواضع بطبيعة دورة البيع، وأدي range مبني على الـ pipeline الفعلي"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Verifiable indicators + candor + a range",
+                "ar": "مؤشرات قابلة للتحكم + صراحة + range"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Give the average numbers of similar companies in the region",
+                "ar": "أعطي متوسط أرقام شركات مشابهة في المنطقة"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A reasonable reference, but blurry and detached from our capacity",
+                "ar": "مرجعية معقولة لكن مضللة بلا ربط بقدرتنا"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refuse to give any numbers because the market is new",
+                "ar": "أرفض إعطاء أي أرقام لأن السوق جديد"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Over-caution erodes confidence",
+                "ar": "حذر مبالغ يضعف الثقة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Give an ambitious sales number to excite the investors",
+                "ar": "أعطيهم رقم مبيعات طموح يحمّس المستثمرين"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "A number without a basis = a debt on the company",
+                "ar": "رقم بلا أساس = سيف على الشركة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s3_st1",
+      "title": {
+        "en": "Deal Qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Free Pilot Trap",
+        "ar": "السيناريو الثالث — فخ البايلوت المجاني"
+      },
+      "intro": {
+        "en": "A well-known logistics company asks for a 3-month free pilot 'to evaluate before purchasing', involving real integration work from your side. Your team can only run one pilot at a time; a smaller paying client also wants a paid proof-of-concept this quarter. The logistics contact is a mid-level innovation officer.",
+        "ar": "شركة لوجستيات معروفة طلبت بايلوت مجاني 3 شهور \"للتقييم قبل الشراء\"، وفيه شغل تكامل حقيقي من فريقك. فريقك يقدر يشغّل بايلوت واحد بس في نفس الوقت؛ وعميل أصغر دافع عايز POC مدفوع نفس الربع. جهة الاتصال في شركة اللوجستيات موظف ابتكار في منتصف السلم الإداري."
+      },
+      "competency": {
+        "en": "Deal Qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s3_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Before agreeing to any free pilot, what do you need to establish?",
+            "ar": "قبل الموافقة على أي بايلوت مجاني، لازم تتأكد من إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Exit criteria and sponsorship: who signs the purchase if the pilot succeeds, what measurable success looks like, and a pre-agreed commercial path — otherwise it's free consulting",
+                "ar": "معايير الخروج والرعاية: مين بيوقّع الشراء لو البايلوت نجح، وإيه النجاح القابل للقياس، ومسار تجاري متفق عليه مسبقًا — غير كده فهو استشارة مجانية"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Pilot-to-purchase must be pre-wired",
+                "ar": "البايلوت لازم يكون موصول بالشراء مسبقًا"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "How much the integration will cost your team",
+                "ar": "تكلفة التكامل على فريقك"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Necessary but secondary to sponsorship",
+                "ar": "مهم لكنه تالي للرعاية"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Whether the logo is worth it for marketing",
+                "ar": "هل اللوجو يستاهل تسويقيًا"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Logo-chasing is how pilots die",
+                "ar": "الجري ورا اللوجو بيقتل البايلوتات"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "How fast you can start to show flexibility",
+                "ar": "أسرع بداية ممكنة لإظهار المرونة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Speed into an unqualified pilot",
+                "ar": "سرعة نحو بايلوت غير مؤهل"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s3_st2",
+      "title": {
+        "en": "Pipeline Prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Free Pilot Trap",
+        "ar": "السيناريو الثالث — فخ البايلوت المجاني"
+      },
+      "intro": {
+        "en": "A well-known logistics company asks for a 3-month free pilot 'to evaluate before purchasing', involving real integration work from your side. Your team can only run one pilot at a time; a smaller paying client also wants a paid proof-of-concept this quarter. The logistics contact is a mid-level innovation officer.",
+        "ar": "شركة لوجستيات معروفة طلبت بايلوت مجاني 3 شهور \"للتقييم قبل الشراء\"، وفيه شغل تكامل حقيقي من فريقك. فريقك يقدر يشغّل بايلوت واحد بس في نفس الوقت؛ وعميل أصغر دافع عايز POC مدفوع نفس الربع. جهة الاتصال في شركة اللوجستيات موظف ابتكار في منتصف السلم الإداري."
+      },
+      "competency": {
+        "en": "Pipeline Prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s3_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "One pilot slot, two candidates: the free big-logo pilot vs the smaller paid POC. You…",
+            "ar": "مكان واحد للبايلوت وقدامك اتنين: المجاني بتاع اللوجو الكبير ولا الـ POC المدفوع الأصغر. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Run the paid POC now (committed buyer, revenue, reference), and give the logistics company a scoped paid-pilot offer with clear success criteria — if they're serious, they'll engage",
+                "ar": "أشغّل الـ POC المدفوع دلوقتي (مشترٍ ملتزم وإيراد ومرجع)، وأقدّم لشركة اللوجستيات عرض بايلوت مدفوع محدود بمعايير نجاح — لو جادين هيتجاوبوا"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Payment is the strongest qualification signal",
+                "ar": "الدفع أقوى إشارة جدية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Run the free pilot — the big logo unlocks the market",
+                "ar": "أشغّل المجاني — اللوجو الكبير بيفتح السوق"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Maybe, but at the cost of real revenue",
+                "ar": "ممكن، لكن على حساب إيراد حقيقي"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Try to run both with a stretched team",
+                "ar": "أحاول أشغّل الاتنين بفريق مشدود"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Two mediocre pilots < one great one",
+                "ar": "بايلوتين نص نص أسوأ من واحد ممتاز"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Delay both until next quarter to decide calmly",
+                "ar": "أأجل الاتنين للربع الجاي عشان أقرر بهدوء"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Deciding slowly loses both",
+                "ar": "التأجيل بيخسر الاتنين"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s3_st3",
+      "title": {
+        "en": "Discovery & Needs Analysis",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Free Pilot Trap",
+        "ar": "السيناريو الثالث — فخ البايلوت المجاني"
+      },
+      "intro": {
+        "en": "A well-known logistics company asks for a 3-month free pilot 'to evaluate before purchasing', involving real integration work from your side. Your team can only run one pilot at a time; a smaller paying client also wants a paid proof-of-concept this quarter. The logistics contact is a mid-level innovation officer.",
+        "ar": "شركة لوجستيات معروفة طلبت بايلوت مجاني 3 شهور \"للتقييم قبل الشراء\"، وفيه شغل تكامل حقيقي من فريقك. فريقك يقدر يشغّل بايلوت واحد بس في نفس الوقت؛ وعميل أصغر دافع عايز POC مدفوع نفس الربع. جهة الاتصال في شركة اللوجستيات موظف ابتكار في منتصف السلم الإداري."
+      },
+      "competency": {
+        "en": "Discovery & Needs Analysis",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s3_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "In discovery, the innovation officer can't name a metric the pilot should move. What do you do?",
+            "ar": "في الاستكشاف، موظف الابتكار مش قادر يسمّي مقياس واحد المفروض البايلوت يحركه. تعمل إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Facilitate: ask what leadership complains about most, translate it into 2–3 measurable outcomes, and validate them with the operations owner before any pilot",
+                "ar": "أسهّل الوصول: أسأل إيه أكتر حاجة الإدارة بتشتكي منها، وأترجمها لـ 2–3 نتائج قابلة للقياس، وأتحقق منها مع مسؤول التشغيل قبل أي بايلوت"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "No metric, no pilot — help them find it",
+                "ar": "مفيش مقياس مفيش بايلوت — ساعدهم يلاقوه"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Propose your standard KPIs from other clients",
+                "ar": "أقترح KPIs القياسية من عملاء تانيين"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "A starting point, but unvalidated locally",
+                "ar": "بداية لكن غير متحقق منها محليًا"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Proceed anyway — metrics can come later",
+                "ar": "أكمل عادي — المقاييس تيجي بعدين"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Unmeasurable pilots never convert",
+                "ar": "بايلوت بلا قياس لا يتحول لصفقة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "End the conversation — he's not a serious buyer",
+                "ar": "أنهي الحوار — ده مش مشترٍ جاد"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "He may still open the door; guide, don't dump",
+                "ar": "ممكن يفتح الباب؛ وجّهه بدل ما ترميه"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s3_st4",
+      "title": {
+        "en": "Objection Handling",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Free Pilot Trap",
+        "ar": "السيناريو الثالث — فخ البايلوت المجاني"
+      },
+      "intro": {
+        "en": "A well-known logistics company asks for a 3-month free pilot 'to evaluate before purchasing', involving real integration work from your side. Your team can only run one pilot at a time; a smaller paying client also wants a paid proof-of-concept this quarter. The logistics contact is a mid-level innovation officer.",
+        "ar": "شركة لوجستيات معروفة طلبت بايلوت مجاني 3 شهور \"للتقييم قبل الشراء\"، وفيه شغل تكامل حقيقي من فريقك. فريقك يقدر يشغّل بايلوت واحد بس في نفس الوقت؛ وعميل أصغر دافع عايز POC مدفوع نفس الربع. جهة الاتصال في شركة اللوجستيات موظف ابتكار في منتصف السلم الإداري."
+      },
+      "competency": {
+        "en": "Objection Handling",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s3_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "'Your competitor offered the pilot completely free. Why should we pay you?'",
+            "ar": "\"منافسكم عرض البايلوت ببلاش خالص. ليه ندفعلكم؟\""
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Reframe: a paid pilot buys committed resources, an executive review cadence, and contractual success criteria — free pilots get free attention; then hold the line on structure while flexing on size",
+                "ar": "أعيد التأطير: البايلوت المدفوع بيشتري موارد ملتزمة وإيقاع مراجعة تنفيذي ومعايير نجاح تعاقدية — المجاني بياخد اهتمام مجاني؛ وأثبت على الهيكل مع مرونة في الحجم"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Sell the commitment, not the hours",
+                "ar": "بيع الالتزام لا الساعات"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Match the competitor: free, to stay in the race",
+                "ar": "أساوي المنافس: ببلاش عشان نفضل في السباق"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Race to the bottom",
+                "ar": "سباق نحو القاع"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Warn them the competitor's free pilot will fail",
+                "ar": "أحذرهم إن بايلوت المنافس المجاني هيفشل"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Attacking competitors reads as fear",
+                "ar": "مهاجمة المنافس تُقرأ خوفًا"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Offer 50% off the pilot as a compromise",
+                "ar": "أقدّم خصم 50% على البايلوت كحل وسط"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Preserves paid principle, discounts too fast",
+                "ar": "يحافظ على مبدأ الدفع لكن الخصم متسرع"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s4_st1",
+      "title": {
+        "en": "Partner/Account Management",
+        "ar": "إدارة الحسابات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Sleeping Channel Partner",
+        "ar": "السيناريو الرابع — الشريك النايم"
+      },
+      "intro": {
+        "en": "Eight months ago you signed a reseller partner in the UAE with exclusivity for 12 months. They've delivered one small deal and sat on six inbound leads you forwarded. Their CEO is personally close to your CEO. A direct enterprise prospect from Dubai just contacted you asking to buy without the partner.",
+        "ar": "من 8 شهور وقّعتوا مع شريك إعادة بيع في الإمارات بحصرية 12 شهر. جاب صفقة واحدة صغيرة وركن على 6 leads واردة حوّلتها له. رئيسه التنفيذي قريب شخصيًا من رئيسك التنفيذي. ودلوقتي عميل enterprise مباشر من دبي اتواصل معاك عايز يشتري من غير الشريك."
+      },
+      "competency": {
+        "en": "Partner/Account Management",
+        "ar": "إدارة الحسابات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s4_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Your first structural move with the partner?",
+            "ar": "أول تحرك هيكلي مع الشريك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A formal QBR with data: lead-by-lead disposition, pipeline commitments per quarter, and agreed consequences (loss of exclusivity) if targets are missed — documented",
+                "ar": "مراجعة أعمال ربع سنوية رسمية بالبيانات: مصير كل lead، والتزامات pipeline لكل ربع، وعواقب متفق عليها (فقدان الحصرية) عند الإخفاق — موثقة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Performance conversation with teeth",
+                "ar": "حوار أداء بعواقب حقيقية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Ask your CEO to raise it casually with their CEO",
+                "ar": "أطلب من رئيسك يفتحها ودّيًا مع رئيسهم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Relationship channel before the data channel",
+                "ar": "قناة العلاقات قبل قناة البيانات"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Quietly stop forwarding new leads to them",
+                "ar": "أبطّل أحوّلهم leads جديدة في صمت"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Silent breach of your own deal",
+                "ar": "إخلال صامت باتفاقك أنت"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Terminate the partnership for non-performance now",
+                "ar": "أنهي الشراكة فورًا لعدم الأداء"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Check the contract and politics first",
+                "ar": "راجع العقد والسياسة الأول"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s4_st2",
+      "title": {
+        "en": "Partner Enablement & Value",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Sleeping Channel Partner",
+        "ar": "السيناريو الرابع — الشريك النايم"
+      },
+      "intro": {
+        "en": "Eight months ago you signed a reseller partner in the UAE with exclusivity for 12 months. They've delivered one small deal and sat on six inbound leads you forwarded. Their CEO is personally close to your CEO. A direct enterprise prospect from Dubai just contacted you asking to buy without the partner.",
+        "ar": "من 8 شهور وقّعتوا مع شريك إعادة بيع في الإمارات بحصرية 12 شهر. جاب صفقة واحدة صغيرة وركن على 6 leads واردة حوّلتها له. رئيسه التنفيذي قريب شخصيًا من رئيسك التنفيذي. ودلوقتي عميل enterprise مباشر من دبي اتواصل معاك عايز يشتري من غير الشريك."
+      },
+      "competency": {
+        "en": "Partner Enablement & Value",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s4_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Digging in, the partner's salespeople don't understand your product enough to pitch it. You…",
+            "ar": "بالبحث، مندوبي الشريك مش فاهمين المنتج كفاية يبيعوه. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Run enablement tied to money: certification training, co-selling on the next two deals, ready-made pitch assets — and make partner margin conditional on certified reps",
+                "ar": "أعمل تمكين مربوط بالفلوس: تدريب معتمد، وبيع مشترك في أول صفقتين، ومواد بيع جاهزة — وهامش الشريك مشروط بمندوبين معتمدين"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Enable + incentivize, not just train",
+                "ar": "تمكين وتحفيز مش تدريب وبس"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Send them the product documentation again",
+                "ar": "أبعتلهم وثائق المنتج تاني"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Documents don't sell",
+                "ar": "الوثائق مش بتبيع"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Sell directly yourself in the UAE from now on",
+                "ar": "أبيع مباشرة بنفسي في الإمارات من دلوقتي"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "May violate exclusivity; fixes nothing",
+                "ar": "قد يخالف الحصرية ولا يصلح شيئًا"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Offer a one-off webinar for their team",
+                "ar": "أعمل ويبينار واحد لفريقهم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "One touch doesn't build capability",
+                "ar": "لمسة واحدة لا تبني قدرة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s4_st3",
+      "title": {
+        "en": "Market Entry Strategy",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Sleeping Channel Partner",
+        "ar": "السيناريو الرابع — الشريك النايم"
+      },
+      "intro": {
+        "en": "Eight months ago you signed a reseller partner in the UAE with exclusivity for 12 months. They've delivered one small deal and sat on six inbound leads you forwarded. Their CEO is personally close to your CEO. A direct enterprise prospect from Dubai just contacted you asking to buy without the partner.",
+        "ar": "من 8 شهور وقّعتوا مع شريك إعادة بيع في الإمارات بحصرية 12 شهر. جاب صفقة واحدة صغيرة وركن على 6 leads واردة حوّلتها له. رئيسه التنفيذي قريب شخصيًا من رئيسك التنفيذي. ودلوقتي عميل enterprise مباشر من دبي اتواصل معاك عايز يشتري من غير الشريك."
+      },
+      "competency": {
+        "en": "Market Entry Strategy",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s4_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The direct Dubai enterprise prospect wants to buy without the partner. Under exclusivity, you…",
+            "ar": "عميل دبي المباشر عايز يشتري من غير الشريك. في ظل الحصرية، أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Check the exclusivity terms, then structure it inside the agreement: you lead the deal with the partner in a defined fulfillment role — protecting the relationship AND the revenue",
+                "ar": "أراجع بنود الحصرية، وبعدين أهيكل الصفقة داخل الاتفاق: أنا أقود الصفقة والشريك في دور تنفيذ محدد — حماية للعلاقة والإيراد معًا"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Deal inside the contract, not around it",
+                "ar": "صفقة داخل العقد لا حوله"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Take the deal directly and quietly",
+                "ar": "آخد الصفقة مباشرة وفي هدوء"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Contract breach with a friendly CEO watching",
+                "ar": "خرق عقد ورئيسهم قريب من رئيسك"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Hand the lead to the sleeping partner as-is",
+                "ar": "أسلّم الـ lead للشريك النايم زي ما هو"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Feeding a proven bottleneck",
+                "ar": "تغذية عنق زجاجة مثبت"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Ask the client to wait until exclusivity expires",
+                "ar": "أطلب من العميل يستنى انتهاء الحصرية"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Clients don't wait four months",
+                "ar": "العملاء لا ينتظرون 4 شهور"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s4_st4",
+      "title": {
+        "en": "Forecasting & Commitment",
+        "ar": "التوقعات والالتزام"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Sleeping Channel Partner",
+        "ar": "السيناريو الرابع — الشريك النايم"
+      },
+      "intro": {
+        "en": "Eight months ago you signed a reseller partner in the UAE with exclusivity for 12 months. They've delivered one small deal and sat on six inbound leads you forwarded. Their CEO is personally close to your CEO. A direct enterprise prospect from Dubai just contacted you asking to buy without the partner.",
+        "ar": "من 8 شهور وقّعتوا مع شريك إعادة بيع في الإمارات بحصرية 12 شهر. جاب صفقة واحدة صغيرة وركن على 6 leads واردة حوّلتها له. رئيسه التنفيذي قريب شخصيًا من رئيسك التنفيذي. ودلوقتي عميل enterprise مباشر من دبي اتواصل معاك عايز يشتري من غير الشريك."
+      },
+      "competency": {
+        "en": "Forecasting & Commitment",
+        "ar": "التوقعات والالتزام"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s4_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Your CEO asks whether to renew the partner's exclusivity in 4 months. Your recommendation?",
+            "ar": "رئيسك بيسأل: نجدد حصرية الشريك بعد 4 شهور؟ توصيتك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Make it conditional and data-driven: renewal only if the agreed QBR targets are hit; otherwise convert to non-exclusive — and present the lead-disposition data, not opinions",
+                "ar": "أخليها مشروطة وقائمة على البيانات: التجديد فقط لو أهداف المراجعة الربع سنوية اتحققت؛ وإلا نحوّل لغير حصري — وأعرض بيانات مصير الـ leads مش آراء"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Contracts follow evidence",
+                "ar": "العقود تتبع الدليل"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Renew — the CEOs' relationship matters more",
+                "ar": "نجدد — علاقة الرؤساء أهم"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Friendship as a business model",
+                "ar": "الصداقة كنموذج عمل"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Don't renew, regardless of the next 4 months",
+                "ar": "منجددش مهما حصل في الـ 4 شهور"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Pre-judging ignores possible recovery",
+                "ar": "حكم مسبق يتجاهل احتمال التحسن"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Defer the decision to the partner's plans",
+                "ar": "أسيب القرار على خطط الشريك"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Plans aren't performance",
+                "ar": "الخطط مش أداء"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s5_st1",
+      "title": {
+        "en": "Deal Qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S5",
+      "scenario_title": {
+        "en": "Scenario Five — The Rigged RFP",
+        "ar": "السيناريو الخامس — المناقصة المفصّلة"
+      },
+      "intro": {
+        "en": "A government-affiliated company issues an RFP that fits your platform — but three requirements read as copied from a competitor's brochure, the timeline is 10 days, and the evaluation weights price at 60%. Your team estimates 80 hours to respond properly. Procurement refuses calls and accepts only written questions.",
+        "ar": "شركة تابعة لجهة حكومية طرحت مناقصة مناسبة لمنصتك — لكن 3 اشتراطات شكلها منقول من بروشور منافس، والمهلة 10 أيام، وتقييم السعر وزنه 60%. فريقك قدّر الرد المحترم بـ 80 ساعة شغل. والمشتريات رافضة المكالمات وبتقبل أسئلة مكتوبة فقط."
+      },
+      "competency": {
+        "en": "Deal Qualification",
+        "ar": "تأهيل الصفقات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s5_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Bid or no-bid — what drives the decision?",
+            "ar": "نشارك ولا لأ — إيه اللي يحسم القرار؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Test winnability: submit written questions probing the copied requirements; if they won't budge or clarify, it's likely wired — no-bid and save the 80 hours",
+                "ar": "أختبر قابلية الفوز: أقدّم أسئلة مكتوبة تفحص الاشتراطات المنقولة؛ لو مفيش تعديل أو توضيح فهي غالبًا مفصّلة — ننسحب ونوفر الـ 80 ساعة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Qualify the RFP itself before investing",
+                "ar": "أهّل المناقصة نفسها قبل الاستثمار"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Bid anyway — government logos open doors",
+                "ar": "نشارك في كل الأحوال — اللوجو الحكومي بيفتح أبواب"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "80 hours to be column fodder",
+                "ar": "80 ساعة عشان تكون رقم في المقارنة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "No-bid immediately — it smells rigged",
+                "ar": "ننسحب فورًا — ريحتها مفصّلة"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Probably right, but test before walking",
+                "ar": "غالبًا صح لكن اختبر قبل الانسحاب"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Bid at a loss-making price to win at 60% weight",
+                "ar": "نسعّر بخسارة عشان نكسب وزن الـ 60%"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Winning unprofitably is losing",
+                "ar": "الفوز الخاسر خسارة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s5_st2",
+      "title": {
+        "en": "Pipeline Prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S5",
+      "scenario_title": {
+        "en": "Scenario Five — The Rigged RFP",
+        "ar": "السيناريو الخامس — المناقصة المفصّلة"
+      },
+      "intro": {
+        "en": "A government-affiliated company issues an RFP that fits your platform — but three requirements read as copied from a competitor's brochure, the timeline is 10 days, and the evaluation weights price at 60%. Your team estimates 80 hours to respond properly. Procurement refuses calls and accepts only written questions.",
+        "ar": "شركة تابعة لجهة حكومية طرحت مناقصة مناسبة لمنصتك — لكن 3 اشتراطات شكلها منقول من بروشور منافس، والمهلة 10 أيام، وتقييم السعر وزنه 60%. فريقك قدّر الرد المحترم بـ 80 ساعة شغل. والمشتريات رافضة المكالمات وبتقبل أسئلة مكتوبة فقط."
+      },
+      "competency": {
+        "en": "Pipeline Prioritization",
+        "ar": "ترتيب أولويات الـ pipeline"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s5_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "If you bid, the 80 hours comes out of active deals. How do you decide?",
+            "ar": "لو شاركتوا، الـ 80 ساعة هتيجي من صفقات نشطة. تقرر إزاي؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Expected value: probability-weight the RFP against the revenue at risk in current deals; only bid if EV clearly wins, and cap the response effort with reusable content",
+                "ar": "بالقيمة المتوقعة: أوزن احتمالية المناقصة مقابل الإيراد المهدد في الصفقات الحالية؛ نشارك فقط لو القيمة المتوقعة كاسبة بوضوح، مع سقف مجهود ومحتوى قابل لإعادة الاستخدام"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "EV math beats excitement",
+                "ar": "حساب القيمة المتوقعة يغلب الحماس"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Pull the whole team onto the RFP for 10 days",
+                "ar": "أسحب الفريق كله على المناقصة 10 أيام"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Current customers fund the company",
+                "ar": "العملاء الحاليون هم اللي بيموّلوا الشركة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Respond with a thin, templated proposal",
+                "ar": "أرد بعرض شكلي من قوالب جاهزة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Reputation cost with a government body",
+                "ar": "تكلفة سمعة مع جهة حكومية"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Outsource the RFP writing to a freelancer",
+                "ar": "أسند كتابة المناقصة لمستقل خارجي"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Domain knowledge doesn't outsource in 10 days",
+                "ar": "المعرفة بالمنتج لا تُسند في 10 أيام"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s5_st3",
+      "title": {
+        "en": "Discovery & Needs Analysis",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S5",
+      "scenario_title": {
+        "en": "Scenario Five — The Rigged RFP",
+        "ar": "السيناريو الخامس — المناقصة المفصّلة"
+      },
+      "intro": {
+        "en": "A government-affiliated company issues an RFP that fits your platform — but three requirements read as copied from a competitor's brochure, the timeline is 10 days, and the evaluation weights price at 60%. Your team estimates 80 hours to respond properly. Procurement refuses calls and accepts only written questions.",
+        "ar": "شركة تابعة لجهة حكومية طرحت مناقصة مناسبة لمنصتك — لكن 3 اشتراطات شكلها منقول من بروشور منافس، والمهلة 10 أيام، وتقييم السعر وزنه 60%. فريقك قدّر الرد المحترم بـ 80 ساعة شغل. والمشتريات رافضة المكالمات وبتقبل أسئلة مكتوبة فقط."
+      },
+      "competency": {
+        "en": "Discovery & Needs Analysis",
+        "ar": "الاستكشاف وتحليل الاحتياج"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s5_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Written questions only. Which single question yields the most signal?",
+            "ar": "أسئلة مكتوبة فقط. إيه أكتر سؤال واحد يجيب معلومة حاسمة؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "'Would the buyer accept functionally equivalent approaches to requirements 4/7/9, evaluated on outcomes?' — the answer reveals whether the spec is negotiable or wired",
+                "ar": "\"هل تقبل الجهة حلولًا مكافئة وظيفيًا للاشتراطات 4/7/9 على أساس النتائج؟\" — الرد بيكشف هل الكراسة قابلة للنقاش ولا مفصّلة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "One question, maximum signal",
+                "ar": "سؤال واحد بأقصى معلومة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "'Can the deadline be extended two weeks?'",
+                "ar": "\"هل يمكن مد المهلة أسبوعين؟\""
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Useful but doesn't test the wiring",
+                "ar": "مفيد لكنه لا يختبر التفصيل"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "'What budget is allocated to this project?'",
+                "ar": "\"إيه الميزانية المخصصة للمشروع؟\""
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Rarely answered in public RFPs",
+                "ar": "نادرًا ما يُجاب في المناقصات"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "'Which competitors are participating?'",
+                "ar": "\"مين المنافسين المشاركين؟\""
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Will never be answered",
+                "ar": "مش هيتجاوب أبدًا"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s5_st4",
+      "title": {
+        "en": "Objection Handling",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S5",
+      "scenario_title": {
+        "en": "Scenario Five — The Rigged RFP",
+        "ar": "السيناريو الخامس — المناقصة المفصّلة"
+      },
+      "intro": {
+        "en": "A government-affiliated company issues an RFP that fits your platform — but three requirements read as copied from a competitor's brochure, the timeline is 10 days, and the evaluation weights price at 60%. Your team estimates 80 hours to respond properly. Procurement refuses calls and accepts only written questions.",
+        "ar": "شركة تابعة لجهة حكومية طرحت مناقصة مناسبة لمنصتك — لكن 3 اشتراطات شكلها منقول من بروشور منافس، والمهلة 10 أيام، وتقييم السعر وزنه 60%. فريقك قدّر الرد المحترم بـ 80 ساعة شغل. والمشتريات رافضة المكالمات وبتقبل أسئلة مكتوبة فقط."
+      },
+      "competency": {
+        "en": "Objection Handling",
+        "ar": "التعامل مع الاعتراضات"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s5_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "You reach the final round. Procurement demands a 30% discount 'to match budget'. You…",
+            "ar": "وصلتوا للمرحلة النهائية. المشتريات طلبت خصم 30% \"عشان الميزانية\". أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Trade, don't give: reduce scope (phases, fewer sites, shorter SLA) to meet their number, or hold price with added payment-term flexibility — a naked 30% resets your price floor forever",
+                "ar": "أقايض ولا أمنح: تقليل النطاق (مراحل، مواقع أقل، SLA أقصر) للوصول لرقمهم، أو تثبيت السعر بمرونة في شروط السداد — خصم 30% مجاني بيكسر أرضية سعرك للأبد"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Concessions must buy something",
+                "ar": "التنازل لازم يشتري مقابل"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Give 30% — government references are priceless",
+                "ar": "أمنح الـ 30% — المرجع الحكومي لا يقدر بثمن"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Priceless things shouldn't cost 30%",
+                "ar": "اللي لا يقدر بثمن مش المفروض يكلف 30%"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Walk away on principle",
+                "ar": "أنسحب من حيث المبدأ"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Trading was still possible",
+                "ar": "كانت لسه فيه مساحة مقايضة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Give 15% now and hide 15% in year-2 fees",
+                "ar": "أمنح 15% وأخبي 15% في رسوم السنة التانية"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Hidden pricing detonates at renewal",
+                "ar": "التسعير المخفي بينفجر عند التجديد"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s6_st1",
+      "title": {
+        "en": "Account Management",
+        "ar": "إدارة الحسابات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S6",
+      "scenario_title": {
+        "en": "Scenario Six — The Renewal Cliff",
+        "ar": "السيناريو السادس — جرف التجديدات"
+      },
+      "intro": {
+        "en": "Three of your top five accounts renew in the same month (35% of annual revenue). Account A's usage is healthy but they were acquired by a group with its own preferred vendor. Account B is healthy and expanding. Account C's new CFO ordered a cost review of all software. You also owe the board a next-year revenue commitment this week.",
+        "ar": "تلاتة من أكبر خمس حسابات عندك بيجددوا في نفس الشهر (35% من إيراد السنة). الحساب A استخدامه ممتاز لكن الشركة اتشترت من مجموعة عندها مورد مفضّل. الحساب B سليم وبيتوسع. الحساب C فيه CFO جديد أمر بمراجعة تكلفة كل السوفتوير. ومطلوب منك التزام إيراد السنة الجاية للمجلس الأسبوع ده."
+      },
+      "competency": {
+        "en": "Account Management",
+        "ar": "إدارة الحسابات"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "bd_s6_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Where does your personal time go first this month?",
+            "ar": "وقتك الشخصي يروح فين الأول الشهر ده؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Account A: the acquisition is the biggest single risk — map the new group's decision-makers, quantify switching costs, and get an executive meeting with the acquirer's IT leadership",
+                "ar": "الحساب A: الاستحواذ هو أكبر خطر منفرد — أرسم خريطة صنّاع القرار في المجموعة الجديدة، وأحسب تكلفة التبديل بأرقامهم، وأجيب اجتماع تنفيذي مع قيادة الـ IT عند المستحوِذ"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Highest-risk, highest-revenue first",
+                "ar": "الأعلى خطرًا وإيرادًا أولًا"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Account B: strengthen the healthy one and upsell",
+                "ar": "الحساب B: أقوّي السليم وأزود البيع"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Comfortable, not critical",
+                "ar": "مريح لكنه مش الحرج"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Account C: CFOs kill deals fastest",
+                "ar": "الحساب C: الـ CFO بيقتل الصفقات أسرع"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Real risk, but a cost review is fightable with ROI",
+                "ar": "خطر حقيقي لكن مراجعة التكلفة تُقاوم بالـ ROI"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Split time equally across the three",
+                "ar": "أقسم الوقت بالتساوي على التلاتة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Equal effort ≠ equal risk",
+                "ar": "الجهد المتساوي لا يساوي الخطر المتساوي"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s6_st2",
+      "title": {
+        "en": "Value Realization",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S6",
+      "scenario_title": {
+        "en": "Scenario Six — The Renewal Cliff",
+        "ar": "السيناريو السادس — جرف التجديدات"
+      },
+      "intro": {
+        "en": "Three of your top five accounts renew in the same month (35% of annual revenue). Account A's usage is healthy but they were acquired by a group with its own preferred vendor. Account B is healthy and expanding. Account C's new CFO ordered a cost review of all software. You also owe the board a next-year revenue commitment this week.",
+        "ar": "تلاتة من أكبر خمس حسابات عندك بيجددوا في نفس الشهر (35% من إيراد السنة). الحساب A استخدامه ممتاز لكن الشركة اتشترت من مجموعة عندها مورد مفضّل. الحساب B سليم وبيتوسع. الحساب C فيه CFO جديد أمر بمراجعة تكلفة كل السوفتوير. ومطلوب منك التزام إيراد السنة الجاية للمجلس الأسبوع ده."
+      },
+      "competency": {
+        "en": "Value Realization",
+        "ar": "التبنّي وتحقيق القيمة"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "bd_s6_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "For Account C's cost review, your strongest artifact is…",
+            "ar": "لمراجعة تكلفة الحساب C، أقوى ورقة في إيدك هي…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A one-page ROI statement in THEIR numbers: hours saved, error reduction, revenue enabled — co-signed by their operations lead who uses the platform daily",
+                "ar": "صفحة ROI واحدة بأرقامهم هم: ساعات موفّرة، وأخطاء اتقللت، وإيراد اتفتح — بتوقيع مشترك من مسؤول التشغيل عندهم اللي بيستخدم المنصة يوميًا"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Internal champion + their data beats any deck",
+                "ar": "بطل داخلي + بياناتهم أقوى من أي عرض"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Your standard case-study deck",
+                "ar": "عرض دراسات الحالة القياسي بتاعك"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Other people's ROI is not their ROI",
+                "ar": "عائد غيرهم مش عائدهم"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "A preemptive 20% renewal discount",
+                "ar": "خصم استباقي 20% على التجديد"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Concedes before the review even asks",
+                "ar": "تنازل قبل ما المراجعة تطلب"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "A letter from your CEO about partnership",
+                "ar": "خطاب من رئيسك التنفيذي عن الشراكة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Sentiment doesn't survive cost reviews",
+                "ar": "المشاعر لا تصمد أمام مراجعات التكلفة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s6_st3",
+      "title": {
+        "en": "Expansion Strategy",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S6",
+      "scenario_title": {
+        "en": "Scenario Six — The Renewal Cliff",
+        "ar": "السيناريو السادس — جرف التجديدات"
+      },
+      "intro": {
+        "en": "Three of your top five accounts renew in the same month (35% of annual revenue). Account A's usage is healthy but they were acquired by a group with its own preferred vendor. Account B is healthy and expanding. Account C's new CFO ordered a cost review of all software. You also owe the board a next-year revenue commitment this week.",
+        "ar": "تلاتة من أكبر خمس حسابات عندك بيجددوا في نفس الشهر (35% من إيراد السنة). الحساب A استخدامه ممتاز لكن الشركة اتشترت من مجموعة عندها مورد مفضّل. الحساب B سليم وبيتوسع. الحساب C فيه CFO جديد أمر بمراجعة تكلفة كل السوفتوير. ومطلوب منك التزام إيراد السنة الجاية للمجلس الأسبوع ده."
+      },
+      "competency": {
+        "en": "Expansion Strategy",
+        "ar": "استراتيجية دخول الأسواق"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "bd_s6_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Account B's parent company has 4 sister companies in KSA. Best expansion motion?",
+            "ar": "الشركة الأم للحساب B عندها 4 شركات شقيقة في السعودية. إيه أفضل حركة توسع؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Engineer an internal referral: have B's sponsor present their results at the group level, then request warm introductions with a group-wide framework offer",
+                "ar": "أهندس ترشيح داخلي: أخلي راعي الحساب B يعرض نتايجهم على مستوى المجموعة، وبعدين أطلب تعريفات دافئة بعرض إطاري على مستوى المجموعة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Internal proof travels better than sales calls",
+                "ar": "الدليل الداخلي بينتقل أفضل من مكالمات البيع"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Cold-email the 4 sister companies directly",
+                "ar": "أبعت إيميلات باردة للـ 4 شركات مباشرة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Ignores the warm asset you own",
+                "ar": "تجاهل الأصل الدافئ اللي عندك"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Wait until B's renewal closes to avoid risk",
+                "ar": "أستنى تجديد B يقفل الأول لتجنب الخطر"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Cautious; loses a quarter of momentum",
+                "ar": "حذر لكنه يخسر ربع سنة زخم"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Hire a KSA salesperson to chase them",
+                "ar": "أعين مندوب في السعودية يجري وراهم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Headcount before motion is backwards",
+                "ar": "توظيف قبل إثبات الحركة معكوس"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "bd_s6_st4",
+      "title": {
+        "en": "Forecasting & Commitment",
+        "ar": "التوقعات والالتزام"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "BD-S6",
+      "scenario_title": {
+        "en": "Scenario Six — The Renewal Cliff",
+        "ar": "السيناريو السادس — جرف التجديدات"
+      },
+      "intro": {
+        "en": "Three of your top five accounts renew in the same month (35% of annual revenue). Account A's usage is healthy but they were acquired by a group with its own preferred vendor. Account B is healthy and expanding. Account C's new CFO ordered a cost review of all software. You also owe the board a next-year revenue commitment this week.",
+        "ar": "تلاتة من أكبر خمس حسابات عندك بيجددوا في نفس الشهر (35% من إيراد السنة). الحساب A استخدامه ممتاز لكن الشركة اتشترت من مجموعة عندها مورد مفضّل. الحساب B سليم وبيتوسع. الحساب C فيه CFO جديد أمر بمراجعة تكلفة كل السوفتوير. ومطلوب منك التزام إيراد السنة الجاية للمجلس الأسبوع ده."
+      },
+      "competency": {
+        "en": "Forecasting & Commitment",
+        "ar": "التوقعات والالتزام"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "bd_s6_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The board wants one number for next year. With 35% of revenue renewing in one month, you present…",
+            "ar": "المجلس عايز رقم واحد للسنة الجاية. ومع 35% من الإيراد بيتجدد في شهر واحد، تعرض إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A probability-weighted range with the renewal cliff explicit: base/likely/best cases per account with mitigation actions — and commit to the base case only",
+                "ar": "نطاق مرجّح بالاحتمالات مع إظهار جرف التجديدات: سيناريو أساسي/مرجّح/أفضل لكل حساب مع إجراءات تخفيف — والتزامي يكون بالسيناريو الأساسي فقط"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Commit to what survives the worst month",
+                "ar": "التزم بما يصمد في أسوأ شهر"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Last year's number plus 30% growth",
+                "ar": "رقم السنة اللي فاتت + نمو 30%"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Growth theater over a cliff",
+                "ar": "مسرحية نمو فوق جرف"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The best case — boards reward ambition",
+                "ar": "أفضل سيناريو — المجالس بتكافئ الطموح"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Ambition unpaid becomes a credibility debt",
+                "ar": "الطموح غير المسدد دين مصداقية"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Refuse to commit until the renewals close",
+                "ar": "أرفض الالتزام لحد ما التجديدات تقفل"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Boards need planning numbers now",
+                "ar": "المجلس محتاج رقم تخطيط دلوقتي"
+              }
             }
           ]
         }

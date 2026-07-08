@@ -1,24 +1,24 @@
-// Band mapping + color coding (spec §5.1, §7.1). Thresholds come from config.
+// Band mapping + color coding (CPS spec §5). Thresholds come from config.
 
-export type Band = "Excellent" | "Strong" | "Meets bar" | "Below bar";
+export type Band = "Exceptional" | "Strong" | "Threshold" | "Below";
 
 export interface BandThresholds {
-  excellent: number;
-  strong: number;
-  meets_bar: number;
+  exceptional: number; // >= → Exceptional
+  strong: number; // >= → Strong
+  threshold: number; // >= → Threshold; below → Below
 }
 
 export function bandFor(score: number, t: BandThresholds): Band {
-  if (score >= t.excellent) return "Excellent";
+  if (score >= t.exceptional) return "Exceptional";
   if (score >= t.strong) return "Strong";
-  if (score >= t.meets_bar) return "Meets bar";
-  return "Below bar";
+  if (score >= t.threshold) return "Threshold";
+  return "Below";
 }
 
-/** Dashboard/report chip colors (spec §7.1): green/teal/amber/red. */
+/** Dashboard/report chip colors: green/teal/amber/red. */
 export const BAND_COLOR: Record<Band, string> = {
-  Excellent: "#1F9D57", // green
+  Exceptional: "#1F9D57", // green
   Strong: "#0E9AA0", // teal
-  "Meets bar": "#E0A800", // amber
-  "Below bar": "#D0342C", // red
+  Threshold: "#E0A800", // amber
+  Below: "#D0342C", // red
 };

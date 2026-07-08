@@ -1,63 +1,1721 @@
 {
   "role_key": "admin",
-  "language": "en",
-  "_note": "SAMPLE placeholder content — replace with authored items (spec §16.1).",
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "default_language": "en",
   "sections": [
     {
-      "section_id": "logic",
-      "title": "Logical Reasoning",
+      "section_id": "big_five",
+      "title": {
+        "en": "Work Style",
+        "ar": "أسلوب العمل"
+      },
       "time_limit_seconds": 600,
+      "scored": false,
       "items": [
         {
-          "item_id": "logic_1",
-          "type": "mcq",
-          "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely…",
+          "item_id": "b5_o1",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Have a vivid imagination",
+            "ar": "عندي خيال واسع"
+          },
           "options": [
             {
               "id": "A",
-              "text": "Lazzies",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Razzies only",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o2",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Believe in the importance of art",
+            "ar": "مؤمن بأهمية الفن"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o3",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Experience my emotions intensely",
+            "ar": "بعيش مشاعري بعمق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o4",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer variety to routine",
+            "ar": "بفضّل التنوع على الروتين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o5",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer to stick with things that I know",
+            "ar": "بفضّل ألتزم بالحاجات اللي أعرفها"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c1",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Complete tasks successfully",
+            "ar": "بخلّص المهام بنجاح"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c2",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Like to tidy up",
+            "ar": "بحب الترتيب والتنظيم"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c3",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Keep my promises",
+            "ar": "بحافظ على وعودي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c4",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Work hard",
+            "ar": "بشتغل بجد"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c5",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Jump into things without thinking",
+            "ar": "بدخل في الحاجات من غير تفكير"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e1",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Make friends easily",
+            "ar": "بكوّن صداقات بسهولة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e2",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Love large parties",
+            "ar": "بحب التجمعات الكبيرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e3",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Take charge",
+            "ar": "بحب أمسك زمام المبادرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e4",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Am always busy",
+            "ar": "دايمًا مشغول ونشيط"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e5",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Avoid contacts with others",
+            "ar": "بتجنب التواصل مع الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a1",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Trust others",
+            "ar": "بثق في الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a2",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Love to help others",
+            "ar": "بحب أساعد غيري"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a3",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Sympathize with the homeless",
+            "ar": "بتعاطف مع المحتاجين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a4",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Believe that others have good intentions",
+            "ar": "بفترض حسن النية في الآخرين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a5",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Use others for my own ends",
+            "ar": "بستغل الآخرين لمصلحتي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n1",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Worry about things",
+            "ar": "بقلق من الحاجات"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n2",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Get angry easily",
+            "ar": "بتعصب بسرعة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n3",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Often feel blue",
+            "ar": "كتير بحس بالضيق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n4",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Find it difficult to approach others",
+            "ar": "بلاقي صعوبة في التقرب من الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n5",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Rarely overindulge",
+            "ar": "نادرًا ما أبالغ في أي حاجة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "logic",
+      "title": {
+        "en": "Logical Reasoning",
+        "ar": "التفكير المنطقي"
+      },
+      "time_limit_seconds": 600,
+      "items": [
+        {
+          "item_id": "lg_01",
+          "type": "mcq",
+          "prompt": {
+            "en": "All team leads attend the weekly review. Some engineers are team leads. Which conclusion MUST be true?",
+            "ar": "كل الـ team leads بيحضروا المراجعة الأسبوعية. بعض المهندسين team leads. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Some engineers attend the weekly review",
+                "ar": "بعض المهندسين بيحضروا المراجعة الأسبوعية"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "All engineers attend the weekly review",
+                "ar": "كل المهندسين بيحضروا المراجعة الأسبوعية"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "not Lazzies",
+              "text": {
+                "en": "No engineer attends the weekly review",
+                "ar": "ولا مهندس بيحضر المراجعة الأسبوعية"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "none of these",
+              "text": {
+                "en": "Only engineers attend the weekly review",
+                "ar": "المهندسين بس اللي بيحضروا المراجعة"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "logic_2",
+          "item_id": "lg_02",
           "type": "mcq",
-          "prompt": "Which number continues the sequence 2, 4, 8, 16, …?",
+          "prompt": {
+            "en": "Which number continues the sequence: 3, 6, 12, 24, …?",
+            "ar": "إيه الرقم اللي يكمّل المتتالية: 3، 6، 12، 24، …؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "32",
+              "text": {
+                "en": "48",
+                "ar": "48"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "24",
+              "text": {
+                "en": "36",
+                "ar": "36"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "20",
+              "text": {
+                "en": "30",
+                "ar": "30"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "18",
+              "text": {
+                "en": "40",
+                "ar": "40"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which number continues the sequence: 2, 3, 5, 8, 12, …?",
+            "ar": "إيه الرقم اللي يكمّل المتتالية: 2، 3، 5، 8، 12، …؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "17",
+                "ar": "17"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "16",
+                "ar": "16"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "15",
+                "ar": "15"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "18",
+                "ar": "18"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which one does NOT belong: Circle, Triangle, Square, Cube?",
+            "ar": "مين اللي مالوش علاقة بالباقي: دايرة، مثلث، مربع، مكعب؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Cube — it is a 3D shape",
+                "ar": "المكعب — لأنه شكل مجسّم"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Circle — it has no corners",
+                "ar": "الدايرة — لأن ملهاش زوايا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Triangle — it has three sides",
+                "ar": "المثلث — لأن له ٣ أضلاع"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Square — it has equal sides",
+                "ar": "المربع — لأن أضلاعه متساوية"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "If FISH is written in a code as GJTI (each letter moves one step forward), how is BIRD written?",
+            "ar": "لو كلمة FISH بتتكتب بالشفرة GJTI (كل حرف بيتحرك خطوة لقدام)، إزاي تتكتب BIRD؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "CJSE",
+                "ar": "CJSE"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "CIRE",
+                "ar": "CIRE"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "BJSE",
+                "ar": "BJSE"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "CJRD",
+                "ar": "CJRD"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "Ali is taller than Omar. Omar is taller than Ziad. Who is the shortest?",
+            "ar": "علي أطول من عمر. وعمر أطول من زياد. مين الأقصر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ziad",
+                "ar": "زياد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Omar",
+                "ar": "عمر"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "All roses are flowers. No flower is made of metal. Which conclusion MUST be true?",
+            "ar": "كل الورد زهور. ولا زهرة معمولة من معدن. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "No rose is made of metal",
+                "ar": "ولا وردة معمولة من معدن"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Some roses are made of metal",
+                "ar": "بعض الورد معمول من معدن"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "All flowers are roses",
+                "ar": "كل الزهور ورد"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Metal things are sometimes flowers",
+                "ar": "الحاجات المعدنية ساعات بتكون زهور"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Doctor is to hospital as teacher is to…?",
+            "ar": "الدكتور بالنسبة للمستشفى زي المدرّس بالنسبة لـ…؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "School",
+                "ar": "المدرسة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Book",
+                "ar": "الكتاب"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Student",
+                "ar": "الطالب"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Lesson",
+                "ar": "الدرس"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "Four colleagues sit in a row. Ali sits between Dina and Sara. Dina is not next to Omar. Who sits next to Omar?",
+            "ar": "أربع زملاء قاعدين في صف. علي قاعد بين دينا وسارة. دينا مش جنب عمر. مين القاعد جنب عمر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sara",
+                "ar": "سارة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Dina",
+                "ar": "دينا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "If the day before yesterday was Thursday, what day will tomorrow be?",
+            "ar": "لو أول أمبارح كان الخميس، بكرة هيكون إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sunday",
+                "ar": "الأحد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Saturday",
+                "ar": "السبت"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Monday",
+                "ar": "الاتنين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Friday",
+                "ar": "الجمعة"
+              },
               "score": 0
             }
           ]
@@ -66,120 +1724,428 @@
     },
     {
       "section_id": "numerical",
-      "title": "Numerical Reasoning",
+      "title": {
+        "en": "Numerical Reasoning",
+        "ar": "التفكير العددي"
+      },
       "time_limit_seconds": 600,
       "items": [
         {
-          "item_id": "num_1",
+          "item_id": "nm_01",
           "type": "mcq",
-          "prompt": "A product costs 80 after a 20% discount. What was the original price?",
+          "prompt": {
+            "en": "What is 15% of 240?",
+            "ar": "كام 15% من 240؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "100",
+              "text": {
+                "en": "36",
+                "ar": "36"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "96",
+              "text": {
+                "en": "32",
+                "ar": "32"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "120",
+              "text": {
+                "en": "38",
+                "ar": "38"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "160",
+              "text": {
+                "en": "24",
+                "ar": "24"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "num_2",
+          "item_id": "nm_02",
           "type": "mcq",
-          "prompt": "If a team completes 3 tasks in 2 hours, how many tasks in 8 hours at the same rate?",
+          "prompt": {
+            "en": "A laptop costs 3,600 after a 25% discount. What was the original price?",
+            "ar": "لابتوب بقى سعره 3,600 بعد خصم 25%. كان سعره الأصلي كام؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "12",
+              "text": {
+                "en": "4,800",
+                "ar": "4,800"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "6",
+              "text": {
+                "en": "4,500",
+                "ar": "4,500"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "10",
+              "text": {
+                "en": "4,200",
+                "ar": "4,200"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "16",
-              "score": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "section_id": "role_knowledge",
-      "title": "Role Knowledge",
-      "time_limit_seconds": 600,
-      "items": [
-        {
-          "item_id": "rk_1",
-          "type": "mcq",
-          "prompt": "An executive asks you to reschedule three overlapping meetings with limited room availability. What do you do first?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Clarify the goal and constraints, then act on the highest-impact option",
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": "Do whatever is fastest",
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": "Escalate immediately without context",
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": "Wait and see",
+              "text": {
+                "en": "5,000",
+                "ar": "5,000"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "rk_2",
+          "item_id": "nm_03",
           "type": "mcq",
-          "prompt": "Which best describes a strong approach to an ambiguous problem in this role?",
+          "prompt": {
+            "en": "A budget of 45,000 is split 3:2 between marketing and operations. How much does operations get?",
+            "ar": "ميزانية 45,000 متقسمة 3:2 بين التسويق والعمليات. العمليات هتاخد كام؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "Break it down, state assumptions, and validate early",
+              "text": {
+                "en": "18,000",
+                "ar": "18,000"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Guess and move on",
+              "text": {
+                "en": "27,000",
+                "ar": "27,000"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "Avoid deciding",
+              "text": {
+                "en": "22,500",
+                "ar": "22,500"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Only follow orders",
+              "text": {
+                "en": "15,000",
+                "ar": "15,000"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "6 workers finish a job in 12 days. At the same rate, how many days would 9 workers need?",
+            "ar": "6 عمال بيخلّصوا شغلانة في 12 يوم. بنفس المعدل، 9 عمال هيخلّصوها في كام يوم؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "8",
+                "ar": "8"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "9",
+                "ar": "9"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "10",
+                "ar": "10"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "6",
+                "ar": "6"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "The average of four numbers is 25. Three of them are 20, 30, and 22. What is the fourth?",
+            "ar": "متوسط أربع أرقام هو 25. تلاتة منهم 20 و30 و22. الرقم الرابع كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "28",
+                "ar": "28"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "25",
+                "ar": "25"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "30",
+                "ar": "30"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "26",
+                "ar": "26"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "An item costs 80 to buy and sells for 100. What is the gross margin as a percentage of the selling price?",
+            "ar": "منتج بيتشرى بـ 80 ويتباع بـ 100. الهامش الإجمالي كنسبة من سعر البيع كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "20%",
+                "ar": "20%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "25%",
+                "ar": "25%"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "80%",
+                "ar": "80%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "15%",
+                "ar": "15%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "Revenue grew from 200,000 to 260,000. What is the growth percentage?",
+            "ar": "الإيراد زاد من 200,000 لـ 260,000. نسبة النمو كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "30%",
+                "ar": "30%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "26%",
+                "ar": "26%"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "60%",
+                "ar": "60%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "23%",
+                "ar": "23%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Fixed costs are 30,000 per month and each unit contributes 150. How many units are needed to break even?",
+            "ar": "التكاليف الثابتة 30,000 شهريًا وكل وحدة بتساهم بـ 150. محتاجين كام وحدة عشان نوصل لنقطة التعادل؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "200",
+                "ar": "200"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "150",
+                "ar": "150"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "300",
+                "ar": "300"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "20",
+                "ar": "20"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "A price increases by 10% and then decreases by 10%. What is the net change?",
+            "ar": "سعر زاد 10% وبعدين قل 10%. صافي التغيير إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "1% decrease",
+                "ar": "نقص 1%"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "No change",
+                "ar": "مفيش تغيير"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "1% increase",
+                "ar": "زيادة 1%"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "2% decrease",
+                "ar": "نقص 2%"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "nm_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "A pack of 12 units costs 90. Buying single units costs 9 each. How much do you save per unit by buying the pack?",
+            "ar": "كرتونة فيها 12 وحدة بـ 90. الوحدة لوحدها بـ 9. بتوفر كام في الوحدة لما تشتري الكرتونة؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "1.50",
+                "ar": "1.50"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "0.75",
+                "ar": "0.75"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "2.00",
+                "ar": "2.00"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "1.00",
+                "ar": "1.00"
+              },
               "score": 0
             }
           ]
@@ -188,60 +2154,2339 @@
     },
     {
       "section_id": "communication",
-      "title": "Communication",
-      "time_limit_seconds": 600,
+      "title": {
+        "en": "Communication",
+        "ar": "التواصل"
+      },
+      "time_limit_seconds": 480,
       "items": [
         {
-          "item_id": "comm_1",
+          "item_id": "cm_01",
           "type": "mcq",
-          "prompt": "You must deliver difficult news to a stakeholder. What is the best opening?",
+          "prompt": {
+            "en": "You need the CEO's approval on a contract by Thursday. Which email subject line is best?",
+            "ar": "محتاج موافقة الـ CEO على عقد قبل الخميس. إيه أفضل عنوان للإيميل؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "State the situation plainly, then the impact and the plan",
+              "text": {
+                "en": "Approval needed by Thu: Vendor contract (2-min read)",
+                "ar": "مطلوب موافقة قبل الخميس: عقد المورد (قراءة دقيقتين)"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "Bury it at the end",
+              "text": {
+                "en": "Quick question",
+                "ar": "سؤال سريع"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "Blame others",
+              "text": {
+                "en": "Contract",
+                "ar": "العقد"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Avoid specifics",
+              "text": {
+                "en": "URGENT!!! PLEASE READ",
+                "ar": "عاجل جدًا!!! أرجو القراءة"
+              },
               "score": 0
             }
           ]
         },
         {
-          "item_id": "comm_2",
+          "item_id": "cm_02",
           "type": "mcq",
-          "prompt": "Which written update is most effective for a busy manager?",
+          "prompt": {
+            "en": "You must tell a client their delivery will slip by a week. What is the best opening?",
+            "ar": "لازم تبلّغ عميل إن التسليم هيتأخر أسبوع. إيه أفضل افتتاحية؟"
+          },
           "options": [
             {
               "id": "A",
-              "text": "A short summary with the decision and next step up top",
+              "text": {
+                "en": "State the delay plainly, its impact, and your recovery plan",
+                "ar": "قول التأخير بوضوح وتأثيره وخطة المعالجة"
+              },
               "score": 1
             },
             {
               "id": "B",
-              "text": "A long unstructured message",
+              "text": {
+                "en": "Start with unrelated good news to soften the mood",
+                "ar": "ابدأ بأخبار كويسة ملهاش علاقة لتلطيف الجو"
+              },
               "score": 0
             },
             {
               "id": "C",
-              "text": "No update until asked",
+              "text": {
+                "en": "Blame the supplier before explaining anything",
+                "ar": "احمّل المورد المسؤولية قبل أي شرح"
+              },
               "score": 0
             },
             {
               "id": "D",
-              "text": "Only technical detail",
+              "text": {
+                "en": "Mention the delay briefly at the very end",
+                "ar": "اذكر التأخير بسرعة في آخر الرسالة"
+              },
               "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "A long email thread has gone in circles. What is the most effective next message?",
+            "ar": "سلسلة إيميلات طويلة لفّت في دواير من غير نتيجة. إيه أفضل رسالة جاية؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Summarize the decisions so far, list open points, and propose next steps with owners",
+                "ar": "لخّص القرارات، واذكر النقاط المفتوحة، واقترح خطوات جاية بمسؤولين محددين"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Reply to every point in every previous email",
+                "ar": "رد على كل نقطة في كل إيميل سابق"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Start a brand-new thread with the same content",
+                "ar": "افتح سلسلة جديدة بنفس المحتوى"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Stop replying until someone else concludes",
+                "ar": "بطّل رد لحد ما حد تاني يلخص"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "In a meeting, a colleague clearly misunderstood your point. What do you do?",
+            "ar": "في اجتماع، زميل فهم كلامك غلط بشكل واضح. تعمل إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Restate the point briefly in different words with a concrete example",
+                "ar": "أعد صياغة النقطة باختصار بكلمات مختلفة مع مثال عملي"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Repeat the same sentence louder",
+                "ar": "كرر نفس الجملة بصوت أعلى"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Let it go and correct the record later by email",
+                "ar": "سيبها وصحّح الموضوع بعدين في إيميل"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Tell them they didn't understand and move on",
+                "ar": "قولهم إنهم مش فاهمين وكمّل"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're writing to a very busy executive. Where should your main request go?",
+            "ar": "بتكتب لمدير تنفيذي مشغول جدًا. طلبك الأساسي يتحط فين؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "In the first line — bottom line up front, details after",
+                "ar": "في أول سطر — الخلاصة الأول والتفاصيل بعدها"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "At the end after full background",
+                "ar": "في الآخر بعد الخلفية الكاملة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "In an attachment",
+                "ar": "في ملف مرفق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Spread throughout the message",
+                "ar": "موزّع على طول الرسالة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "You receive an ambiguous request from your manager. What is the best move?",
+            "ar": "وصلك طلب مش واضح من مديرك. إيه أفضل تصرف؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ask one or two targeted clarifying questions before starting",
+                "ar": "اسأل سؤال أو اتنين محددين للتوضيح قبل ما تبدأ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Guess the intent and deliver something",
+                "ar": "خمّن المقصود وسلّم أي حاجة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Wait — they will probably clarify later",
+                "ar": "استنى — غالبًا هيوضحوا بعدين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Forward it to a colleague to interpret",
+                "ar": "حوّله لزميل يفسره"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "A junior teammate asks for feedback on a weak draft. What's the most useful feedback style?",
+            "ar": "زميل junior طلب رأيك في مسودة ضعيفة. إيه أفضل أسلوب للملاحظات؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Start with what works, then give specific, actionable fixes",
+                "ar": "ابدأ بالنقط الكويسة، وبعدين ملاحظات محددة قابلة للتنفيذ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Rewrite it yourself and send it back silently",
+                "ar": "اكتبها بنفسك وابعتها من غير كلام"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Say it needs work and leave it at that",
+                "ar": "قول إنها محتاجة شغل وخلاص"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "List every flaw in detail with no positives",
+                "ar": "اذكر كل العيوب بالتفصيل من غير أي إيجابيات"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "You strongly disagree with a decision announced in a public team channel. What do you do first?",
+            "ar": "معترض بشدة على قرار اتعلن في قناة عامة للفريق. تعمل إيه الأول؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Raise it privately with the decision-maker, then share the outcome if needed",
+                "ar": "اتكلم مع صاحب القرار على انفراد، وبعدين شارك النتيجة لو محتاج"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Post a detailed public rebuttal immediately",
+                "ar": "انشر رد مفصّل علني فورًا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Stay silent and comply while frustrated",
+                "ar": "اسكت ونفّذ وأنت متضايق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Rally colleagues privately against the decision",
+                "ar": "حشّد الزملاء سرًا ضد القرار"
+              },
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s1_st1",
+      "title": {
+        "en": "prioritization",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S1",
+      "scenario_title": {
+        "en": "Scenario One — Sunday Morning",
+        "ar": "السيناريو الأول — صباح الأحد"
+      },
+      "intro": {
+        "en": "It's 9 AM. All at once: (1) the payroll file has errors and the accountant who prepared it is out until 12; (2) a Gulf client arrives at 11 and the meeting-room AC just broke; (3) an operations employee sent an angry message that a colleague is taking credit for her work and wants an urgent meeting; (4) the external tax accountant needs missing documents for tomorrow's filing.",
+        "ar": "الساعة ٩ صباحاً. عندك في وقت واحد: (١) ملف مرتبات فيه أخطاء وآخر معاد للبنك ١٢ الضهر، (٢) وفد عميل خليجي واصل ١١ وقاعة الاجتماعات تكييفها عطلان، (٣) موظفة من فريق العمليات بعتت رسالة غاضبة إن زميلها بياخد credit على شغلها وعايزة اجتماع عاجل، (٤) المحاسب القانوني طالب مستندات ناقصة لإقرار ضريبي معاده بكرة."
+      },
+      "competency": {
+        "en": "Prioritization & Delegation",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s1_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "What is the FIRST practical thing you do?",
+            "ar": "إيه أول تصرف فعلي هتعمله؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Delegate in parallel: assign someone to chase the AC fix and prepare a backup room, start on the payroll file myself, and give the upset employee a time slot after noon",
+                "ar": "توزيع بالتوازي: أكلّف حد يتابع التكييف ويجهز قاعة بديلة، أبدأ أنا في المرتبات، وأحدد للموظفة معاد بعد الضهر"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Parallel delegation while keeping the highest-risk task",
+                "ar": "Parallel delegation مع الاحتفاظ بالمهمة الأخطر"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Fix the whole payroll file myself right now, then look at everything else",
+                "ar": "أصلّح ملف المرتبات بنفسي فوراً وبعدين أشوف الباقي"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Right priority, but single-threaded execution",
+                "ar": "الأولوية صح لكن التنفيذ single-threaded"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Meet the angry employee first",
+                "ar": "أقابل الموظفة الغاضبة الأول"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Empathy matters, but the sequencing is wrong",
+                "ar": "التعاطف في محله لكن الترتيب الزمني غلط"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Prepare the tax documents first",
+                "ar": "أجهز المستندات الضريبية الأول"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "It's due tomorrow — mis-prioritization",
+                "ar": "معادها بكرة — mis-prioritization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s1_st2",
+      "title": {
+        "en": "financial_accuracy",
+        "ar": "الدقة المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S1",
+      "scenario_title": {
+        "en": "Scenario One — Sunday Morning",
+        "ar": "السيناريو الأول — صباح الأحد"
+      },
+      "intro": {
+        "en": "It's 9 AM. All at once: (1) the payroll file has errors and the accountant who prepared it is out until 12; (2) a Gulf client arrives at 11 and the meeting-room AC just broke; (3) an operations employee sent an angry message that a colleague is taking credit for her work and wants an urgent meeting; (4) the external tax accountant needs missing documents for tomorrow's filing.",
+        "ar": "الساعة ٩ صباحاً. عندك في وقت واحد: (١) ملف مرتبات فيه أخطاء وآخر معاد للبنك ١٢ الضهر، (٢) وفد عميل خليجي واصل ١١ وقاعة الاجتماعات تكييفها عطلان، (٣) موظفة من فريق العمليات بعتت رسالة غاضبة إن زميلها بياخد credit على شغلها وعايزة اجتماع عاجل، (٤) المحاسب القانوني طالب مستندات ناقصة لإقرار ضريبي معاده بكرة."
+      },
+      "competency": {
+        "en": "Financial Accuracy",
+        "ar": "الدقة المالية"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s1_st2_q",
+          "type": "parameterized_numeric",
+          "prompt": {
+            "en": "",
+            "ar": ""
+          },
+          "options": [],
+          "generator": {
+            "variables": {
+              "BASE": "randint(460,520) * 1000",
+              "E1": "randint(3,5) * 1000",
+              "DUP": "randint(11,14)*1000 + randint(0,9)*100",
+              "ADV": "2000",
+              "CORRECT": "BASE + E1 - DUP + ADV"
+            },
+            "question_template": {
+              "en": "The payroll file has 3 errors: (1) an employee's net pay is missing {E1} EGP; (2) a duplicated line worth {DUP} EGP was entered twice; (3) a {ADV} EGP advance was deducted twice. The current file total is {BASE} EGP. What is the correct total?",
+              "ar": "في الملف ٣ أخطاء: (١) موظفة صافيها ناقص {E1} ج، (٢) موظف مُدخل مرتين والسطر المكرر قيمته {DUP} ج، (٣) سلفة {ADV} ج اتخصمت مرتين. إجمالي الملف الحالي {BASE} ج. الإجمالي الصحيح؟"
+            },
+            "options_template": [
+              {
+                "value": "CORRECT",
+                "score": 3,
+                "rationale": {
+                  "en": "Corrects all three errors",
+                  "ar": "تصحيح الأخطاء الثلاثة"
+                }
+              },
+              {
+                "value": "BASE + E1 - DUP",
+                "score": 2,
+                "rationale": {
+                  "en": "Two of three — missed the double-deducted advance",
+                  "ar": "خطأين من ٣ — نسي السلفة المزدوجة"
+                }
+              },
+              {
+                "value": "BASE + E1",
+                "score": 1,
+                "rationale": {
+                  "en": "Only one error corrected",
+                  "ar": "خطأ واحد فقط"
+                }
+              },
+              {
+                "value": "BASE - DUP - ADV",
+                "score": 0,
+                "rationale": {
+                  "en": "Deduction directions reversed",
+                  "ar": "اتجاه الخصومات معكوس"
+                }
+              }
+            ],
+            "unit": {
+              "en": "EGP",
+              "ar": "ج"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s1_st3",
+      "title": {
+        "en": "process_thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S1",
+      "scenario_title": {
+        "en": "Scenario One — Sunday Morning",
+        "ar": "السيناريو الأول — صباح الأحد"
+      },
+      "intro": {
+        "en": "It's 9 AM. All at once: (1) the payroll file has errors and the accountant who prepared it is out until 12; (2) a Gulf client arrives at 11 and the meeting-room AC just broke; (3) an operations employee sent an angry message that a colleague is taking credit for her work and wants an urgent meeting; (4) the external tax accountant needs missing documents for tomorrow's filing.",
+        "ar": "الساعة ٩ صباحاً. عندك في وقت واحد: (١) ملف مرتبات فيه أخطاء وآخر معاد للبنك ١٢ الضهر، (٢) وفد عميل خليجي واصل ١١ وقاعة الاجتماعات تكييفها عطلان، (٣) موظفة من فريق العمليات بعتت رسالة غاضبة إن زميلها بياخد credit على شغلها وعايزة اجتماع عاجل، (٤) المحاسب القانوني طالب مستندات ناقصة لإقرار ضريبي معاده بكرة."
+      },
+      "competency": {
+        "en": "Process Thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s1_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "This is the fourth payroll error in six months. The cause: edits are entered manually in Excel, then re-entered manually by a second person for the bank. After fixing today's file, what do you do?",
+            "ar": "الخطأ ده رابع مرة في ٦ شهور. السبب: التعديلات بتتدخل يدوي في Excel وبعدين بتتنقل يدوي تاني لملف البنك. تصرفك بعد حل مشكلة النهارده؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Redesign the process: one source of truth for the data plus an automated pre-export check, and kill the double manual entry",
+                "ar": "أعيد تصميم الـ process: مصدر واحد للبيانات + خطوة مراجعة آلية قبل التصدير، وألغي الإدخال المزدوج"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Root cause — the problem is the process, not the people",
+                "ar": "Root cause — المشكلة نظامية مش أشخاص"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Require every edit to be reviewed by two people before sending",
+                "ar": "أي تعديل لازم يتراجع من شخصين قبل الإرسال"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Manual fix for a manual process",
+                "ar": "حل يدوي فوق process يدوي"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ask to buy a new HR system immediately",
+                "ar": "أطلب شراء نظام HR جديد فوراً"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Jumping to the expensive fix before fixing the process",
+                "ar": "قفزة للحل الأغلى قبل إصلاح الـ process"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Warn the team firmly and log the incident in their files",
+                "ar": "أنبّه على الفريق بالدقة وأسجل الواقعة في ملفاتهم"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Blame, not process",
+                "ar": "Blame مش process"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s1_st4",
+      "title": {
+        "en": "hr_judgment",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S1",
+      "scenario_title": {
+        "en": "Scenario One — Sunday Morning",
+        "ar": "السيناريو الأول — صباح الأحد"
+      },
+      "intro": {
+        "en": "It's 9 AM. All at once: (1) the payroll file has errors and the accountant who prepared it is out until 12; (2) a Gulf client arrives at 11 and the meeting-room AC just broke; (3) an operations employee sent an angry message that a colleague is taking credit for her work and wants an urgent meeting; (4) the external tax accountant needs missing documents for tomorrow's filing.",
+        "ar": "الساعة ٩ صباحاً. عندك في وقت واحد: (١) ملف مرتبات فيه أخطاء وآخر معاد للبنك ١٢ الضهر، (٢) وفد عميل خليجي واصل ١١ وقاعة الاجتماعات تكييفها عطلان، (٣) موظفة من فريق العمليات بعتت رسالة غاضبة إن زميلها بياخد credit على شغلها وعايزة اجتماع عاجل، (٤) المحاسب القانوني طالب مستندات ناقصة لإقرار ضريبي معاده بكرة."
+      },
+      "competency": {
+        "en": "HR Judgment & Confidentiality",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s1_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "In the employee meeting: the accused colleague is close to her direct manager, and she says: \"If you don't act, I'll resign — and I know his salary is higher than mine anyway.\" How do you respond?",
+            "ar": "اجتماع الموظفة: الزميل المتهم هو الأقرب لمديرها المباشر، وقالتلك: \"لو ماتصرفتيش هستقيل، وأنا عارفة إن مرتبي أقل منه أصلاً\". إزاي تتصرفي؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Separate the threads: open a fact-based review of the credit issue with management above her manager, make clear that salary comparisons are confidential, and that no decisions are made under threat",
+                "ar": "أفصل الملفين: أفتح تحقيق بالوقائع في موضوع الـ credit مع إدارة أعلى من مديرها، وأوضح إن مقارنات الرواتب سرية، ومفيش قرارات تحت تهديد"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Separates the issues + salary confidentiality + a credible escalation path",
+                "ar": "فصل قضايا + سرية رواتب + مسار جدي للشكوى"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Accept her resignation on the spot — I don't negotiate under threats — without opening any review",
+                "ar": "أقولها الاستقالة قرارك وأنا مش بتفاوض مع تهديدات — من غير فتح تحقيق"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Firm but ignores the underlying complaint",
+                "ar": "حزم بلا معالجة الشكوى"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refer the matter to her direct manager to resolve with the team",
+                "ar": "أحوّل الموضوع لمديرها المباشر يحله جوه فريقه"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Referring the complaint to a potentially conflicted party",
+                "ar": "إحالة الشكوى لطرف محتمل الانحياز"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Reassure her that her salary will be adjusted so she calms down",
+                "ar": "أطمّنها إن مرتبها هيتظبط علشان ماتمشيش"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "A raise in response to a threat + an implicit promise",
+                "ar": "راتب مقابل تهديد + إفشاء ضمني"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s2_st1",
+      "title": {
+        "en": "vendor_negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The Vendor and the Leaked File",
+        "ar": "السيناريو الثاني — المورد والملف السري"
+      },
+      "intro": {
+        "en": "The cleaning & hospitality company you've used for two years suddenly raised prices 35% and says \"take the decision within a week\". The same week: you're preparing the quarterly expense review, and you discover a new receptionist found the executive payroll file on the shared printer and photographed it on a colleague's phone.",
+        "ar": "شركة النظافة والضيافة اللي متعاقدين معاها من سنتين رفعت أسعارها ٣٥٪ فجأة وبتقول \"خدوا القرار في أسبوع\". في نفس الأسبوع: بتجهزي مصاريف ربع سنوية للمراجعة، واكتشفتي إن موظف استقبال جديد لقى على الطابعة المشتركة ورقة فيها مرتبات الإدارة العليا وصوّرها بموبايله قدام زميله."
+      },
+      "competency": {
+        "en": "Vendor Management & Negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s2_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "What is your first step with the vendor?",
+            "ar": "أول خطوة مع المورد؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Request written justification for the increase, and in parallel request quotes from two alternative vendors before the week ends",
+                "ar": "أطلب تفاصيل مبررات الزيادة كتابياً، وبالتوازي أطلب عروض من موردين بدلاء قبل نهاية الأسبوع"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Information + a BATNA before negotiating",
+                "ar": "معلومات + BATNA قبل التفاوض"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Ask for a one-month extension to study the situation",
+                "ar": "أطلب مهلة شهر للدراسة"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Reasonable but passive — no alternatives in parallel",
+                "ar": "معقول لكن سلبي بلا بدائل موازية"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refuse the increase and threaten immediate contract cancellation",
+                "ar": "أرفض الزيادة وأهددهم بإنهاء التعاقد فوراً"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Escalation with no ready alternative",
+                "ar": "تصعيد بلا بديل جاهز"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Accept the increase — there's no time and the service is sensitive",
+                "ar": "أقبل الزيادة عشان مفيش وقت والخدمة حساسة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Caving to an artificial deadline",
+                "ar": "استسلام لضغط زمني مصطنع"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s2_st2",
+      "title": {
+        "en": "financial_red_flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The Vendor and the Leaked File",
+        "ar": "السيناريو الثاني — المورد والملف السري"
+      },
+      "intro": {
+        "en": "The cleaning & hospitality company you've used for two years suddenly raised prices 35% and says \"take the decision within a week\". The same week: you're preparing the quarterly expense review, and you discover a new receptionist found the executive payroll file on the shared printer and photographed it on a colleague's phone.",
+        "ar": "شركة النظافة والضيافة اللي متعاقدين معاها من سنتين رفعت أسعارها ٣٥٪ فجأة وبتقول \"خدوا القرار في أسبوع\". في نفس الأسبوع: بتجهزي مصاريف ربع سنوية للمراجعة، واكتشفتي إن موظف استقبال جديد لقى على الطابعة المشتركة ورقة فيها مرتبات الإدارة العليا وصوّرها بموبايله قدام زميله."
+      },
+      "competency": {
+        "en": "Financial Red Flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s2_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Reviewing quarterly expenses, you find the \"hospitality & meetings\" line doubled versus last quarter with no increase in meetings — and all its invoices are from one supplier, signed by the same employee. What do you do?",
+            "ar": "وأنتي بتراجعي المصاريف الربع سنوية لقيتي بند \"ضيافة واجتماعات\" اتضاعف عن الربع اللي فات من غير زيادة في عدد الاجتماعات، والفواتير كلها من مطعم واحد بتوقيع نفس الموظف. تصرفك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Quietly gather the invoices and facts and review the spending policy, then present the full file to management — without confronting anyone prematurely",
+                "ar": "أجمع الفواتير والوقائع بهدوء وأراجع سياسة الصرف، وبعدين أعرض الملف على الإدارة من غير اتهام مسبق"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Verify before accusing + escalate through proper channels",
+                "ar": "تحقق قبل اتهام + تصعيد بالقنوات الصحيحة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Confront the employee directly and ask for an immediate explanation",
+                "ar": "أواجه الموظف مباشرة وأطلب تفسير فوري"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Confrontation before securing the picture",
+                "ar": "مواجهة قبل اكتمال الصورة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Announce a freeze on the hospitality line for everyone",
+                "ar": "أعمّم قرار وقف بند الضيافة كله"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Collective punishment",
+                "ar": "عقاب جماعي"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Let it go this quarter and monitor the next one",
+                "ar": "أعديها المرة دي وأراقب الربع الجاي"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Ignoring a clear red flag",
+                "ar": "تجاهل red flag مالي"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s2_st3",
+      "title": {
+        "en": "incident_response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The Vendor and the Leaked File",
+        "ar": "السيناريو الثاني — المورد والملف السري"
+      },
+      "intro": {
+        "en": "The cleaning & hospitality company you've used for two years suddenly raised prices 35% and says \"take the decision within a week\". The same week: you're preparing the quarterly expense review, and you discover a new receptionist found the executive payroll file on the shared printer and photographed it on a colleague's phone.",
+        "ar": "شركة النظافة والضيافة اللي متعاقدين معاها من سنتين رفعت أسعارها ٣٥٪ فجأة وبتقول \"خدوا القرار في أسبوع\". في نفس الأسبوع: بتجهزي مصاريف ربع سنوية للمراجعة، واكتشفتي إن موظف استقبال جديد لقى على الطابعة المشتركة ورقة فيها مرتبات الإدارة العليا وصوّرها بموبايله قدام زميله."
+      },
+      "competency": {
+        "en": "Confidentiality Incident Response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s2_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The photographed payroll file — what is your action in the first 24 hours?",
+            "ar": "موضوع ورقة المرتبات اللي اتصورت — أول ٢٤ ساعة تعملي إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Act immediately: have the employee delete the photo in front of me and document the incident, inform management, and close the printing gap (dedicated printer or PIN printing)",
+                "ar": "أتعامل فوراً: أطلب من الموظف مسح الصورة قدامي وأوثّق الواقعة، أبلغ الإدارة، وأقفل ثغرة الطباعة (برنتر معزول أو PIN printing)"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Containment + documentation + closing the systemic gap",
+                "ar": "احتواء + توثيق + إغلاق الثغرة النظامية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Inform management and await their instructions",
+                "ar": "أبلغ الإدارة وأستنى تعليماتهم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "The photo spreads while you wait",
+                "ar": "الصورة بتنتشر وأنتي مستنية"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Fire the employee immediately and send a warning message to everyone",
+                "ar": "أفصل الموظف فوراً كرسالة للجميع"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Maximum punishment without investigation, and the gap stays open",
+                "ar": "عقوبة قصوى بلا تحقيق والثغرة مفتوحة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Quietly have it deleted without documentation — the employee is new",
+                "ar": "أمسح الموضوع بهدوء من غير توثيق عشان الموظف جديد"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "A precedent with no record = repetition",
+                "ar": "سابقة بلا أثر = تكرار"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s2_st4",
+      "title": {
+        "en": "policy_prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S2",
+      "scenario_title": {
+        "en": "Scenario Two — The Vendor and the Leaked File",
+        "ar": "السيناريو الثاني — المورد والملف السري"
+      },
+      "intro": {
+        "en": "The cleaning & hospitality company you've used for two years suddenly raised prices 35% and says \"take the decision within a week\". The same week: you're preparing the quarterly expense review, and you discover a new receptionist found the executive payroll file on the shared printer and photographed it on a colleague's phone.",
+        "ar": "شركة النظافة والضيافة اللي متعاقدين معاها من سنتين رفعت أسعارها ٣٥٪ فجأة وبتقول \"خدوا القرار في أسبوع\". في نفس الأسبوع: بتجهزي مصاريف ربع سنوية للمراجعة، واكتشفتي إن موظف استقبال جديد لقى على الطابعة المشتركة ورقة فيها مرتبات الإدارة العليا وصوّرها بموبايله قدام زميله."
+      },
+      "competency": {
+        "en": "Policy Design & Prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s2_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "After containing the incident, management asks you to propose how to prevent a recurrence. Which is the STRONGEST proposal?",
+            "ar": "بعد احتواء الواقعة، الإدارة طلبت منك اقتراح يمنع تكرارها. إيه أقوى اقتراح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A package: document classification (confidential/internal/public) + printing and handling rules per sensitivity class + everyone signs an updated confidentiality policy + periodic reminders",
+                "ar": "حزمة: تصنيف المستندات (سري/داخلي/عام) + قواعد طباعة وتداول للفئة السرية + توقيع الجميع على سياسة سرية محدثة + تذكير دوري"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "A complete system: classification + procedure + documented commitment",
+                "ar": "نظام متكامل: تصنيف + إجراء + التزام موثق"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "An email warning to everyone about confidentiality",
+                "ar": "إيميل تحذيري للجميع عن السرية"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Awareness without procedures",
+                "ar": "توعية بلا إجراءات"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Permanently ban printing in the office",
+                "ar": "منع الطباعة نهائياً في المكتب"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "An extreme fix that breaks daily work",
+                "ar": "حل متطرف يعطل الشغل"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Install cameras over the printers",
+                "ar": "كاميرات مراقبة على الطابعات"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Surveillance after the damage — not prevention",
+                "ar": "مراقبة بعد وقوع الضرر"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s3_st1",
+      "title": {
+        "en": "Prioritization & Delegation",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Petty Cash Gap",
+        "ar": "السيناريو الثالث — عجز العهدة"
+      },
+      "intro": {
+        "en": "Monday. The office petty cash box should hold 8,000 EGP but counts 6,350. Meanwhile: two executives double-booked the only large meeting room for client meetings at 2 PM; the new office boy's first payroll was entered late; and HR's leave tracker says three people are on leave Thursday — the day of the board meeting.",
+        "ar": "يوم الاتنين. عهدة المكتب المفروض فيها 8,000 ج والعدّ طلع 6,350. وفي نفس الوقت: اتنين مديرين تنفيذيين حجزوا نفس قاعة الاجتماعات الكبيرة الساعة 2 لعملاء مختلفين؛ وأول مرتب للأوفيس بوي الجديد اتسجل متأخر؛ وجدول الإجازات بيقول إن تلاتة ناس أجازة يوم الخميس — يوم اجتماع مجلس الإدارة."
+      },
+      "competency": {
+        "en": "Prioritization & Delegation",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s3_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which do you handle personally FIRST, and which do you delegate?",
+            "ar": "إيه اللي هتتعامل معاه بنفسك الأول، وإيه اللي هتفوّضه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Handle the cash gap personally now (count witnessed, box sealed), delegate the room clash to the executives' assistants with a clear rule, and fix leave conflicts by Thursday-critical roles first",
+                "ar": "أتعامل مع عجز العهدة بنفسي فورًا (عدّ بشاهد وقفل العهدة)، وأفوّض تعارض القاعة لمساعدي المديرين بقاعدة واضحة، وأظبط تعارض الإجازات بالأدوار الحرجة ليوم الخميس الأول"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Cash integrity can't wait or be delegated",
+                "ar": "سلامة العهدة لا تُؤجل ولا تُفوَّض"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Solve the meeting-room clash first — clients are external image",
+                "ar": "أحل تعارض القاعة الأول — العملاء صورة خارجية"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Visible but delegable",
+                "ar": "مهم شكلاً لكنه قابل للتفويض"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Email everyone about all four issues and wait for responses",
+                "ar": "أبعت إيميل للجميع عن الأربع مشاكل وأستنى الردود"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Broadcasting isn't managing",
+                "ar": "الإعلان مش إدارة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Start with the late payroll entry — payroll is sacred",
+                "ar": "أبدأ بالمرتب المتأخر — المرتبات خط أحمر"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Real but smallest and delegable",
+                "ar": "حقيقي لكنه الأصغر وقابل للتفويض"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s3_st2",
+      "title": {
+        "en": "Financial Accuracy",
+        "ar": "الدقة المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Petty Cash Gap",
+        "ar": "السيناريو الثالث — عجز العهدة"
+      },
+      "intro": {
+        "en": "Monday. The office petty cash box should hold 8,000 EGP but counts 6,350. Meanwhile: two executives double-booked the only large meeting room for client meetings at 2 PM; the new office boy's first payroll was entered late; and HR's leave tracker says three people are on leave Thursday — the day of the board meeting.",
+        "ar": "يوم الاتنين. عهدة المكتب المفروض فيها 8,000 ج والعدّ طلع 6,350. وفي نفس الوقت: اتنين مديرين تنفيذيين حجزوا نفس قاعة الاجتماعات الكبيرة الساعة 2 لعملاء مختلفين؛ وأول مرتب للأوفيس بوي الجديد اتسجل متأخر؛ وجدول الإجازات بيقول إن تلاتة ناس أجازة يوم الخميس — يوم اجتماع مجلس الإدارة."
+      },
+      "competency": {
+        "en": "Financial Accuracy",
+        "ar": "الدقة المالية"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s3_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Reconstructing the petty cash: opening balance 8,000. Receipts on file: taxi 420, supplies 1,180, courier 350, kitchen 900 — but the courier receipt is a duplicate of one already reimbursed last month. What is the TRUE missing amount?",
+            "ar": "إعادة تسوية العهدة: الرصيد الافتتاحي 8,000. الإيصالات الموجودة: تاكسي 420، مستلزمات 1,180، شحن 350، بوفيه 900 — لكن إيصال الشحن مكرر من واحد اتصرف الشهر اللي فات. الموجود فعليًا 6,350. كام المبلغ الناقص الحقيقي؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Missing 850: 8,000 − (420+1,180+900) valid receipts = 5,500 expected minimum vs… counted 6,350 → unexplained gap is 850 after excluding the duplicate 350",
+                "ar": "الناقص 850: بعد استبعاد الإيصال المكرر 350، الإيصالات الصحيحة 2,500، فالمفروض يكون موجود 5,500… المعدود 6,350 والفرق غير المبرر 850"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Excludes the duplicate correctly (8,000−2,500=5,500; 6,350−5,500=850 over — the box is 850 OVER, which is itself a red flag)",
+                "ar": "استبعاد المكرر بشكل صحيح — والفرق زيادة 850 وهي إشارة خطر بذاتها"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Missing 1,200: count all receipts as valid",
+                "ar": "الناقص 1,200: باعتبار كل الإيصالات صحيحة"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Missed the duplicate",
+                "ar": "فات عليه الإيصال المكرر"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Missing 1,650: the difference between 8,000 and 6,350",
+                "ar": "الناقص 1,650: الفرق بين 8,000 و6,350"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Ignores receipts entirely",
+                "ar": "تجاهل الإيصالات تمامًا"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Nothing is missing — receipts cover the difference",
+                "ar": "مفيش ناقص — الإيصالات مغطية الفرق"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Arithmetic doesn't support it",
+                "ar": "الحساب لا يدعمه"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s3_st3",
+      "title": {
+        "en": "Process Thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Petty Cash Gap",
+        "ar": "السيناريو الثالث — عجز العهدة"
+      },
+      "intro": {
+        "en": "Monday. The office petty cash box should hold 8,000 EGP but counts 6,350. Meanwhile: two executives double-booked the only large meeting room for client meetings at 2 PM; the new office boy's first payroll was entered late; and HR's leave tracker says three people are on leave Thursday — the day of the board meeting.",
+        "ar": "يوم الاتنين. عهدة المكتب المفروض فيها 8,000 ج والعدّ طلع 6,350. وفي نفس الوقت: اتنين مديرين تنفيذيين حجزوا نفس قاعة الاجتماعات الكبيرة الساعة 2 لعملاء مختلفين؛ وأول مرتب للأوفيس بوي الجديد اتسجل متأخر؛ وجدول الإجازات بيقول إن تلاتة ناس أجازة يوم الخميس — يوم اجتماع مجلس الإدارة."
+      },
+      "competency": {
+        "en": "Process Thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s3_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "This is the third petty-cash discrepancy this year. The box is open to three people with a paper log. Your fix?",
+            "ar": "دي تالت مشكلة عهدة السنة دي. الصندوق مفتوح لتلات أشخاص بدفتر ورقي. إيه إصلاحك؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "One custodian with sole access, digital log with receipt photos, weekly blind count by a second person, and a clear reimbursement cutoff",
+                "ar": "أمين عهدة واحد فقط بصلاحية وحيدة، وسجل رقمي بصور الإيصالات، وجرد أسبوعي مفاجئ من شخص تاني، وموعد قطع واضح للصرف"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Custody + audit trail + separation of duties",
+                "ar": "عهدة واحدة + أثر مراجعة + فصل مهام"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Move everything to a company card and kill petty cash",
+                "ar": "أنقل كل حاجة على كارت شركة وألغي العهدة"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Clean but breaks small daily needs",
+                "ar": "نظيف لكنه يعطل الاحتياجات اليومية الصغيرة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Make all three sign the log for every withdrawal",
+                "ar": "ألزم التلاتة بالتوقيع في الدفتر عند كل صرف"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Same paper process, more signatures",
+                "ar": "نفس العملية الورقية بتوقيعات أكتر"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Announce that the next discrepancy comes out of salaries",
+                "ar": "أعلن إن أي عجز جاي هيتخصم من المرتبات"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Threats, no controls",
+                "ar": "تهديد بلا ضوابط"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s3_st4",
+      "title": {
+        "en": "HR Judgment & Confidentiality",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S3",
+      "scenario_title": {
+        "en": "Scenario Three — The Petty Cash Gap",
+        "ar": "السيناريو الثالث — عجز العهدة"
+      },
+      "intro": {
+        "en": "Monday. The office petty cash box should hold 8,000 EGP but counts 6,350. Meanwhile: two executives double-booked the only large meeting room for client meetings at 2 PM; the new office boy's first payroll was entered late; and HR's leave tracker says three people are on leave Thursday — the day of the board meeting.",
+        "ar": "يوم الاتنين. عهدة المكتب المفروض فيها 8,000 ج والعدّ طلع 6,350. وفي نفس الوقت: اتنين مديرين تنفيذيين حجزوا نفس قاعة الاجتماعات الكبيرة الساعة 2 لعملاء مختلفين؛ وأول مرتب للأوفيس بوي الجديد اتسجل متأخر؛ وجدول الإجازات بيقول إن تلاتة ناس أجازة يوم الخميس — يوم اجتماع مجلس الإدارة."
+      },
+      "competency": {
+        "en": "HR Judgment & Confidentiality",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s3_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "One of the three keyholders privately admits she 'borrowed' 850 for a family emergency and returned part of it, begging you not to tell anyone. She's a good performer. You…",
+            "ar": "واحدة من الثلاثة اعترفت على انفراد إنها \"استلفت\" 850 لظرف عائلي ورجّعت جزء، وبترجوك متقولش لحد. أداؤها كويس. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Explain it must be documented and reported: agree a repayment plan, present the facts with her cooperation as mitigation — sympathy can't erase an integrity breach",
+                "ar": "أوضح إن الموضوع لازم يتوثق ويتبلغ: نتفق على خطة سداد، وأعرض الوقائع مع تعاونها كعامل مخفف — التعاطف لا يمحو مخالفة نزاهة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Compassion within accountability",
+                "ar": "تعاطف داخل إطار المحاسبة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Let her repay quietly and close the matter",
+                "ar": "أخليها ترجّع المبلغ في هدوء وأقفل الموضوع"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "You now co-own the secret",
+                "ar": "بقيت شريك في السر"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Report her for immediate termination — theft is theft",
+                "ar": "أبلغ لفصلها فورًا — السرقة سرقة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Skips context and due process",
+                "ar": "تجاهل السياق والإجراءات العادلة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Lend her the difference personally to square the box",
+                "ar": "أسلّفها الفرق من جيبي عشان العهدة تظبط"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Falsifying the reconciliation",
+                "ar": "تزوير التسوية"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s4_st1",
+      "title": {
+        "en": "Vendor Management & Negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Office Move",
+        "ar": "السيناريو الرابع — نقل المكتب"
+      },
+      "intro": {
+        "en": "The company is moving offices in six weeks. The moving vendor you verbally agreed with at 45,000 EGP sends a contract at 61,000 'due to fuel'. The new landlord asks for the security deposit in cash to his personal account. And during packing, a box of signed HR contracts (with a salary annex) is found open in the shared corridor.",
+        "ar": "الشركة بتنقل مكتبها خلال 6 أسابيع. شركة النقل اللي اتفقتوا معاها شفهيًا على 45,000 ج بعتت عقد بـ 61,000 \"بسبب الوقود\". صاحب المكتب الجديد طالب التأمين كاش على حسابه الشخصي. وأثناء التغليف، كرتونة عقود HR موقّعة (وفيها ملحق مرتبات) اتلقت مفتوحة في الطرقة المشتركة."
+      },
+      "competency": {
+        "en": "Vendor Management & Negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s4_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "How do you respond to the mover's 36% jump?",
+            "ar": "ترد إزاي على زيادة شركة النقل المفاجئة (36%)؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Reply in writing referencing the agreed 45,000, ask for an itemized justification, and get two comparable quotes this week before renegotiating",
+                "ar": "أرد كتابيًا بالإشارة للاتفاق على 45,000، وأطلب تبرير مفصل بالبنود، وأجيب عرضين مماثلين خلال الأسبوع قبل إعادة التفاوض"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Paper trail + BATNA before pressure builds",
+                "ar": "توثيق + بدائل قبل ما الضغط يزيد"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Split the difference at 53,000 to save time",
+                "ar": "أقسم الفرق على 53,000 لتوفير الوقت"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Rewards the ambush",
+                "ar": "مكافأة الكمين"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Cancel and find another mover immediately",
+                "ar": "ألغي فورًا وأدور على شركة تانية"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Decisive but risks the timeline without a fallback ready",
+                "ar": "حاسم لكنه يهدد الجدول بلا بديل جاهز"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Accept — six weeks is too tight to argue",
+                "ar": "أقبل — الستة أسابيع وقت ضيق للجدال"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Caving teaches vendors to ambush",
+                "ar": "الاستسلام يعلّم الموردين الكمائن"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s4_st2",
+      "title": {
+        "en": "Financial Red Flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Office Move",
+        "ar": "السيناريو الرابع — نقل المكتب"
+      },
+      "intro": {
+        "en": "The company is moving offices in six weeks. The moving vendor you verbally agreed with at 45,000 EGP sends a contract at 61,000 'due to fuel'. The new landlord asks for the security deposit in cash to his personal account. And during packing, a box of signed HR contracts (with a salary annex) is found open in the shared corridor.",
+        "ar": "الشركة بتنقل مكتبها خلال 6 أسابيع. شركة النقل اللي اتفقتوا معاها شفهيًا على 45,000 ج بعتت عقد بـ 61,000 \"بسبب الوقود\". صاحب المكتب الجديد طالب التأمين كاش على حسابه الشخصي. وأثناء التغليف، كرتونة عقود HR موقّعة (وفيها ملحق مرتبات) اتلقت مفتوحة في الطرقة المشتركة."
+      },
+      "competency": {
+        "en": "Financial Red Flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s4_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The landlord's 'cash to my personal account' deposit request — your move?",
+            "ar": "طلب صاحب المكتب دفع التأمين كاش على حسابه الشخصي — تتصرف إزاي؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Decline politely: payment must be traceable, to the entity named in the lease, with an official receipt — or the terms get renegotiated",
+                "ar": "أرفض بأدب: الدفع لازم يكون موثّق وباسم الكيان المذكور في العقد وبإيصال رسمي — أو نعيد التفاوض على الشروط"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Traceability protects the company legally",
+                "ar": "التتبع يحمي الشركة قانونيًا"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Pay but keep an internal memo of the payment",
+                "ar": "أدفع مع مذكرة داخلية بالدفع"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "A memo isn't a receipt from him",
+                "ar": "المذكرة مش إيصال منه"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Pay half now cash, half later by transfer",
+                "ar": "أدفع نص كاش دلوقتي ونص تحويل بعدين"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Half-compliant is non-compliant",
+                "ar": "نص التزام يعني لا التزام"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Ask legal to review the lease clause first",
+                "ar": "أطلب من القانونية مراجعة بند التأمين الأول"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Sensible but slower than a clear refusal",
+                "ar": "منطقي لكنه أبطأ من رفض واضح"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s4_st3",
+      "title": {
+        "en": "Confidentiality Incident Response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Office Move",
+        "ar": "السيناريو الرابع — نقل المكتب"
+      },
+      "intro": {
+        "en": "The company is moving offices in six weeks. The moving vendor you verbally agreed with at 45,000 EGP sends a contract at 61,000 'due to fuel'. The new landlord asks for the security deposit in cash to his personal account. And during packing, a box of signed HR contracts (with a salary annex) is found open in the shared corridor.",
+        "ar": "الشركة بتنقل مكتبها خلال 6 أسابيع. شركة النقل اللي اتفقتوا معاها شفهيًا على 45,000 ج بعتت عقد بـ 61,000 \"بسبب الوقود\". صاحب المكتب الجديد طالب التأمين كاش على حسابه الشخصي. وأثناء التغليف، كرتونة عقود HR موقّعة (وفيها ملحق مرتبات) اتلقت مفتوحة في الطرقة المشتركة."
+      },
+      "competency": {
+        "en": "Confidentiality Incident Response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s4_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The open box of signed contracts in the corridor — first hour actions?",
+            "ar": "كرتونة العقود المفتوحة في الطرقة — إيه تصرفك في أول ساعة؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Secure the box immediately, inventory contents against the HR register, determine exposure window and who passed by, document, inform management — then set a sealed chain-of-custody rule for all sensitive boxes in the move",
+                "ar": "أأمّن الكرتونة فورًا، وأجرد محتوياتها على سجل HR، وأحدد فترة الانكشاف ومين مرّ، وأوثّق وأبلغ الإدارة — وبعدها قاعدة تغليف مختوم وتسليم موثق لكل الصناديق الحساسة في النقل"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Contain, assess, document, prevent",
+                "ar": "احتواء وتقييم وتوثيق ومنع"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Seal it and move it to your office — done",
+                "ar": "أقفلها وأنقلها لمكتبي وخلاص"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Contained but unassessed and undocumented",
+                "ar": "احتواء بلا تقييم ولا توثيق"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ask who left it open and discipline them",
+                "ar": "أدور مين سابها مفتوحة وأجازيه"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Blame before containment",
+                "ar": "لوم قبل الاحتواء"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Say nothing — probably no one looked inside",
+                "ar": "مقولش حاجة — غالبًا محدش بص جواها"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Hope is not incident response",
+                "ar": "التمني مش خطة حوادث"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s4_st4",
+      "title": {
+        "en": "Policy Design & Prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S4",
+      "scenario_title": {
+        "en": "Scenario Four — The Office Move",
+        "ar": "السيناريو الرابع — نقل المكتب"
+      },
+      "intro": {
+        "en": "The company is moving offices in six weeks. The moving vendor you verbally agreed with at 45,000 EGP sends a contract at 61,000 'due to fuel'. The new landlord asks for the security deposit in cash to his personal account. And during packing, a box of signed HR contracts (with a salary annex) is found open in the shared corridor.",
+        "ar": "الشركة بتنقل مكتبها خلال 6 أسابيع. شركة النقل اللي اتفقتوا معاها شفهيًا على 45,000 ج بعتت عقد بـ 61,000 \"بسبب الوقود\". صاحب المكتب الجديد طالب التأمين كاش على حسابه الشخصي. وأثناء التغليف، كرتونة عقود HR موقّعة (وفيها ملحق مرتبات) اتلقت مفتوحة في الطرقة المشتركة."
+      },
+      "competency": {
+        "en": "Policy Design & Prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s4_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Management asks for a policy so the move never creates these problems again. The strongest proposal?",
+            "ar": "الإدارة طلبت سياسة تمنع تكرار مشاكل النقل دي. إيه أقوى اقتراح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A move playbook: written quotes only with change-order rules, payments only to contracted entities, sensitive documents sealed + tracked custody, and a single accountable move coordinator",
+                "ar": "دليل نقل: عروض مكتوبة فقط مع قواعد لأي تعديل سعر، ومدفوعات للكيانات المتعاقدة فقط، ومستندات حساسة مختومة بعهدة متتبعة، ومنسق نقل واحد مسؤول"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Codifies all three failure modes",
+                "ar": "يقنّن أنماط الفشل الثلاثة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Require director sign-off on every move expense",
+                "ar": "توقيع مدير على كل مصروف نقل"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Approval ≠ process",
+                "ar": "الموافقة مش إجراء"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Outsource the whole move to one big firm next time",
+                "ar": "إسناد النقل كله لشركة كبيرة المرة الجاية"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Transfers, doesn't fix, the gaps",
+                "ar": "نقل الفجوات لا سدّها"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "A memo telling staff to be careful with boxes",
+                "ar": "تعميم يطلب من الموظفين الحرص على الكراتين"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Awareness without procedure",
+                "ar": "توعية بلا إجراء"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s5_st1",
+      "title": {
+        "en": "Prioritization & Delegation",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S5",
+      "scenario_title": {
+        "en": "Scenario Five — Ramadan Hours & the Bank Error",
+        "ar": "السيناريو الخامس — مواعيد رمضان وخطأ البنك"
+      },
+      "intro": {
+        "en": "First week of Ramadan: working hours drop to 6/day but the month-end close can't move. The bank bounced 4 salary transfers for IBAN errors; those employees are asking where their pay is. A department manager privately asks you what his colleague earns 'to calibrate a raise request'. And overtime claims for the inventory team just arrived.",
+        "ar": "أول أسبوع في رمضان: ساعات العمل بقت 6 والساعة النهائية لإقفال الشهر ثابتة. البنك رجّع 4 تحويلات مرتبات بسبب أخطاء IBAN؛ والموظفين دول بيسألوا فين مرتباتهم. مدير قسم سألك على انفراد زميله بياخد كام \"عشان يظبط طلب زيادة\". ومطالبات الأوفرتايم بتاعة فريق الجرد وصلت."
+      },
+      "competency": {
+        "en": "Prioritization & Delegation",
+        "ar": "ترتيب الأولويات والتفويض"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s5_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "With 6-hour days, what happens first today?",
+            "ar": "بيوم شغل 6 ساعات، إيه اللي يحصل الأول النهارده؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Fix and resubmit the 4 bounced salaries this morning with direct updates to the affected employees — pay in hand beats everything; delegate overtime intake to a template",
+                "ar": "أصلّح الـ 4 تحويلات المرتجعة وأعيد إرسالها الصبح مع تحديث مباشر للموظفين المتأثرين — المرتب في الإيد قبل أي حاجة؛ وأفوّض استلام الأوفرتايم بنموذج جاهز"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "People's salaries are the hard deadline",
+                "ar": "مرتبات الناس هي الموعد الحرج الحقيقي"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Start with month-end close — it has a fixed deadline",
+                "ar": "أبدأ بإقفال الشهر — ميعاده ثابت"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Important, but 4 families are unpaid today",
+                "ar": "مهم لكن 4 بيوت من غير مرتب النهارده"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Handle the manager's salary question first — he's senior",
+                "ar": "أرد على سؤال المدير الأول — منصبه أعلى"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Seniority isn't urgency",
+                "ar": "الأقدمية مش أولوية"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Process overtime claims first — they're time-stamped",
+                "ar": "أظبط الأوفرتايم الأول — عليه توقيتات"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Delegable paperwork",
+                "ar": "أوراق قابلة للتفويض"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s5_st2",
+      "title": {
+        "en": "Financial Accuracy",
+        "ar": "الدقة المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S5",
+      "scenario_title": {
+        "en": "Scenario Five — Ramadan Hours & the Bank Error",
+        "ar": "السيناريو الخامس — مواعيد رمضان وخطأ البنك"
+      },
+      "intro": {
+        "en": "First week of Ramadan: working hours drop to 6/day but the month-end close can't move. The bank bounced 4 salary transfers for IBAN errors; those employees are asking where their pay is. A department manager privately asks you what his colleague earns 'to calibrate a raise request'. And overtime claims for the inventory team just arrived.",
+        "ar": "أول أسبوع في رمضان: ساعات العمل بقت 6 والساعة النهائية لإقفال الشهر ثابتة. البنك رجّع 4 تحويلات مرتبات بسبب أخطاء IBAN؛ والموظفين دول بيسألوا فين مرتباتهم. مدير قسم سألك على انفراد زميله بياخد كام \"عشان يظبط طلب زيادة\". ومطالبات الأوفرتايم بتاعة فريق الجرد وصلت."
+      },
+      "competency": {
+        "en": "Financial Accuracy",
+        "ar": "الدقة المالية"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s5_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Inventory overtime: 6 staff worked 3 extra hours each for 4 nights. Ramadan policy pays overtime at 1.5× on a base of 40 EGP/hour, but one of the four nights was a public holiday paid at 2×. What is the total?",
+            "ar": "أوفرتايم الجرد: 6 موظفين اشتغلوا 3 ساعات إضافية لمدة 4 ليالي. سياسة رمضان بتدفع 1.5× على أساس 40 ج/ساعة، لكن ليلة من الأربعة كانت إجازة رسمية بتتدفع 2×. الإجمالي كام؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "4,680 EGP — 3 nights × (6×3×40×1.5=1,080) + 1 night × (6×3×40×2=1,440)",
+                "ar": "4,680 ج — 3 ليالي × 1,080 + ليلة × 1,440"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Correct split of rates",
+                "ar": "فصل صحيح للمعدلات"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "4,320 EGP — all four nights at 1.5×",
+                "ar": "4,320 ج — الأربع ليالي كلها بـ 1.5×"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Missed the holiday night",
+                "ar": "فاتت ليلة الإجازة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "5,760 EGP — all four nights at 2×",
+                "ar": "5,760 ج — الأربع ليالي بـ 2×"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Overpays three nights",
+                "ar": "دفع زائد لتلات ليالي"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "2,880 EGP — no multiplier, base rate",
+                "ar": "2,880 ج — بالسعر الأساسي من غير معامل"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Ignores the policy entirely",
+                "ar": "تجاهل السياسة كلها"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s5_st3",
+      "title": {
+        "en": "Process Thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S5",
+      "scenario_title": {
+        "en": "Scenario Five — Ramadan Hours & the Bank Error",
+        "ar": "السيناريو الخامس — مواعيد رمضان وخطأ البنك"
+      },
+      "intro": {
+        "en": "First week of Ramadan: working hours drop to 6/day but the month-end close can't move. The bank bounced 4 salary transfers for IBAN errors; those employees are asking where their pay is. A department manager privately asks you what his colleague earns 'to calibrate a raise request'. And overtime claims for the inventory team just arrived.",
+        "ar": "أول أسبوع في رمضان: ساعات العمل بقت 6 والساعة النهائية لإقفال الشهر ثابتة. البنك رجّع 4 تحويلات مرتبات بسبب أخطاء IBAN؛ والموظفين دول بيسألوا فين مرتباتهم. مدير قسم سألك على انفراد زميله بياخد كام \"عشان يظبط طلب زيادة\". ومطالبات الأوفرتايم بتاعة فريق الجرد وصلت."
+      },
+      "competency": {
+        "en": "Process Thinking",
+        "ar": "التفكير في الإجراءات"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s5_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "IBAN errors bounced salaries twice this year already. Root fix?",
+            "ar": "أخطاء الـ IBAN رجّعت مرتبات مرتين قبل كده السنة دي. إيه الحل الجذري؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Validate at the source: IBAN checksum validation on entry, a pre-transfer bank file validation step, and employees confirm their own details in a self-service portal annually",
+                "ar": "تحقق من المصدر: فحص صحة الـ IBAN عند الإدخال، وخطوة تحقق من ملف البنك قبل الإرسال، وتأكيد سنوي من الموظف نفسه على بياناته"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Validation at entry beats correction after bounce",
+                "ar": "التحقق عند الإدخال أوفر من التصحيح بعد الارتجاع"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Send the whole file to the bank a day earlier",
+                "ar": "أبعت الملف للبنك بدري بيوم"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Earlier failure isn't fewer failures",
+                "ar": "الفشل بدري مش فشل أقل"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Have two people re-key all IBANs each month",
+                "ar": "اتنين يعيدوا إدخال كل الـ IBANات شهريًا"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "More manual work, same error class",
+                "ar": "شغل يدوي أكتر بنفس نوع الخطأ"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Ask the bank to fix obvious typos on their side",
+                "ar": "أطلب من البنك يصحح الأخطاء الواضحة عندهم"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Outsourcing your data quality",
+                "ar": "تصدير جودة بياناتك للغير"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s5_st4",
+      "title": {
+        "en": "HR Judgment & Confidentiality",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S5",
+      "scenario_title": {
+        "en": "Scenario Five — Ramadan Hours & the Bank Error",
+        "ar": "السيناريو الخامس — مواعيد رمضان وخطأ البنك"
+      },
+      "intro": {
+        "en": "First week of Ramadan: working hours drop to 6/day but the month-end close can't move. The bank bounced 4 salary transfers for IBAN errors; those employees are asking where their pay is. A department manager privately asks you what his colleague earns 'to calibrate a raise request'. And overtime claims for the inventory team just arrived.",
+        "ar": "أول أسبوع في رمضان: ساعات العمل بقت 6 والساعة النهائية لإقفال الشهر ثابتة. البنك رجّع 4 تحويلات مرتبات بسبب أخطاء IBAN؛ والموظفين دول بيسألوا فين مرتباتهم. مدير قسم سألك على انفراد زميله بياخد كام \"عشان يظبط طلب زيادة\". ومطالبات الأوفرتايم بتاعة فريق الجرد وصلت."
+      },
+      "competency": {
+        "en": "HR Judgment & Confidentiality",
+        "ar": "حكم الموارد البشرية والسرية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s5_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The manager pressing you for his colleague's salary 'just as a range' — your answer?",
+            "ar": "المدير اللي بيلح يعرف مرتب زميله \"حتى كنطاق\" — ردك إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Decline clearly: individual salaries are confidential — offer what IS shareable: the salary band for the role and the criteria a raise request is judged on",
+                "ar": "أرفض بوضوح: المرتبات الفردية سرية — وأقدّم المتاح مشاركته: نطاق الوظيفة والمعايير اللي طلب الزيادة بيتقيّم بيها"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Holds the line while staying helpful",
+                "ar": "حماية السرية مع تقديم بديل مفيد"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Give a vague hint ('a bit higher than yours')",
+                "ar": "أدي تلميح مبهم (\"أعلى منك شوية\")"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "A hint IS a disclosure",
+                "ar": "التلميح إفصاح"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refuse and report his request to his director",
+                "ar": "أرفض وأبلغ مديره بالطلب"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Escalating a question as if it were a violation",
+                "ar": "تصعيد سؤال كأنه مخالفة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Share it — managers need context for raises",
+                "ar": "أقوله — المديرين محتاجين سياق للزيادات"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Breaches confidentiality policy outright",
+                "ar": "خرق مباشر لسياسة السرية"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s6_st1",
+      "title": {
+        "en": "Financial Red Flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S6",
+      "scenario_title": {
+        "en": "Scenario Six — Audit Week",
+        "ar": "السيناريو السادس — أسبوع المراجعة"
+      },
+      "intro": {
+        "en": "External auditors arrive Sunday. Thursday afternoon you discover: a supplier file where three invoices are photocopies with sequential numbers dated weeks apart; the catering contract renewal (expiring during audit week) landed on your desk with a 20% increase; and the fixed-asset register hasn't been updated since the office move.",
+        "ar": "المراجعين الخارجيين جايين الأحد. الخميس بعد الضهر اكتشفت: ملف مورد فيه 3 فواتير صور ضوئية بأرقام متسلسلة رغم إن تواريخها بأسابيع متباعدة؛ وعقد الكاترينج (اللي بينتهي أثناء أسبوع المراجعة) على مكتبك بزيادة 20%؛ وسجل الأصول الثابتة ما اتحدثش من بعد نقل المكتب."
+      },
+      "competency": {
+        "en": "Financial Red Flags",
+        "ar": "إشارات الخطر المالية"
+      },
+      "stage": 1,
+      "items": [
+        {
+          "item_id": "admin_s6_st1_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The sequential photocopied invoices — what do they suggest and what do you do before Sunday?",
+            "ar": "الفواتير المتسلسلة المصورة — بتقول إيه وتتصرف إزاي قبل الأحد؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Classic fabrication pattern: pull the originals and payment records, verify the supplier's registration, quietly document, and brief management + the auditors proactively — hiding it from an audit compounds it",
+                "ar": "نمط تزوير كلاسيكي: أطلب الأصول وسجلات الدفع، وأتحقق من قيد المورد، وأوثّق في هدوء، وأصارح الإدارة والمراجعين استباقيًا — إخفاؤه عن مراجعة بيضاعفه"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Sequential+photocopied+spread dates = red flag; disclose, don't bury",
+                "ar": "تسلسل + صور + تواريخ متباعدة = إنذار؛ الإفصاح لا الدفن"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Ask the supplier to resend originals and file them",
+                "ar": "أطلب من المورد الأصول وأحفظها"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Cures the paperwork, not the pattern",
+                "ar": "علاج الورق لا النمط"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Remove the file from the audit sample",
+                "ar": "أشيل الملف من عينة المراجعة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Obstruction",
+                "ar": "عرقلة مراجعة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Confront the employee who filed them today",
+                "ar": "أواجه الموظف اللي قيّدها النهارده"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Tips off before facts are secured",
+                "ar": "تنبيه قبل تأمين الحقائق"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s6_st2",
+      "title": {
+        "en": "Vendor Management & Negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S6",
+      "scenario_title": {
+        "en": "Scenario Six — Audit Week",
+        "ar": "السيناريو السادس — أسبوع المراجعة"
+      },
+      "intro": {
+        "en": "External auditors arrive Sunday. Thursday afternoon you discover: a supplier file where three invoices are photocopies with sequential numbers dated weeks apart; the catering contract renewal (expiring during audit week) landed on your desk with a 20% increase; and the fixed-asset register hasn't been updated since the office move.",
+        "ar": "المراجعين الخارجيين جايين الأحد. الخميس بعد الضهر اكتشفت: ملف مورد فيه 3 فواتير صور ضوئية بأرقام متسلسلة رغم إن تواريخها بأسابيع متباعدة؛ وعقد الكاترينج (اللي بينتهي أثناء أسبوع المراجعة) على مكتبك بزيادة 20%؛ وسجل الأصول الثابتة ما اتحدثش من بعد نقل المكتب."
+      },
+      "competency": {
+        "en": "Vendor Management & Negotiation",
+        "ar": "إدارة الموردين والتفاوض"
+      },
+      "stage": 2,
+      "items": [
+        {
+          "item_id": "admin_s6_st2_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The catering renewal (+20%) expires mid-audit. You…",
+            "ar": "تجديد الكاترينج (+20%) بينتهي في نص أسبوع المراجعة. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Negotiate a short bridge extension at current rates through audit week, then run a proper renewal with justification and alternatives after",
+                "ar": "أتفاوض على مدّ قصير بالأسعار الحالية لتغطية أسبوع المراجعة، وبعدها تجديد أصولي بمبررات وبدائل"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Decouple the urgent from the negotiable",
+                "ar": "فصل العاجل عن القابل للتفاوض"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Sign the renewal now — no time for interruptions this week",
+                "ar": "أوقّع التجديد فورًا — مفيش وقت لانقطاع الأسبوع ده"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Deadline pressure priced at 20%",
+                "ar": "ضغط الوقت اتسعّر بـ 20%"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Let it lapse and order meals ad hoc during the audit",
+                "ar": "أسيبه ينتهي ونطلب أكل يوم بيوم وقت المراجعة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Operational chaos during your most visible week",
+                "ar": "فوضى تشغيلية في أكثر أسبوع مكشوف"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Demand a 20% decrease as a counter-anchor",
+                "ar": "أطلب خصم 20% كرد على طلبهم"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Aggressive anchor without alternatives ready",
+                "ar": "تفاوض حاد بلا بدائل جاهزة"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s6_st3",
+      "title": {
+        "en": "Incident Response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S6",
+      "scenario_title": {
+        "en": "Scenario Six — Audit Week",
+        "ar": "السيناريو السادس — أسبوع المراجعة"
+      },
+      "intro": {
+        "en": "External auditors arrive Sunday. Thursday afternoon you discover: a supplier file where three invoices are photocopies with sequential numbers dated weeks apart; the catering contract renewal (expiring during audit week) landed on your desk with a 20% increase; and the fixed-asset register hasn't been updated since the office move.",
+        "ar": "المراجعين الخارجيين جايين الأحد. الخميس بعد الضهر اكتشفت: ملف مورد فيه 3 فواتير صور ضوئية بأرقام متسلسلة رغم إن تواريخها بأسابيع متباعدة؛ وعقد الكاترينج (اللي بينتهي أثناء أسبوع المراجعة) على مكتبك بزيادة 20%؛ وسجل الأصول الثابتة ما اتحدثش من بعد نقل المكتب."
+      },
+      "competency": {
+        "en": "Incident Response",
+        "ar": "التعامل مع حوادث السرية"
+      },
+      "stage": 3,
+      "items": [
+        {
+          "item_id": "admin_s6_st3_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "The fixed-asset register is stale and the audit starts in 3 days. You…",
+            "ar": "سجل الأصول مش محدث والمراجعة بعد 3 أيام. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Run a rapid physical verification of high-value items now, update what's verifiable, and disclose the register's status honestly with a completion plan — auditors punish concealment, not work-in-progress",
+                "ar": "أعمل جرد سريع للأصول عالية القيمة فورًا، وأحدّث اللي اتحقق منه، وأفصح بصدق عن حالة السجل مع خطة استكمال — المراجعين بيحاسبوا على الإخفاء مش على الشغل الجاري"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Honest partial beats fabricated complete",
+                "ar": "الجزئي الصادق أفضل من الكامل المفبرك"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Update the register from the move contractor's box list",
+                "ar": "أحدّث السجل من قوائم كراتين شركة النقل"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Paper matching isn't verification",
+                "ar": "مطابقة ورق مش تحقق فعلي"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Mark last year's register 'current' and hope",
+                "ar": "أعلّم على سجل السنة اللي فاتت \"محدث\" وأتمنى"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Misrepresentation to auditors",
+                "ar": "تضليل للمراجعين"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Ask to postpone the audit two weeks",
+                "ar": "أطلب تأجيل المراجعة أسبوعين"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Signals disorder; rarely granted",
+                "ar": "إشارة فوضى ونادراً ما يُقبل"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "admin_s6_st4",
+      "title": {
+        "en": "Policy Design & Prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "time_limit_seconds": 120,
+      "weight_group": "role_specific",
+      "scenario_id": "ADMIN-S6",
+      "scenario_title": {
+        "en": "Scenario Six — Audit Week",
+        "ar": "السيناريو السادس — أسبوع المراجعة"
+      },
+      "intro": {
+        "en": "External auditors arrive Sunday. Thursday afternoon you discover: a supplier file where three invoices are photocopies with sequential numbers dated weeks apart; the catering contract renewal (expiring during audit week) landed on your desk with a 20% increase; and the fixed-asset register hasn't been updated since the office move.",
+        "ar": "المراجعين الخارجيين جايين الأحد. الخميس بعد الضهر اكتشفت: ملف مورد فيه 3 فواتير صور ضوئية بأرقام متسلسلة رغم إن تواريخها بأسابيع متباعدة؛ وعقد الكاترينج (اللي بينتهي أثناء أسبوع المراجعة) على مكتبك بزيادة 20%؛ وسجل الأصول الثابتة ما اتحدثش من بعد نقل المكتب."
+      },
+      "competency": {
+        "en": "Policy Design & Prevention",
+        "ar": "تصميم السياسات والوقاية"
+      },
+      "stage": 4,
+      "items": [
+        {
+          "item_id": "admin_s6_st4_q",
+          "type": "mcq",
+          "prompt": {
+            "en": "Post-audit, you're asked for one change that prevents all three findings. Best answer?",
+            "ar": "بعد المراجعة، مطلوب منك تغيير واحد يمنع الملاحظات التلاتة. أفضل إجابة؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "A monthly close checklist with owners: supplier-document verification, contract-expiry radar (90/60/30 days), and rolling asset spot-checks — reviewed in a 30-minute monthly ops meeting",
+                "ar": "قائمة إقفال شهرية بمسؤولين: تحقق من مستندات الموردين، ورادار انتهاء العقود (90/60/30 يوم)، وجرد عينات دوري للأصول — تتراجع في اجتماع شهري 30 دقيقة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "One cadence catches all three classes early",
+                "ar": "إيقاع واحد يلتقط الأنواع الثلاثة مبكرًا"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Hire an internal auditor",
+                "ar": "تعيين مراجع داخلي"
+              },
+              "score": 2,
+              "rationale": {
+                "en": "Helps, but role ≠ process; costlier",
+                "ar": "يساعد لكنه وظيفة لا إجراء وأغلى"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Move everything to a new ERP next quarter",
+                "ar": "نقل كل حاجة لـ ERP جديد الربع الجاي"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Tool-first thinking again",
+                "ar": "التفكير بالأداة قبل الإجراء"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Quarterly all-staff compliance training",
+                "ar": "تدريب التزام ربع سنوي لكل الموظفين"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Training without checkpoints fades",
+                "ar": "تدريب بلا نقاط فحص بيتبخر"
+              }
             }
           ]
         }

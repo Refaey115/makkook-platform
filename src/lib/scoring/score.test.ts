@@ -4,67 +4,90 @@ import { bandFor } from "./bands";
 import type { Assessment } from "@/lib/content";
 import type { ScoringConfig } from "@/lib/config";
 
-const BANDS = { excellent: 85, strong: 70, meets_bar: 50 };
+const BANDS = { exceptional: 80, strong: 60, threshold: 45 };
+const L = (s: string) => ({ en: s, ar: s });
 
-function section(id: string) {
+function mcqSection(id: string, group?: string) {
   return {
     section_id: id,
-    title: id,
+    title: L(id),
     time_limit_seconds: 600,
+    weight_group: group,
     items: [
-      { item_id: `${id}_1`, type: "mcq", prompt: "q1", options: [{ id: "A", text: "a", score: 1 }, { id: "B", text: "b", score: 0 }] },
-      { item_id: `${id}_2`, type: "mcq", prompt: "q2", options: [{ id: "A", text: "a", score: 1 }, { id: "B", text: "b", score: 0 }] },
+      { item_id: `${id}_1`, type: "mcq" as const, prompt: L("q1"), options: [{ id: "A", text: L("a"), score: 1 }, { id: "B", text: L("b"), score: 0 }] },
+      { item_id: `${id}_2`, type: "mcq" as const, prompt: L("q2"), options: [{ id: "A", text: L("a"), score: 1 }, { id: "B", text: L("b"), score: 0 }] },
     ],
   };
 }
+
 const ASSESSMENT: Assessment = {
   role_key: "ai_engineer",
-  language: "en",
-  sections: [section("logic"), section("numerical"), section("role_knowledge"), section("communication")],
+  languages: ["en", "ar"],
+  default_language: "en",
+  sections: [
+    // Unscored Big Five — must be excluded from the composite entirely.
+    {
+      section_id: "big_five",
+      title: L("Work Style"),
+      time_limit_seconds: 600,
+      scored: false,
+      items: [{ item_id: "b5_1", type: "likert", domain: "O", prompt: L("x"), options: [{ id: "A", text: L("1"), score: 1 }, { id: "E", text: L("5"), score: 5 }] }],
+    },
+    mcqSection("logic"),
+    mcqSection("numerical"),
+    mcqSection("communication"),
+    // Two stage-sections sharing one weight group (like CPS stages).
+    { ...mcqSection("stage1", "role_specific"), items: [{ item_id: "s1_q", type: "mcq", prompt: L("s1"), options: [{ id: "A", text: L("best"), score: 3 }, { id: "B", text: L("bad"), score: 0 }] }] },
+    { ...mcqSection("stage2", "role_specific"), items: [{ item_id: "s2_q", type: "mcq", prompt: L("s2"), options: [{ id: "A", text: L("best"), score: 3 }, { id: "B", text: L("mid"), score: 1 }] }] },
+  ],
 };
+
 const CONFIG: ScoringConfig = {
   bands: BANDS,
-  roles: { ai_engineer: { weights: { logic: 0.35, numerical: 0.25, role_knowledge: 0.3, communication: 0.1 } } },
+  roles: { ai_engineer: { weights: { logic: 0.3, numerical: 0.2, communication: 0.2, role_specific: 0.3 } } },
 };
-const tmpl = (s: string, b: string) => `${s}:${b}`;
+const tmpl = (g: string, b: string) => `${g}:${b}`;
 
-describe("band thresholds (spec §5.1)", () => {
-  it("maps composite to the right band at every boundary", () => {
-    expect(bandFor(85, BANDS)).toBe("Excellent");
-    expect(bandFor(84, BANDS)).toBe("Strong");
-    expect(bandFor(70, BANDS)).toBe("Strong");
-    expect(bandFor(69, BANDS)).toBe("Meets bar");
-    expect(bandFor(50, BANDS)).toBe("Meets bar");
-    expect(bandFor(49, BANDS)).toBe("Below bar");
+describe("CPS band thresholds", () => {
+  it("maps percentage to the right band at every boundary", () => {
+    expect(bandFor(80, BANDS)).toBe("Exceptional");
+    expect(bandFor(79, BANDS)).toBe("Strong");
+    expect(bandFor(60, BANDS)).toBe("Strong");
+    expect(bandFor(59, BANDS)).toBe("Threshold");
+    expect(bandFor(45, BANDS)).toBe("Threshold");
+    expect(bandFor(44, BANDS)).toBe("Below");
   });
 });
 
-describe("weighted-composite scoring golden vector (spec §5.1, §6)", () => {
-  // logic 100, numerical 50, role_knowledge 0, communication 100
+describe("weighted-composite scoring with weight groups", () => {
+  // logic 100, numerical 50, communication 0, role_specific: (3+1)/6 = 67
   const responses = [
+    { itemId: "b5_1", rawScore: 5 }, // must NOT leak into the composite
     { itemId: "logic_1", rawScore: 1 }, { itemId: "logic_2", rawScore: 1 },
     { itemId: "numerical_1", rawScore: 1 }, { itemId: "numerical_2", rawScore: 0 },
-    { itemId: "role_knowledge_1", rawScore: 0 }, { itemId: "role_knowledge_2", rawScore: 0 },
-    { itemId: "communication_1", rawScore: 1 }, { itemId: "communication_2", rawScore: 1 },
+    { itemId: "communication_1", rawScore: 0 }, { itemId: "communication_2", rawScore: 0 },
+    { itemId: "s1_q", rawScore: 3 },
+    { itemId: "s2_q", rawScore: 1 },
   ];
   const r = scoreSession({ assessment: ASSESSMENT, responses, roleKey: "ai_engineer", scoring: CONFIG, template: tmpl });
 
-  it("computes section percentages", () => {
-    expect(r.sectionScores).toEqual({ logic: 100, numerical: 50, role_knowledge: 0, communication: 100 });
+  it("aggregates stage-sections into their weight group", () => {
+    expect(r.sectionScores).toEqual({ logic: 100, numerical: 50, communication: 0, role_specific: 67 });
+    expect("big_five" in r.sectionScores).toBe(false);
   });
-  it("computes the weighted composite (0.35·100+0.25·50+0.30·0+0.10·100 = 57.5 → 58)", () => {
-    expect(r.composite).toBe(58);
-    expect(r.compositeBand).toBe("Meets bar");
+  it("computes the weighted composite (0.3·100+0.2·50+0.2·0+0.3·67 = 60.1 → 60, Strong)", () => {
+    expect(r.composite).toBe(60);
+    expect(r.compositeBand).toBe("Strong");
   });
-  it("picks top-2 strengths and bottom-2 development areas with templated text", () => {
-    expect(r.strengths.map((e) => e.section)).toEqual(["logic", "communication"]);
-    expect(r.developmentAreas.map((e) => e.section)).toEqual(["role_knowledge", "numerical"]);
-    expect(r.strengths[0].text).toBe("logic:Excellent");
-    expect(r.developmentAreas[0].text).toBe("role_knowledge:Below bar");
+  it("ranks strengths (top 2) and development areas (bottom 2) with templated text", () => {
+    expect(r.strengths.map((e) => e.section)).toEqual(["logic", "role_specific"]);
+    expect(r.developmentAreas.map((e) => e.section)).toEqual(["communication", "numerical"]);
+    expect(r.strengths[0].text).toBe("logic:Exceptional");
+    expect(r.developmentAreas[0].text).toBe("communication:Below");
   });
-  it("unanswered items score 0 (missing responses)", () => {
+  it("scores missing responses as 0", () => {
     const partial = scoreSession({ assessment: ASSESSMENT, responses: [{ itemId: "logic_1", rawScore: 1 }], roleKey: "ai_engineer", scoring: CONFIG, template: tmpl });
-    expect(partial.sectionScores.logic).toBe(50); // 1 of 2 correct
-    expect(partial.sectionScores.numerical).toBe(0);
+    expect(partial.sectionScores.logic).toBe(50);
+    expect(partial.sectionScores.role_specific).toBe(0);
   });
 });

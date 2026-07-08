@@ -18,6 +18,8 @@ export function InfoForm({ roleKey }: { roleKey: string }) {
       onSubmit={(e) => {
         e.preventDefault();
         setError("");
+        // Best-effort fullscreen (CPS spec §2) — must happen on a user gesture.
+        document.documentElement.requestFullscreen?.().catch(() => {});
         start(async () => {
           try {
             await startAssessment({ roleKey, fullName, email, phone });

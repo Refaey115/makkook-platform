@@ -1,29 +1,98 @@
 import { BandChip } from "@/components/ui/primitives";
 import { BAND_COLOR, type Band } from "@/lib/scoring/bands";
 import { NotesForm } from "@/components/report/NotesForm";
-import type { LoadedReport } from "@/lib/report";
+import type { LoadedReport, RadarAxis } from "@/lib/report";
+
+// Interviewer report (CPS spec §6.1): header → score cards → radar + flags →
+// section bars → strengths/dev → Big Five profile → stage-by-stage review with
+// rationale → timeline → notes. Also rendered by Puppeteer for the PDF.
 
 const SUMMARY: Record<string, string> = {
-  Excellent: "Top-tier result — well above the bar across the board.",
+  Exceptional: "Top-tier result — well above the bar across the board.",
   Strong: "A strong result — above the bar for this role.",
-  "Meets bar": "Meets the bar — borderline; weigh against other signals.",
-  "Below bar": "Below the bar for this role on this assessment.",
+  Threshold: "At the threshold — usable signal; weigh against other evidence.",
+  Below: "Below the bar for this role on this assessment.",
 };
 
-function ScoreEntry({ e }: { e: { title: string; score: number; text: string } }) {
+function scoreColor(score: number, max: number): string {
+  if (max === 0) return "var(--muted)";
+  const r = score / max;
+  return r >= 0.8 ? BAND_COLOR.Exceptional : r >= 0.6 ? BAND_COLOR.Strong : r >= 0.4 ? BAND_COLOR.Threshold : BAND_COLOR.Below;
+}
+
+/** Pure-SVG radar chart — the report's primary visual (spec §6.1). */
+function Radar({ axes }: { axes: RadarAxis[] }) {
+  if (axes.length < 3) return null;
+  const size = 340;
+  const cx = size / 2;
+  const cy = size / 2 + 6;
+  const R = size / 2 - 58;
+  const pt = (i: number, r: number) => {
+    const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
+  };
+  const ring = (f: number) => axes.map((_, i) => pt(i, R * f).join(",")).join(" ");
+  const data = axes.map((ax, i) => pt(i, R * Math.max(0.04, ax.value)).join(",")).join(" ");
   return (
-    <div className="mb-3">
-      <div className="flex justify-between text-sm">
-        <span className="font-medium">{e.title}</span>
-        <span style={{ color: "var(--muted)" }}>{e.score}%</span>
-      </div>
-      <p className="text-sm" style={{ color: "var(--muted)" }}>{e.text}</p>
+    <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-sm">
+      {[1 / 3, 2 / 3, 1].map((f) => (
+        <polygon key={f} points={ring(f)} fill="none" stroke="var(--border)" strokeWidth={1} />
+      ))}
+      {axes.map((_, i) => {
+        const [x, y] = pt(i, R);
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--border)" strokeWidth={1} />;
+      })}
+      <polygon points={data} fill="#DC5B2A33" stroke="#DC5B2A" strokeWidth={2} />
+      {axes.map((ax, i) => {
+        const [x, y] = pt(i, R * Math.max(0.04, ax.value));
+        return <circle key={i} cx={x} cy={y} r={3.5} fill="#DC5B2A" />;
+      })}
+      {axes.map((ax, i) => {
+        const [x, y] = pt(i, R + 26);
+        const words = ax.label.split(" ");
+        const line1 = words.slice(0, 2).join(" ");
+        const line2 = words.slice(2).join(" ");
+        return (
+          <text key={i} x={x} y={y} textAnchor="middle" fontSize={10} fill="var(--fg)">
+            <tspan x={x} dy={line2 ? "-0.3em" : "0.3em"}>{line1}</tspan>
+            {line2 && <tspan x={x} dy="1.1em">{line2}</tspan>}
+            <tspan x={x} dy="1.1em" fill="var(--muted)">{ax.raw}</tspan>
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Per-stage answer-time sparkline (spec §6.1) — spikes are interview talking points. */
+function Timeline({ points }: { points: { timeMs: number; limitMs: number; timedOut: boolean }[] }) {
+  if (points.length < 2) return null;
+  const w = 640;
+  const h = 90;
+  const pad = 8;
+  const maxMs = Math.max(...points.map((p) => p.limitMs));
+  const x = (i: number) => pad + (i * (w - 2 * pad)) / (points.length - 1);
+  const y = (ms: number) => h - pad - (Math.min(ms, maxMs) / maxMs) * (h - 2 * pad);
+  const line = points.map((p, i) => `${x(i)},${y(p.timeMs)}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full">
+      <line x1={pad} x2={w - pad} y1={y(maxMs)} y2={y(maxMs)} stroke="#D0342C55" strokeDasharray="4 4" />
+      <polyline points={line} fill="none" stroke="#DC5B2A" strokeWidth={2} />
+      {points.map((p, i) => (
+        <circle key={i} cx={x(i)} cy={y(p.timeMs)} r={3} fill={p.timedOut ? "#D0342C" : "#DC5B2A"} />
+      ))}
+    </svg>
+  );
+}
+
+function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+      {children}
     </div>
   );
 }
 
-/** Inline candidate report (spec §7.3). `printMode` hides interactive controls
- *  for the Puppeteer PDF. */
 export function ReportView({ data, printMode = false }: { data: LoadedReport; printMode?: boolean }) {
   const { report } = data;
   const strengths = report.strengths as { title: string; score: number; text: string }[];
@@ -38,78 +107,176 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
           <h1 className="text-2xl font-semibold">{data.candidate.fullName}</h1>
           <p className="text-sm" style={{ color: "var(--muted)" }}>
             {data.roleLabel} · {data.candidate.email}
-            {data.candidate.phone ? ` · ${data.candidate.phone}` : ""}
-            {" · "}submitted {data.submittedAt ? data.submittedAt.toISOString().slice(0, 10) : "—"} · {minutes} min
+            {data.candidate.phone ? ` · ${data.candidate.phone}` : ""} · submitted{" "}
+            {data.submittedAt ? data.submittedAt.toISOString().slice(0, 10) : "—"} · {minutes} min · took it in{" "}
+            {data.language === "ar" ? "Arabic" : "English"}
           </p>
         </div>
         <BandChip band={report.compositeBand} />
       </div>
 
-      {/* Composite card */}
-      <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-        <div className="flex items-end gap-4">
-          <div className="text-5xl font-bold" style={{ color: BAND_COLOR[report.compositeBand as Band] ?? "var(--fg)" }}>
+      {/* Score cards */}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <Card>
+          <div className="text-4xl font-bold" style={{ color: BAND_COLOR[report.compositeBand as Band] ?? "var(--fg)" }}>
             {report.composite}
           </div>
-          <div className="pb-1">
-            <BandChip band={report.compositeBand} />
-            <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{SUMMARY[report.compositeBand] ?? ""}</p>
-          </div>
-        </div>
+          <div className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Composite (0–100)</div>
+        </Card>
+        <Card>
+          <div className="text-2xl font-semibold pt-1"><BandChip band={report.compositeBand} /></div>
+          <div className="mt-2 text-sm" style={{ color: "var(--muted)" }}>{SUMMARY[report.compositeBand] ?? ""}</div>
+        </Card>
+        <Card>
+          <div className="text-4xl font-bold">{data.roleEarned ? `${data.roleEarned.got}/${data.roleEarned.max}` : "—"}</div>
+          <div className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Role-specific score</div>
+        </Card>
+        <Card>
+          <div className="text-4xl font-bold">{(data.avgTimeMs / 1000).toFixed(0)}s</div>
+          <div className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Avg time per question</div>
+        </Card>
       </div>
 
-      {/* Section bars */}
-      <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-        <h2 className="mb-4 text-lg font-semibold">Section breakdown</h2>
+      {/* Radar + integrity flags */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Card>
+          <h2 className="mb-2 text-lg font-semibold">Competency radar</h2>
+          <div className="flex justify-center"><Radar axes={data.radar} /></div>
+        </Card>
         <div className="space-y-4">
-          {data.sections.map((s) => (
-            <div key={s.sectionId}>
-              <div className="mb-1 flex justify-between text-sm">
-                <span className="font-medium">{s.title}</span>
-                <span style={{ color: "var(--muted)" }}>{s.score}%</span>
+          <Card>
+            <h2 className="mb-3 text-lg font-semibold">Integrity flags</h2>
+            {data.flags.length === 0 ? (
+              <span className="rounded-full px-3 py-1 text-sm font-semibold text-white" style={{ background: BAND_COLOR.Exceptional }}>
+                Clean session
+              </span>
+            ) : (
+              <div className="space-y-2">
+                {data.flags.map((f, i) => (
+                  <div key={i} className="flex items-start gap-2 text-sm">
+                    <span className="mt-1 rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: BAND_COLOR.Threshold }}>
+                      {f.label}
+                    </span>
+                    <span style={{ color: "var(--muted)" }}>{f.detail}</span>
+                  </div>
+                ))}
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
-                <div className="h-full rounded-full" style={{ width: `${s.score}%`, background: BAND_COLOR[s.band] }} />
-              </div>
+            )}
+            <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
+              Flags are interview talking points, not automatic disqualifiers.
+            </p>
+          </Card>
+          <Card>
+            <h2 className="mb-3 text-lg font-semibold">Section breakdown</h2>
+            <div className="space-y-3">
+              {data.sections.map((s) => (
+                <div key={s.sectionId}>
+                  <div className="mb-1 flex justify-between text-sm">
+                    <span className="font-medium">{s.title}</span>
+                    <span style={{ color: "var(--muted)" }}>{s.score}%</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
+                    <div className="h-full rounded-full" style={{ width: `${s.score}%`, background: BAND_COLOR[s.band] }} />
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </Card>
         </div>
       </div>
 
       {/* Strengths & development areas */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+        <Card>
           <h2 className="mb-3 text-lg font-semibold">Strengths</h2>
-          {strengths.map((e, i) => <ScoreEntry key={i} e={e} />)}
-        </div>
-        <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+          {strengths.map((e, i) => (
+            <div key={i} className="mb-3">
+              <div className="flex justify-between text-sm"><span className="font-medium">{e.title}</span><span style={{ color: "var(--muted)" }}>{e.score}%</span></div>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>{e.text}</p>
+            </div>
+          ))}
+        </Card>
+        <Card>
           <h2 className="mb-3 text-lg font-semibold">Development areas</h2>
-          {dev.map((e, i) => <ScoreEntry key={i} e={e} />)}
-        </div>
+          {dev.map((e, i) => (
+            <div key={i} className="mb-3">
+              <div className="flex justify-between text-sm"><span className="font-medium">{e.title}</span><span style={{ color: "var(--muted)" }}>{e.score}%</span></div>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>{e.text}</p>
+            </div>
+          ))}
+        </Card>
       </div>
 
-      {/* Item-by-item review */}
-      <details className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={printMode}>
-        <summary className="cursor-pointer text-lg font-semibold">Item-by-item review ({data.items.length})</summary>
+      {/* Big Five work-style profile (not part of the composite) */}
+      {data.bigFive.length > 0 && (
+        <Card>
+          <h2 className="mb-1 text-lg font-semibold">Work-style profile (Big Five)</h2>
+          <p className="mb-4 text-xs" style={{ color: "var(--muted)" }}>
+            Self-reported personality context — deliberately NOT part of the 0–100 score. There are no good or bad profiles.
+          </p>
+          <div className="space-y-3">
+            {data.bigFive.map((d) => (
+              <div key={d.domain}>
+                <div className="mb-1 flex justify-between text-sm">
+                  <span className="font-medium">{d.label}</span>
+                  <span style={{ color: "var(--muted)" }}>{d.pct}</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
+                  <div className="h-full rounded-full" style={{ width: `${d.pct}%`, background: "#DC5B2A" }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* Stage-by-stage / item review */}
+      <details className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={printMode || data.cpsItems.length > 0}>
+        <summary className="cursor-pointer text-lg font-semibold">
+          Question-by-question review ({data.items.length})
+        </summary>
         <div className="mt-4 space-y-4">
           {data.items.map((it) => (
             <div key={it.itemId} className="border-t pt-3 text-sm" style={{ borderColor: "var(--border)" }}>
-              <div className="mb-1 flex justify-between">
-                <span className="font-medium">{it.sectionTitle}</span>
-                <span style={{ color: "var(--muted)" }}>{(it.timeMs / 1000).toFixed(1)}s · {it.rawScore > 0 ? "correct" : "incorrect"}</span>
+              <div className="mb-1 flex flex-wrap justify-between gap-2">
+                <span className="font-medium">
+                  {it.isCps ? `${it.scenario} · Stage ${it.stage} — ${it.competency}` : it.sectionTitle}
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: scoreColor(it.score, it.maxScore) }}>
+                    {it.score}/{it.maxScore}
+                  </span>
+                  <span style={{ color: "var(--muted)" }}>{(it.timeMs / 1000).toFixed(1)}s / {it.limitSec}s</span>
+                </span>
               </div>
-              <p className="mb-1">{it.prompt}</p>
-              <p style={{ color: "var(--muted)" }}>
-                Picked: <strong>{it.options.find((o) => o.id === it.chosen)?.text ?? it.chosen}</strong>
-                {it.correctText && it.correctId !== it.chosen ? <> · Best: {it.correctText}</> : null}
+              <p className="mb-1" dir="auto">{it.prompt}</p>
+              <p style={{ color: "var(--muted)" }} dir="auto">
+                Picked: <strong>{it.chosenText}</strong>
+                {it.bestText ? <> · Best: {it.bestText}</> : null}
               </p>
+              {it.rationale && (
+                <p className="mt-1 rounded-lg border px-3 py-1.5 text-xs" style={{ borderColor: "var(--border)", color: "var(--muted)" }} dir="auto">
+                  {it.rationale}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </details>
 
-      {/* Notes + recommendation (interactive; hidden in the PDF) */}
-      <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+      {/* Timeline sparkline */}
+      {data.timeline.length > 1 && (
+        <Card>
+          <h2 className="mb-1 text-lg font-semibold">Answer-time timeline (role-specific stages)</h2>
+          <p className="mb-3 text-xs" style={{ color: "var(--muted)" }}>
+            Dashed line = the 120s stage limit. Red dots = timed-out stages. Spikes and dips are interview talking points.
+          </p>
+          <Timeline points={data.timeline} />
+        </Card>
+      )}
+
+      {/* Notes + recommendation */}
+      <Card>
         <h2 className="mb-3 text-lg font-semibold">Interviewer notes &amp; recommendation</h2>
         <div className="mb-4 space-y-3">
           {data.notes.map((n) => (
@@ -124,7 +291,7 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
           {data.notes.length === 0 && <p className="text-sm" style={{ color: "var(--muted)" }}>No notes yet.</p>}
         </div>
         {!printMode && <NotesForm candidateId={data.candidate.id} />}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -1,6 +1,6 @@
-// Seed the initial recruiter allowlist (2 admins, §3.2), the 6 default candidate
-// roles (§4.1 from config/roles.yaml), and the strength/development sentence
-// templates (§6). Idempotent.
+// Seed the initial recruiter allowlist (2 admins, §3.2), the 6 candidate roles
+// (§4.1 from config/roles.yaml), and the strength/development sentence templates
+// per (weight-group, band) (§6). Idempotent.
 
 import { PrismaClient } from "@prisma/client";
 import { loadRolesSeed } from "../src/lib/config";
@@ -9,25 +9,27 @@ const prisma = new PrismaClient();
 
 const ADMINS = ["m.elrefaey@makkook.com", "hegab@makkook.ai"];
 
-const SECTION_LABEL: Record<string, string> = {
+// Scored weight-groups across all role files (see content/CONTENT_GUIDE.md).
+const GROUP_LABEL: Record<string, string> = {
   logic: "Logical Reasoning",
   numerical: "Numerical Reasoning",
-  role_knowledge: "Role Knowledge",
   communication: "Communication",
+  role_specific: "Role-Specific Judgment",
+  role_judgment: "Professional Judgment",
 };
 
-// Interpretive sentence per (section, band) — spec §6. Admin-editable later.
-function templateText(section: string, band: string): string {
-  const label = SECTION_LABEL[section] ?? section;
+// Interpretive sentence per (group, band) — CPS bands. Admin-editable in DB.
+function templateText(group: string, band: string): string {
+  const label = (GROUP_LABEL[group] ?? group).toLowerCase();
   switch (band) {
-    case "Excellent":
-      return `Outstanding ${label.toLowerCase()} — handled the hardest items quickly and accurately.`;
+    case "Exceptional":
+      return `Exceptional ${label} — handled the hardest items quickly and accurately.`;
     case "Strong":
-      return `Strong ${label.toLowerCase()} — reliable and above the expected level.`;
-    case "Meets bar":
-      return `Adequate ${label.toLowerCase()} — meets the bar; verify depth in interview.`;
+      return `Strong ${label} — reliably above the bar for this role.`;
+    case "Threshold":
+      return `At the threshold on ${label} — usable, but verify depth in the interview.`;
     default:
-      return `Below expected ${label.toLowerCase()} — probe this area in the interview.`;
+      return `Below the bar on ${label} — probe this area directly in the interview.`;
   }
 }
 
@@ -50,21 +52,20 @@ async function main() {
     });
   }
 
-  // Strength / development templates.
-  const bands = ["Excellent", "Strong", "Meets bar", "Below bar"];
-  for (const section of Object.keys(SECTION_LABEL)) {
+  // Strength / development templates (replaces any old-band rows).
+  await prisma.strengthTemplate.deleteMany();
+  const bands = ["Exceptional", "Strong", "Threshold", "Below"];
+  for (const group of Object.keys(GROUP_LABEL)) {
     for (const band of bands) {
-      await prisma.strengthTemplate.upsert({
-        where: { section_band: { section, band } },
-        update: { text: templateText(section, band) },
-        create: { section, band, text: templateText(section, band) },
+      await prisma.strengthTemplate.create({
+        data: { section: group, band, text: templateText(group, band) },
       });
     }
   }
 
   const base = process.env.APP_BASE_URL ?? "http://localhost:3000";
   console.log("\nSeed complete.");
-  console.log(`  Allowlist admins : ${ADMINS.join(", ")}`);
+  console.log(`  Allowlist admins : ${ADMINS.join(", ")} (+ any @makkook.ai via domain rule)`);
   console.log(`  Roles            : ${loadRolesSeed().map((r) => r.key).join(", ")}`);
   console.log(`  Candidate start  : ${base}/candidate/role`);
   console.log(`  Recruiter login  : ${base}/recruiter/login`);

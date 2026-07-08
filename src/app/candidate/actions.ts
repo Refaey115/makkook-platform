@@ -3,14 +3,35 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { loadAssessment, contentVersion, scoreForChoice } from "@/lib/content";
+import {
+  loadAssessment,
+  applyGenerated,
+  resolveGenerated,
+  contentVersion,
+  scoreForChoice,
+  type Assessment,
+  type GeneratedMap,
+} from "@/lib/content";
 import { loadScoringConfig } from "@/lib/config";
 import { scoreSession } from "@/lib/scoring/score";
 
-// The candidate flow is server-authoritative (spec §4.4, §9): scoring, section
-// deadlines, and ordering all live here; the client is never trusted.
+// The candidate flow is server-authoritative (§4.4, §9): scoring, section
+// deadlines, generated values, and ordering all live here; the client is never
+// trusted.
+
+const DEADLINE_GRACE_MS = 5_000;
 
 const clamp = (ms: number, maxMs: number) => Math.max(0, Math.min(ms, maxMs));
+
+/** The concrete assessment for a session (static bank + per-session generated items). */
+export async function getSessionAssessment(session: {
+  telemetry: unknown;
+  candidate: { roleKey: string };
+}): Promise<Assessment> {
+  const base = loadAssessment(session.candidate.roleKey);
+  const tel = (session.telemetry as { generated?: GeneratedMap }) ?? {};
+  return applyGenerated(base, tel.generated);
+}
 
 const InfoZ = z.object({
   roleKey: z.string(),
@@ -25,14 +46,27 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void>
   const role = await prisma.role.findUnique({ where: { key: input.roleKey } });
   if (!role || !role.active) throw new Error("This role is not currently available.");
 
+  // Retakes blocked by default (CPS spec §2) — override with RETAKES_ALLOWED=true.
+  if (process.env.RETAKES_ALLOWED !== "true") {
+    const prior = await prisma.session.findFirst({
+      where: { status: "submitted", candidate: { email: input.email.toLowerCase(), roleKey: input.roleKey } },
+    });
+    if (prior) {
+      throw new Error("You have already completed this assessment. The Makkook team will contact you.");
+    }
+  }
+
   const assessment = loadAssessment(input.roleKey);
+  // Per-candidate values for parameterized stages — persisted so the interviewer
+  // sees the exact numbers the candidate saw (CPS spec §3.1).
+  const generated = resolveGenerated(assessment);
   const firstLimit = assessment.sections[0]?.time_limit_seconds ?? 600;
   const now = Date.now();
 
   const candidate = await prisma.candidate.create({
     data: {
       fullName: input.fullName,
-      email: input.email,
+      email: input.email.toLowerCase(),
       phone: input.phone || null,
       roleKey: input.roleKey,
       consent: { acceptedAt: new Date().toISOString(), retentionMonths: 24 },
@@ -45,9 +79,11 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void>
       contentVersion: contentVersion(assessment),
       currentSection: 0,
       telemetry: {
+        generated,
+        language: "en",
         events: { tab_switch_count: 0, focus_loss_events: 0, paste_events: 0, answer_change_before_submit: 0 },
         sections: [{ index: 0, servedAt: now, deadline: now + firstLimit * 1000 }],
-      },
+      } as unknown as object,
     },
   });
 
@@ -57,12 +93,15 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void>
 const SubmitZ = z.object({
   sessionId: z.string(),
   sectionIndex: z.number().int().nonnegative(),
-  answers: z.array(z.object({ itemId: z.string(), optionId: z.string(), responseTimeMs: z.number().int().nonnegative() })),
+  answers: z.array(
+    z.object({ itemId: z.string(), optionId: z.string(), responseTimeMs: z.number().int().nonnegative() }),
+  ),
   telemetry: z.object({
     tab_switch_count: z.number().int().nonnegative(),
     focus_loss_events: z.number().int().nonnegative(),
     paste_events: z.number().int().nonnegative(),
     answer_change_before_submit: z.number().int().nonnegative(),
+    language: z.string().optional(),
   }),
 });
 
@@ -74,16 +113,32 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
   // No back-navigation / no replay: you can only submit the current section (§4.4).
   if (input.sectionIndex !== session.currentSection) throw new Error("Section out of order.");
 
-  const assessment = loadAssessment(session.candidate.roleKey);
+  const assessment = await getSessionAssessment(session);
   const section = assessment.sections[input.sectionIndex];
   if (!section) throw new Error("Unknown section.");
   const maxMs = section.time_limit_seconds * 1000;
+
+  // Server-enforced deadline (CPS spec §2): past deadline+grace ⇒ answers score 0
+  // and the stage is flagged 'timeout'. The client timer is display-only.
+  const tel = (session.telemetry as Record<string, unknown>) ?? {};
+  const sections = ((tel.sections as Record<string, unknown>[]) ?? []) as {
+    index: number;
+    servedAt: number;
+    deadline: number;
+    [k: string]: unknown;
+  }[];
+  const now = Date.now();
+  const secMeta = sections.find((s) => s.index === input.sectionIndex);
+  const late = !!secMeta && now > secMeta.deadline + DEADLINE_GRACE_MS;
+  const answeredIds = new Set(input.answers.map((a) => a.itemId));
+  const unanswered = section.items.some((it) => !answeredIds.has(it.item_id));
+  const timedOut = late || unanswered;
 
   // Server computes each score from the answer key (never trust the client, §4.4).
   for (const a of input.answers) {
     const item = section.items.find((i) => i.item_id === a.itemId);
     if (!item) continue;
-    const rawScore = scoreForChoice(item, a.optionId);
+    const rawScore = late ? 0 : scoreForChoice(item, a.optionId);
     await prisma.response.upsert({
       where: { sessionId_itemId: { sessionId: session.id, itemId: a.itemId } },
       update: { chosenOption: a.optionId, rawScore, responseTimeMs: clamp(a.responseTimeMs, maxMs) },
@@ -98,8 +153,7 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
     });
   }
 
-  // Accumulate telemetry (client-reported behavioural signals).
-  const tel = (session.telemetry as Record<string, unknown>) ?? {};
+  // Accumulate totals + per-stage snapshot (drives the integrity flags strip).
   const ev = (tel.events as Record<string, number>) ?? {};
   tel.events = {
     tab_switch_count: (ev.tab_switch_count ?? 0) + input.telemetry.tab_switch_count,
@@ -107,18 +161,32 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
     paste_events: (ev.paste_events ?? 0) + input.telemetry.paste_events,
     answer_change_before_submit: (ev.answer_change_before_submit ?? 0) + input.telemetry.answer_change_before_submit,
   };
+  if (input.telemetry.language) tel.language = input.telemetry.language;
+  if (secMeta) {
+    secMeta.submittedAt = now;
+    secMeta.timeMs = now - secMeta.servedAt;
+    secMeta.timeout = timedOut;
+    secMeta.tab_switch_count = input.telemetry.tab_switch_count;
+    secMeta.focus_loss_events = input.telemetry.focus_loss_events;
+    secMeta.paste_events = input.telemetry.paste_events;
+    secMeta.answer_change_before_submit = input.telemetry.answer_change_before_submit;
+    secMeta.section_id = section.section_id;
+  }
 
   const nextIndex = input.sectionIndex + 1;
   const isLast = nextIndex >= assessment.sections.length;
   if (!isLast) {
     const nextLimit = assessment.sections[nextIndex].time_limit_seconds;
-    const now = Date.now();
-    const sections = (tel.sections as unknown[]) ?? [];
-    tel.sections = [...sections, { index: nextIndex, servedAt: now, deadline: now + nextLimit * 1000 }];
-    await prisma.session.update({ where: { id: session.id }, data: { currentSection: nextIndex, telemetry: tel as object } });
+    sections.push({ index: nextIndex, servedAt: now, deadline: now + nextLimit * 1000 });
+    tel.sections = sections;
+    await prisma.session.update({
+      where: { id: session.id },
+      data: { currentSection: nextIndex, telemetry: tel as object },
+    });
     return { done: false };
   }
 
+  tel.sections = sections;
   await prisma.session.update({
     where: { id: session.id },
     data: { status: "submitted", submittedAt: new Date(), telemetry: tel as object },
@@ -127,11 +195,14 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
   return { done: true };
 }
 
-/** Score the completed session and write the Report (spec §5, §6). */
+/** Score the completed session and write the Report (§5, §6). */
 async function finalizeReport(sessionId: string): Promise<void> {
-  const session = await prisma.session.findUnique({ where: { id: sessionId }, include: { candidate: true, responses: true } });
+  const session = await prisma.session.findUnique({
+    where: { id: sessionId },
+    include: { candidate: true, responses: true },
+  });
   if (!session) return;
-  const assessment = loadAssessment(session.candidate.roleKey);
+  const assessment = await getSessionAssessment(session);
   const { config, configVersion } = loadScoringConfig();
   const templates = await prisma.strengthTemplate.findMany();
   const tmap = new Map(templates.map((t) => [`${t.section}|${t.band}`, t.text]));
@@ -141,7 +212,7 @@ async function finalizeReport(sessionId: string): Promise<void> {
     responses: session.responses.map((r) => ({ itemId: r.itemId, rawScore: r.rawScore })),
     roleKey: session.candidate.roleKey,
     scoring: config,
-    template: (section, band) => tmap.get(`${section}|${band}`) ?? "",
+    template: (group, band) => tmap.get(`${group}|${band}`) ?? "",
   });
 
   await prisma.report.upsert({

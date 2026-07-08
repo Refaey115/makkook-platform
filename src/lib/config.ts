@@ -22,7 +22,7 @@ function readYaml(file: string): unknown {
 
 // ── Scoring config ───────────────────────────────────────────────────────────
 const ScoringZ = z.object({
-  bands: z.object({ excellent: z.number(), strong: z.number(), meets_bar: z.number() }),
+  bands: z.object({ exceptional: z.number(), strong: z.number(), threshold: z.number() }),
   roles: z.record(z.string(), z.object({ weights: z.record(z.string(), z.number()) })),
 });
 export type ScoringConfig = z.infer<typeof ScoringZ>;

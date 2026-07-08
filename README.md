@@ -1,9 +1,26 @@
 # Makkook Hiring Assessment Platform
 
 A single Next.js 14 app for running candidate assessments at Makkook. Two audiences from one
-landing page: **candidates** self-select a role and take a timed, server-authoritative
-assessment; **recruiters** sign in (email+password or Google, allowlist-gated) to review,
-score, and decide. Built to `MAKKOO~2.MD` (v1.1). Deploys to a **Hetzner VM via Docker**.
+landing page: **candidates** self-select a role and take a timed, server-authoritative,
+**bilingual (EN default, Arabic RTL toggle)** assessment; **recruiters** sign in
+(email+password or Google — any **@makkook.ai** address, or allowlisted emails from other
+domains) to review, score, and decide. Deploys to a **Hetzner VM via Docker**.
+
+## Question banks (per candidate)
+
+| Section | Admin | Business Dev | AI Eng / Tech Lead / HR / CTO |
+|---|---|---|---|
+| Work style — Big Five (Likert, profile only — NOT scored) | 25 | 25 | 25 |
+| Logical reasoning | 10 | 10 | 12 |
+| Numerical reasoning | 10 | 10 | 12 |
+| Communication | 8 | 8 | 12 |
+| Role-specific | **24 CPS scenario stages** (6 scenarios × 4, 120s each, graded 0–3, incl. a per-candidate randomized numeric stage) | **24** | 12 judgment MCQs (graded 0–3) |
+| **Total** | **77** | **77** | **73** |
+
+Every role has **one editable file** — `content/assessments/{role}.json` — read live on
+each request (edits apply without a rebuild). See **`content/CONTENT_GUIDE.md`** for how to
+add/modify questions, and run `npm run validate:content` after edits. Bands: Exceptional ≥80 ·
+Strong 60–79 · Threshold 45–59 · Below <45 (editable in `config/scoring_weights.yaml`).
 
 **Architecture (clean, no front/back split):** one Next.js App-Router app — Server
 Components + Server Actions, so there is no separate API service, no CORS, nothing to
@@ -30,15 +47,21 @@ Tailwind · YAML config. Scoring weights, bands, roles, and feature flags are co
 | Health check | `src/app/api/health` | §10 |
 | Docker | `Dockerfile`, `docker-compose.yml`, `docker-entrypoint.sh` | §10, §11.2 |
 
-> **Assessment content** (`content/assessments/*.json`) ships as **sample placeholders** so the
-> flow runs end-to-end. Real items are authored separately (spec §16.1) — same schema.
+The recruiter report includes: score cards (composite, band, role-specific X/Y, avg time),
+a **competency radar**, an **integrity-flags strip** (timeouts, paste, tab-switching, <8s
+top-score picks), a **Big Five work-style profile** (context only, never scored),
+question-by-question review with interviewer-only rationale, and a per-stage time sparkline.
+
+> ⚠️ **Password hash in .env:** Next.js expands `$` inside `.env` values, which silently
+> corrupts a raw bcrypt hash. Use `npm run hash "<password>"` and paste the
+> **`RECRUITER_PASSWORD_HASH_B64`** line it prints (base64 — expansion-proof).
 
 ## Local development
 
 ```bash
 npm install
 cp .env.example .env
-npm run hash "Makkook.assessment"     # paste the output into RECRUITER_PASSWORD_HASH in .env
+npm run hash "Makkook.assessment"     # paste the RECRUITER_PASSWORD_HASH_B64 line into .env
 
 npm run db:start                      # zero-install Postgres on :5434 (own terminal)
 npx prisma migrate deploy
@@ -47,16 +70,23 @@ npm run dev                           # http://localhost:3000
 ```
 
 - **Candidate:** `/candidate/role` → pick a role → consent → info → assessment → submitted.
-- **Recruiter:** `/recruiter/login`. With `ENABLE_DEV_LOGIN=true` you can sign in with just an
-  allowlisted email (`m.elrefaey@makkook.com`); or set `RECRUITER_PASSWORD_HASH` and use the
-  password `Makkook.assessment`.
+- **Recruiter:** `/recruiter/login` — **any `@makkook.ai` email + the shared password**
+  (auto-added to the allowlist on first login), or an individually-added email from another
+  domain (e.g. the seeded `m.elrefaey@makkook.com`). With `ENABLE_DEV_LOGIN=true` you can
+  also sign in with just an email, no password (dev only).
 
 ## Verify
 
 ```bash
-npm test          # scoring golden vectors, bands, strengths/weaknesses, config, no-answer-key, rate-limit
-npx tsc --noEmit  # typecheck
-npx next build    # production build
+npm test                   # scoring/bands golden vectors, weight groups, generator, no-answer-key
+npm run validate:content   # schema-check every role file
+npx tsc --noEmit           # typecheck
+npx next build             # production build
+
+# End-to-end (dev server + DB running):
+npx tsx scripts/e2e-drive.ts admin "Sara Khan"   # full 77-question run through the real engine
+npx tsx scripts/pdf-test.ts                      # Puppeteer PDF of the latest report
+npx tsx scripts/shots.ts                         # screenshots incl. Arabic RTL runner
 ```
 
 ## Deploy to a Hetzner VM (spec §11.2)

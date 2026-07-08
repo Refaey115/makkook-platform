@@ -59,25 +59,33 @@ experience, employment status, area…) shown in the report header.
 > corrupts a raw bcrypt hash. Use `npm run hash "<password>"` and paste the
 > **`RECRUITER_PASSWORD_HASH_B64`** line it prints (base64 — expansion-proof).
 
-## Local development
+## Run on this machine — one click, no terminal, no assistant
+
+**Double-click `start-makkook.cmd`.** It does everything: creates `.env` on first run
+(the example ships with the working team-password hash), installs/builds if needed, opens
+two windows that keep the app alive — **"makkook-db"** (database) and **"makkook-app"**
+(site) — applies migrations, and seeds. Those windows are owned by Windows: the app keeps
+running after you close every terminal, editor, and assistant session.
+
+- Stop everything: double-click **`stop-makkook.cmd`** (or close the two windows).
+- URLs: landing `http://localhost:3000` · candidates `/candidate/role` · recruiters
+  `/recruiter/login`.
+- **Recruiter sign-in:** any **`@makkook.ai`** email + password **`Makkook.assessment`**
+  (auto-added to the allowlist on first login), or an individually-added email from another
+  domain (e.g. the seeded `m.elrefaey@makkook.com`). With `ENABLE_DEV_LOGIN=true` you can
+  also sign in with just an email (dev only).
+
+<details><summary>Manual commands (what the script runs)</summary>
 
 ```bash
 npm install
-cp .env.example .env
-npm run hash "Makkook.assessment"     # paste the RECRUITER_PASSWORD_HASH_B64 line into .env
-
-npm run db:start                      # zero-install Postgres on :5434 (own terminal)
+cp .env.example .env        # ships with the default team-password hash — works as-is
+npm run db:start            # zero-install Postgres on :6434 (own terminal)
 npx prisma migrate deploy
-npm run seed                          # allowlist admins + 6 roles + templates
-npm run build && npm run start        # http://localhost:3000  (production mode — fast)
-# npm run dev                         # dev mode: hot reload but noticeably slower pages
+npm run seed                # allowlist admins + 6 roles + templates
+npm run build && npm run start   # http://localhost:3000 (production mode — fast)
 ```
-
-- **Candidate:** `/candidate/role` → pick a role → consent → info → assessment → submitted.
-- **Recruiter:** `/recruiter/login` — **any `@makkook.ai` email + the shared password**
-  (auto-added to the allowlist on first login), or an individually-added email from another
-  domain (e.g. the seeded `m.elrefaey@makkook.com`). With `ENABLE_DEV_LOGIN=true` you can
-  also sign in with just an email, no password (dev only).
+</details>
 
 ## Verify
 
@@ -93,24 +101,51 @@ npx tsx scripts/pdf-test.ts                      # Puppeteer PDF of the latest r
 npx tsx scripts/shots.ts                         # screenshots incl. Arabic RTL runner
 ```
 
-## Deploy to a Hetzner VM (spec §11.2)
+## Deploy to a Hetzner VM (spec §11.2) — step by step
 
-1. Provision a small VM (2 vCPU / 4 GB), install Docker + Docker Compose.
-2. `git clone` the repo onto the VM.
-3. Create `.env.production` from `.env.example`, and set:
-   - `APP_BASE_URL=https://assessment.makkook.com` (your domain), `NEXTAUTH_SECRET` (`openssl rand -hex 32`),
-   - `RECRUITER_PASSWORD_HASH` (`npm run hash "Makkook.assessment"`), `POSTGRES_PASSWORD`,
-   - optional `GOOGLE_CLIENT_ID/SECRET` (redirect URI `<APP_BASE_URL>/api/auth/callback/google`),
-   - `SEED_ON_START=true` for the **first** boot only (seeds allowlist + roles).
-4. Bring it up:
+The deployment is fully self-contained: Docker runs the database and the app in one stack;
+the container applies migrations and seeds by itself. Nothing on the VM depends on your
+laptop, a terminal session, or an assistant.
+
+1. **Provision** a small VM (2 vCPU / 4 GB, Ubuntu 22.04+). Point your DNS A-record
+   (e.g. `assessment.makkook.com`) at its IP.
+2. **Install Docker:** `curl -fsSL https://get.docker.com | sh`
+3. **Get the code:** `git clone https://github.com/Refaey115/makkook-platform && cd makkook-platform`
+4. **Create `.env.production`** (`cp .env.example .env.production`, then edit):
+   - `APP_BASE_URL=https://assessment.makkook.com` and `NEXTAUTH_URL` to the same value
+   - `NEXTAUTH_SECRET` + `AUTH_SECRET`: paste the output of `openssl rand -hex 32`
+   - `POSTGRES_PASSWORD`: any strong password (compose feeds it to the DB)
+   - `RECRUITER_PASSWORD_HASH_B64`: keep the default (team password `Makkook.assessment`)
+     or generate a new one with `npm run hash "<new password>"`
+   - optional Google SSO: `GOOGLE_CLIENT_ID/SECRET` (redirect URI
+     `<APP_BASE_URL>/api/auth/callback/google`)
+   - `SEED_ON_START=true` — **first boot only**; set back to `false` after
+5. **Start the stack:**
    ```bash
    docker compose --env-file .env.production up -d --build
    ```
-   The app container applies migrations on start, seeds if asked, and serves on `:3000`.
-   `curl http://localhost:3000/api/health` → `{"status":"ok","db":"connected"}`.
-5. Put **Caddy** (or Traefik) in front for automatic HTTPS, proxying `:443 → app:3000`.
+6. **HTTPS:** install Caddy (`apt install caddy`), copy `deploy/Caddyfile` to
+   `/etc/caddy/Caddyfile` with your domain, `systemctl reload caddy`. Caddy gets and renews
+   the certificate automatically.
 
-Both the DB and app run in the one compose stack; there is no separate backend to deploy.
+## Verify the deployment — checklist
+
+Run these in order; each step lists the expected result. If all six pass, the deployment
+is good.
+
+| # | Check | How | Expected |
+|---|---|---|---|
+| 1 | App + DB alive | `curl http://localhost:3000/api/health` on the VM (or `https://<domain>/api/health`) | `{"status":"ok","db":"connected"}` |
+| 2 | Landing page | Open `https://<domain>/` in a browser | Makkook logo + "I'm a candidate" / "I'm a recruiter" buttons |
+| 3 | Recruiter login | `/recruiter/login` → `hegab@makkook.ai` + `Makkook.assessment` | Lands on the dashboard (no "incorrect" error) |
+| 4 | Candidate flow | `/candidate/role` → pick **Admin** → consent → fill About-you → answer the first section | Timer counts down; "Next section" advances |
+| 5 | Recruiter sees it | Refresh the dashboard | The candidate appears in the activity feed ("In progress" or "Submitted") |
+| 6 | Report + PDF | Finish a run (or open an existing report) → **Download PDF** | Report shows radar/recommendation; a PDF downloads |
+
+Common failures: step 1 failing → `docker compose logs app` (usually a bad
+`DATABASE_URL`/`POSTGRES_PASSWORD` pair); step 3 failing → the
+`RECRUITER_PASSWORD_HASH_B64` line is missing/edited — regenerate with `npm run hash`; the
+server log will say "password login is DISABLED" if the hash is empty.
 
 ## Notes
 

@@ -40,7 +40,13 @@ function resolveRecruiterHash(): string {
   } else {
     hash = process.env.RECRUITER_PASSWORD_HASH ?? "";
   }
-  if (hash && !/^\$2[aby]\$/.test(hash) && !warnedMangled) {
+  if (!hash && !warnedMangled) {
+    warnedMangled = true;
+    console.error(
+      '[auth] No recruiter password hash configured — password login is DISABLED. ' +
+        'Run `npm run hash "Makkook.assessment"` and paste the RECRUITER_PASSWORD_HASH_B64 line into .env.',
+    );
+  } else if (hash && !/^\$2[aby]\$/.test(hash) && !warnedMangled) {
     warnedMangled = true;
     console.error(
       "[auth] RECRUITER_PASSWORD_HASH looks mangled (bcrypt hashes start with $2a$/$2b$). " +

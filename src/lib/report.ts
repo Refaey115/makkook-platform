@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/db";
 import { getSessionAssessment } from "@/app/candidate/actions";
 import { loadScoringConfig } from "@/lib/config";
-import { bandFor } from "@/lib/scoring/bands";
+import { bandFor, type Band } from "@/lib/scoring/bands";
 import { groupLabel } from "@/lib/scoring/score";
+import { buildRecommendation } from "@/lib/scoring/recommendation";
 import { itemMaxScore } from "@/lib/content";
 
 // Assembles the full interviewer report (CPS spec §6.1): score cards, competency
@@ -46,10 +47,13 @@ export async function loadReport(candidateId: string) {
   const report = await prisma.report.findFirst({ where: { candidateId }, orderBy: { generatedAt: "desc" } });
   if (!report) return null;
 
-  const session = await prisma.session.findUnique({ where: { id: report.sessionId }, include: { responses: true, candidate: true } });
+  // Independent lookups run in parallel (perf).
+  const [session, notes, roleRow] = await Promise.all([
+    prisma.session.findUnique({ where: { id: report.sessionId }, include: { responses: true, candidate: true } }),
+    prisma.interviewerNote.findMany({ where: { candidateId }, orderBy: { createdAt: "desc" } }),
+    prisma.role.findUnique({ where: { key: candidate.roleKey } }),
+  ]);
   if (!session) return null;
-  const notes = await prisma.interviewerNote.findMany({ where: { candidateId }, orderBy: { createdAt: "desc" } });
-  const roleRow = await prisma.role.findUnique({ where: { key: candidate.roleKey } });
   const assessment = await getSessionAssessment(session);
   const { config } = loadScoringConfig();
 
@@ -180,8 +184,26 @@ export async function loadReport(candidateId: string) {
   // Per-stage timeline (CPS) for the sparkline.
   const timeline = cpsItems.map((i) => ({ sectionId: i.sectionId, timeMs: i.timeMs, limitMs: i.limitSec * 1000, timedOut: !!stageTel.get(i.sectionId)?.timeout }));
 
+  // ── System recommendation (auto, from the answers) ─────────────────────────
+  const recommendation = buildRecommendation({
+    firstName: candidate.fullName.trim().split(/\s+/)[0] || candidate.fullName,
+    roleLabel: roleRow?.label ?? candidate.roleKey,
+    composite: report.composite,
+    band: report.compositeBand as Band,
+    sections,
+    radar,
+    flags,
+    bigFive,
+    avgTimeMs,
+    timedOutStages: timeline.filter((t) => t.timedOut).length,
+    strengthsEntries: report.strengths as { title: string; score: number; text: string }[],
+    devEntries: report.developmentAreas as { title: string; score: number; text: string }[],
+  });
+
   return {
     candidate,
+    profile: (candidate.profile ?? null) as Record<string, string | number> | null,
+    recommendation,
     roleLabel: roleRow?.label ?? candidate.roleKey,
     report,
     notes,

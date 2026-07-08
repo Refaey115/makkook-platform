@@ -12,7 +12,6 @@ const ADMINS = ["m.elrefaey@makkook.com", "hegab@makkook.ai"];
 // Scored weight-groups across all role files (see content/CONTENT_GUIDE.md).
 const GROUP_LABEL: Record<string, string> = {
   logic: "Logical Reasoning",
-  numerical: "Numerical Reasoning",
   communication: "Communication",
   role_specific: "Role-Specific Judgment",
   role_judgment: "Professional Judgment",

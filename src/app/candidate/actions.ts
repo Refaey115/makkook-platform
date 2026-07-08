@@ -38,7 +38,16 @@ const InfoZ = z.object({
   fullName: z.string().min(1).max(120),
   email: z.string().email(),
   phone: z.string().max(40).optional().or(z.literal("")),
+  // About-you background (shown to recruiters on the report).
+  age: z.coerce.number().int().min(16).max(80),
+  educationLevel: z.enum(["High school", "Diploma", "Bachelor's", "Master's", "PhD", "Other"]),
+  fieldOfStudy: z.string().max(120).optional().or(z.literal("")),
+  yearsExperience: z.enum(["No experience", "Less than 1 year", "1–3 years", "3–5 years", "5–10 years", "10+ years"]),
+  employmentStatus: z.enum(["Employed full-time", "Employed part-time", "Freelancer", "Student", "Unemployed", "Other"]),
+  jobTitle: z.string().max(120).optional().or(z.literal("")),
+  area: z.string().min(1).max(120),
 });
+export type CandidateInfo = z.infer<typeof InfoZ>;
 
 /** Consent + basic info → create Candidate + Session, then enter the runner. */
 export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void> {
@@ -70,6 +79,15 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void>
       phone: input.phone || null,
       roleKey: input.roleKey,
       consent: { acceptedAt: new Date().toISOString(), retentionMonths: 24 },
+      profile: {
+        age: input.age,
+        educationLevel: input.educationLevel,
+        fieldOfStudy: input.fieldOfStudy || undefined,
+        yearsExperience: input.yearsExperience,
+        employmentStatus: input.employmentStatus,
+        jobTitle: input.jobTitle || undefined,
+        area: input.area,
+      },
     },
   });
 

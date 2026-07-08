@@ -1346,39 +1346,39 @@
           "item_id": "lg_02",
           "type": "mcq",
           "prompt": {
-            "en": "Which number continues the sequence: 3, 6, 12, 24, …?",
-            "ar": "إيه الرقم اللي يكمّل المتتالية: 3، 6، 12، 24، …؟"
+            "en": "Key is to lock as password is to…?",
+            "ar": "المفتاح بالنسبة للقفل زي الباسورد بالنسبة لـ…؟"
           },
           "options": [
             {
               "id": "A",
               "text": {
-                "en": "48",
-                "ar": "48"
+                "en": "Account",
+                "ar": "الحساب"
               },
               "score": 1
             },
             {
               "id": "B",
               "text": {
-                "en": "36",
-                "ar": "36"
+                "en": "Keyboard",
+                "ar": "الكيبورد"
               },
               "score": 0
             },
             {
               "id": "C",
               "text": {
-                "en": "30",
-                "ar": "30"
+                "en": "Computer screen",
+                "ar": "شاشة الكمبيوتر"
               },
               "score": 0
             },
             {
               "id": "D",
               "text": {
-                "en": "40",
-                "ar": "40"
+                "en": "Internet",
+                "ar": "الإنترنت"
               },
               "score": 0
             }
@@ -1388,39 +1388,39 @@
           "item_id": "lg_03",
           "type": "mcq",
           "prompt": {
-            "en": "Which number continues the sequence: 2, 3, 5, 8, 12, …?",
-            "ar": "إيه الرقم اللي يكمّل المتتالية: 2، 3، 5، 8، 12، …؟"
+            "en": "Every file in the red drawer is signed. This contract is NOT signed. What follows?",
+            "ar": "كل ملف في الدرج الأحمر موقّع. العقد ده مش موقّع. إيه اللي نستنتجه؟"
           },
           "options": [
             {
               "id": "A",
               "text": {
-                "en": "17",
-                "ar": "17"
+                "en": "The contract is not in the red drawer",
+                "ar": "العقد مش في الدرج الأحمر"
               },
               "score": 1
             },
             {
               "id": "B",
               "text": {
-                "en": "16",
-                "ar": "16"
+                "en": "The contract is in the red drawer",
+                "ar": "العقد في الدرج الأحمر"
               },
               "score": 0
             },
             {
               "id": "C",
               "text": {
-                "en": "15",
-                "ar": "15"
+                "en": "All signed files are in the red drawer",
+                "ar": "كل الملفات الموقّعة في الدرج الأحمر"
               },
               "score": 0
             },
             {
               "id": "D",
               "text": {
-                "en": "18",
-                "ar": "18"
+                "en": "Nothing can be concluded",
+                "ar": "مفيش استنتاج ممكن"
               },
               "score": 0
             }
@@ -1724,39 +1724,39 @@
           "item_id": "lg_11",
           "type": "mcq",
           "prompt": {
-            "en": "In a team of 20 people, 12 know Excel, 9 know SQL, and 4 know both. How many know neither?",
-            "ar": "في فريق من 20 شخص: 12 بيعرفوا Excel و9 بيعرفوا SQL و4 بيعرفوا الاتنين. كام واحد مايعرفش ولا واحدة؟"
+            "en": "Mona always arrives before Karim. Karim always arrives before Hala. Today Hala arrived before Mona. What follows?",
+            "ar": "منى دايمًا بتوصل قبل كريم. وكريم دايمًا بيوصل قبل هالة. النهارده هالة وصلت قبل منى. إيه اللي نستنتجه؟"
           },
           "options": [
             {
               "id": "A",
               "text": {
-                "en": "3",
-                "ar": "3"
+                "en": "At least one of the usual rules was broken today",
+                "ar": "على الأقل قاعدة من القواعد المعتادة اتكسرت النهارده"
               },
               "score": 1
             },
             {
               "id": "B",
               "text": {
-                "en": "1",
-                "ar": "1"
+                "en": "Karim did not come today",
+                "ar": "كريم ما جاش النهارده"
               },
               "score": 0
             },
             {
               "id": "C",
               "text": {
-                "en": "5",
-                "ar": "5"
+                "en": "Mona was the last to arrive, as usual",
+                "ar": "منى وصلت آخر واحدة زي العادة"
               },
               "score": 0
             },
             {
               "id": "D",
               "text": {
-                "en": "0",
-                "ar": "0"
+                "en": "Hala always arrives first",
+                "ar": "هالة دايمًا بتوصل الأول"
               },
               "score": 0
             }
@@ -1799,520 +1799,6 @@
               "text": {
                 "en": "Yes — every meeting requires a contract",
                 "ar": "أيوة — أي اجتماع لازمه عقد"
-              },
-              "score": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "section_id": "numerical",
-      "title": {
-        "en": "Numerical Reasoning",
-        "ar": "التفكير العددي"
-      },
-      "time_limit_seconds": 720,
-      "items": [
-        {
-          "item_id": "nm_01",
-          "type": "mcq",
-          "prompt": {
-            "en": "What is 15% of 240?",
-            "ar": "كام 15% من 240؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "36",
-                "ar": "36"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "32",
-                "ar": "32"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "38",
-                "ar": "38"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "24",
-                "ar": "24"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_02",
-          "type": "mcq",
-          "prompt": {
-            "en": "A laptop costs 3,600 after a 25% discount. What was the original price?",
-            "ar": "لابتوب بقى سعره 3,600 بعد خصم 25%. كان سعره الأصلي كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "4,800",
-                "ar": "4,800"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "4,500",
-                "ar": "4,500"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "4,200",
-                "ar": "4,200"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "5,000",
-                "ar": "5,000"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_03",
-          "type": "mcq",
-          "prompt": {
-            "en": "A budget of 45,000 is split 3:2 between marketing and operations. How much does operations get?",
-            "ar": "ميزانية 45,000 متقسمة 3:2 بين التسويق والعمليات. العمليات هتاخد كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "18,000",
-                "ar": "18,000"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "27,000",
-                "ar": "27,000"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "22,500",
-                "ar": "22,500"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "15,000",
-                "ar": "15,000"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_04",
-          "type": "mcq",
-          "prompt": {
-            "en": "6 workers finish a job in 12 days. At the same rate, how many days would 9 workers need?",
-            "ar": "6 عمال بيخلّصوا شغلانة في 12 يوم. بنفس المعدل، 9 عمال هيخلّصوها في كام يوم؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "8",
-                "ar": "8"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "9",
-                "ar": "9"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "10",
-                "ar": "10"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "6",
-                "ar": "6"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_05",
-          "type": "mcq",
-          "prompt": {
-            "en": "The average of four numbers is 25. Three of them are 20, 30, and 22. What is the fourth?",
-            "ar": "متوسط أربع أرقام هو 25. تلاتة منهم 20 و30 و22. الرقم الرابع كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "28",
-                "ar": "28"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "25",
-                "ar": "25"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "30",
-                "ar": "30"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "26",
-                "ar": "26"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_06",
-          "type": "mcq",
-          "prompt": {
-            "en": "An item costs 80 to buy and sells for 100. What is the gross margin as a percentage of the selling price?",
-            "ar": "منتج بيتشرى بـ 80 ويتباع بـ 100. الهامش الإجمالي كنسبة من سعر البيع كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "20%",
-                "ar": "20%"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "25%",
-                "ar": "25%"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "80%",
-                "ar": "80%"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "15%",
-                "ar": "15%"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_07",
-          "type": "mcq",
-          "prompt": {
-            "en": "Revenue grew from 200,000 to 260,000. What is the growth percentage?",
-            "ar": "الإيراد زاد من 200,000 لـ 260,000. نسبة النمو كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "30%",
-                "ar": "30%"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "26%",
-                "ar": "26%"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "60%",
-                "ar": "60%"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "23%",
-                "ar": "23%"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_08",
-          "type": "mcq",
-          "prompt": {
-            "en": "Fixed costs are 30,000 per month and each unit contributes 150. How many units are needed to break even?",
-            "ar": "التكاليف الثابتة 30,000 شهريًا وكل وحدة بتساهم بـ 150. محتاجين كام وحدة عشان نوصل لنقطة التعادل؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "200",
-                "ar": "200"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "150",
-                "ar": "150"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "300",
-                "ar": "300"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "20",
-                "ar": "20"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_09",
-          "type": "mcq",
-          "prompt": {
-            "en": "A price increases by 10% and then decreases by 10%. What is the net change?",
-            "ar": "سعر زاد 10% وبعدين قل 10%. صافي التغيير إيه؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "1% decrease",
-                "ar": "نقص 1%"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "No change",
-                "ar": "مفيش تغيير"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "1% increase",
-                "ar": "زيادة 1%"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "2% decrease",
-                "ar": "نقص 2%"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_10",
-          "type": "mcq",
-          "prompt": {
-            "en": "A pack of 12 units costs 90. Buying single units costs 9 each. How much do you save per unit by buying the pack?",
-            "ar": "كرتونة فيها 12 وحدة بـ 90. الوحدة لوحدها بـ 9. بتوفر كام في الوحدة لما تشتري الكرتونة؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "1.50",
-                "ar": "1.50"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "0.75",
-                "ar": "0.75"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "2.00",
-                "ar": "2.00"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "1.00",
-                "ar": "1.00"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_11",
-          "type": "mcq",
-          "prompt": {
-            "en": "A machine produces 40 units per hour. How many units does it produce in a 7.5-hour shift?",
-            "ar": "ماكينة بتنتج 40 وحدة في الساعة. هتنتج كام وحدة في وردية 7.5 ساعة؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "300",
-                "ar": "300"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "280",
-                "ar": "280"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "320",
-                "ar": "320"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "260",
-                "ar": "260"
-              },
-              "score": 0
-            }
-          ]
-        },
-        {
-          "item_id": "nm_12",
-          "type": "mcq",
-          "prompt": {
-            "en": "An invoice totals 1,140 including 14% VAT. What is the net amount before VAT?",
-            "ar": "فاتورة إجماليها 1,140 شامل 14% ضريبة قيمة مضافة. المبلغ الصافي قبل الضريبة كام؟"
-          },
-          "options": [
-            {
-              "id": "A",
-              "text": {
-                "en": "1,000",
-                "ar": "1,000"
-              },
-              "score": 1
-            },
-            {
-              "id": "B",
-              "text": {
-                "en": "980",
-                "ar": "980"
-              },
-              "score": 0
-            },
-            {
-              "id": "C",
-              "text": {
-                "en": "1,026",
-                "ar": "1,026"
-              },
-              "score": 0
-            },
-            {
-              "id": "D",
-              "text": {
-                "en": "960",
-                "ar": "960"
               },
               "score": 0
             }

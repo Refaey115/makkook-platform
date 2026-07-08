@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 
@@ -99,9 +99,18 @@ export interface PublicSection {
   items: PublicItem[];
 }
 
+// Parsed-file cache keyed by mtime: hand-edits still apply live (the mtime
+// changes), but repeat requests skip the re-read/parse (perf).
+const assessmentCache = new Map<string, { mtimeMs: number; value: Assessment }>();
+
 export function loadAssessment(roleKey: string): Assessment {
-  const raw = readFileSync(path.join(CONTENT_DIR, `${roleKey}.json`), "utf8");
-  return JSON.parse(raw) as Assessment;
+  const file = path.join(CONTENT_DIR, `${roleKey}.json`);
+  const mtimeMs = statSync(file).mtimeMs;
+  const cached = assessmentCache.get(roleKey);
+  if (cached && cached.mtimeMs === mtimeMs) return cached.value;
+  const value = JSON.parse(readFileSync(file, "utf8")) as Assessment;
+  assessmentCache.set(roleKey, { mtimeMs, value });
+  return value;
 }
 
 /** Stable content hash, snapshotted onto the session at start (audit). */

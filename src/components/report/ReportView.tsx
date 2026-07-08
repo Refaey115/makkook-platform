@@ -95,8 +95,6 @@ function Card({ children }: { children: React.ReactNode }) {
 
 export function ReportView({ data, printMode = false }: { data: LoadedReport; printMode?: boolean }) {
   const { report } = data;
-  const strengths = report.strengths as { title: string; score: number; text: string }[];
-  const dev = report.developmentAreas as { title: string; score: number; text: string }[];
   const minutes = Math.round(data.totalTimeMs / 60000);
 
   return (
@@ -111,6 +109,21 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
             {data.submittedAt ? data.submittedAt.toISOString().slice(0, 10) : "—"} · {minutes} min · took it in{" "}
             {data.language === "ar" ? "Arabic" : "English"}
           </p>
+          {data.profile && (
+            <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+              {[
+                data.profile.age ? `Age ${data.profile.age}` : null,
+                data.profile.educationLevel,
+                data.profile.fieldOfStudy,
+                data.profile.yearsExperience ? `${data.profile.yearsExperience} experience` : null,
+                data.profile.employmentStatus,
+                data.profile.jobTitle,
+                data.profile.area,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
         </div>
         <BandChip band={report.compositeBand} />
       </div>
@@ -185,25 +198,25 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
         </div>
       </div>
 
-      {/* Strengths & development areas */}
+      {/* Key strengths & weak points — bullet lists (also the PDF section) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card>
-          <h2 className="mb-3 text-lg font-semibold">Strengths</h2>
-          {strengths.map((e, i) => (
-            <div key={i} className="mb-3">
-              <div className="flex justify-between text-sm"><span className="font-medium">{e.title}</span><span style={{ color: "var(--muted)" }}>{e.score}%</span></div>
-              <p className="text-sm" style={{ color: "var(--muted)" }}>{e.text}</p>
-            </div>
-          ))}
+          <h2 className="mb-3 text-lg font-semibold">Key strengths</h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            {data.recommendation.strengths.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+            {data.recommendation.strengths.length === 0 && <li style={{ color: "var(--muted)" }}>None stood out.</li>}
+          </ul>
         </Card>
         <Card>
-          <h2 className="mb-3 text-lg font-semibold">Development areas</h2>
-          {dev.map((e, i) => (
-            <div key={i} className="mb-3">
-              <div className="flex justify-between text-sm"><span className="font-medium">{e.title}</span><span style={{ color: "var(--muted)" }}>{e.score}%</span></div>
-              <p className="text-sm" style={{ color: "var(--muted)" }}>{e.text}</p>
-            </div>
-          ))}
+          <h2 className="mb-3 text-lg font-semibold">Weak points</h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            {data.recommendation.weakPoints.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+            {data.recommendation.weakPoints.length === 0 && <li style={{ color: "var(--muted)" }}>No significant weak points.</li>}
+          </ul>
         </Card>
       </div>
 
@@ -230,8 +243,9 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
         </Card>
       )}
 
-      {/* Stage-by-stage / item review */}
-      <details className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={printMode || data.cpsItems.length > 0}>
+      {/* Stage-by-stage / item review — on-screen only, excluded from the PDF */}
+      {!printMode && (
+      <details className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={data.cpsItems.length > 0}>
         <summary className="cursor-pointer text-lg font-semibold">
           Question-by-question review ({data.items.length})
         </summary>
@@ -263,6 +277,36 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
           ))}
         </div>
       </details>
+      )}
+
+      {/* System recommendation (auto-generated from the answers) */}
+      <Card>
+        <div className="mb-3 flex items-center gap-3">
+          <h2 className="text-lg font-semibold">System recommendation</h2>
+          <span
+            className="rounded-full px-3 py-1 text-sm font-semibold text-white"
+            style={{
+              background:
+                data.recommendation.verdict === "proceed"
+                  ? BAND_COLOR.Exceptional
+                  : data.recommendation.verdict === "hold"
+                    ? BAND_COLOR.Threshold
+                    : BAND_COLOR.Below,
+            }}
+          >
+            {data.recommendation.label}
+          </span>
+        </div>
+        <p className="mb-3 text-sm leading-relaxed">{data.recommendation.paragraph}</p>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm" style={{ color: "var(--muted)" }}>
+          {data.recommendation.points.map((p, i) => (
+            <li key={i}>{p}</li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
+          Generated automatically from the assessment answers — the interviewer&apos;s judgment below can override it.
+        </p>
+      </Card>
 
       {/* Timeline sparkline */}
       {data.timeline.length > 1 && (
@@ -275,9 +319,9 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
         </Card>
       )}
 
-      {/* Notes + recommendation */}
+      {/* Manual notes + override */}
       <Card>
-        <h2 className="mb-3 text-lg font-semibold">Interviewer notes &amp; recommendation</h2>
+        <h2 className="mb-3 text-lg font-semibold">Interviewer override &amp; notes</h2>
         <div className="mb-4 space-y-3">
           {data.notes.map((n) => (
             <div key={n.id} className="rounded-lg border p-3 text-sm" style={{ borderColor: "var(--border)" }}>

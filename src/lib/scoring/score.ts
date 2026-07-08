@@ -38,7 +38,6 @@ export interface ScoreInput {
 
 const GROUP_LABEL: Record<string, string> = {
   logic: "Logical Reasoning",
-  numerical: "Numerical Reasoning",
   communication: "Communication",
   role_specific: "Role-Specific Judgment",
   role_judgment: "Professional Judgment",

@@ -59,7 +59,6 @@ async function main() {
           const max = Math.max(...opts.map((o) => o.score));
           let target: number;
           if (section.section_id === "big_five") target = opts[i % 2 === 0 ? 3 : 2].score; // mixed likert
-          else if (section.section_id === "numerical") target = i < 7 ? max : 0; // 7/10 or /12
           else if (section.section_id === "communication") target = i < 6 ? max : 0;
           else if (section.section_id === "logic") target = i < 8 ? max : 0;
           else target = cpsIndex % 4 === 0 ? Math.min(2, max) : max; // CPS mostly best, some 2s

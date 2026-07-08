@@ -41,6 +41,9 @@ model Candidate {
   roleKey   String
   role      Role     @relation(fields: [roleKey], references: [key])
   consent   Json // { acceptedAt, retentionMonths, ... }
+  // Pre-assessment background: { age, educationLevel, fieldOfStudy, yearsExperience,
+  // employmentStatus, jobTitle, area } — collected on the About-you step.
+  profile   Json?
   createdAt DateTime @default(now())
 
   sessions Session[]

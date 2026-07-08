@@ -12,14 +12,14 @@ bands: # percentage → band (CPS spec §5)
 
 roles:
   admin:
-    weights: { logic: 0.20, numerical: 0.15, communication: 0.15, role_specific: 0.50 }
+    weights: { logic: 0.25, communication: 0.20, role_specific: 0.55 }
   business_development:
-    weights: { logic: 0.20, numerical: 0.15, communication: 0.15, role_specific: 0.50 }
+    weights: { logic: 0.25, communication: 0.20, role_specific: 0.55 }
   ai_engineer:
-    weights: { logic: 0.30, numerical: 0.25, communication: 0.15, role_judgment: 0.30 }
+    weights: { logic: 0.40, communication: 0.20, role_judgment: 0.40 }
   tech_lead:
-    weights: { logic: 0.25, numerical: 0.20, communication: 0.20, role_judgment: 0.35 }
+    weights: { logic: 0.30, communication: 0.30, role_judgment: 0.40 }
   hr:
-    weights: { logic: 0.20, numerical: 0.15, communication: 0.30, role_judgment: 0.35 }
+    weights: { logic: 0.25, communication: 0.35, role_judgment: 0.40 }
   cto:
-    weights: { logic: 0.25, numerical: 0.20, communication: 0.20, role_judgment: 0.35 }
+    weights: { logic: 0.30, communication: 0.30, role_judgment: 0.40 }

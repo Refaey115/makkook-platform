@@ -12,11 +12,12 @@ export default async function Info({ params }: { params: { role: string } }) {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-xl">
         <Card>
-          <h1 className="mb-1 text-2xl font-semibold">Your details</h1>
+          <h1 className="mb-1 text-2xl font-semibold">About you</h1>
           <p className="mb-5 text-sm" style={{ color: "var(--muted)" }}>
-            For the <strong>{role.label}</strong> role. The next screen starts a timed assessment.
+            For the <strong>{role.label}</strong> role. This background is shared with the hiring
+            team alongside your results. The next screen starts a timed assessment.
           </p>
           <InfoForm roleKey={role.key} />
         </Card>

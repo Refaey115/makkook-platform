@@ -12,10 +12,9 @@ domains) to review, score, and decide. Deploys to a **Hetzner VM via Docker**.
 |---|---|---|---|
 | Work style — Big Five (Likert, profile only — NOT scored) | 25 | 25 | 25 |
 | Logical reasoning | 10 | 10 | 12 |
-| Numerical reasoning | 10 | 10 | 12 |
 | Communication | 8 | 8 | 12 |
 | Role-specific | **24 CPS scenario stages** (6 scenarios × 4, 120s each, graded 0–3, incl. a per-candidate randomized numeric stage) | **24** | 12 judgment MCQs (graded 0–3) |
-| **Total** | **77** | **77** | **73** |
+| **Total** | **67** | **67** | **61** |
 
 Every role has **one editable file** — `content/assessments/{role}.json` — read live on
 each request (edits apply without a rebuild). See **`content/CONTENT_GUIDE.md`** for how to
@@ -49,8 +48,12 @@ Tailwind · YAML config. Scoring weights, bands, roles, and feature flags are co
 
 The recruiter report includes: score cards (composite, band, role-specific X/Y, avg time),
 a **competency radar**, an **integrity-flags strip** (timeouts, paste, tab-switching, <8s
-top-score picks), a **Big Five work-style profile** (context only, never scored),
-question-by-question review with interviewer-only rationale, and a per-stage time sparkline.
+top-score picks), **bullet-point Key strengths / Weak points**, a **system recommendation**
+(auto-generated verdict + paragraph + reasoning from the answers; interviewer can override
+below it), a **Big Five work-style profile** (context only, never scored), the
+question-by-question review with rationale (on-screen only — **excluded from the PDF**),
+and a per-stage time sparkline. Candidates fill an **About-you** step (age, education,
+experience, employment status, area…) shown in the report header.
 
 > ⚠️ **Password hash in .env:** Next.js expands `$` inside `.env` values, which silently
 > corrupts a raw bcrypt hash. Use `npm run hash "<password>"` and paste the
@@ -66,7 +69,8 @@ npm run hash "Makkook.assessment"     # paste the RECRUITER_PASSWORD_HASH_B64 li
 npm run db:start                      # zero-install Postgres on :5434 (own terminal)
 npx prisma migrate deploy
 npm run seed                          # allowlist admins + 6 roles + templates
-npm run dev                           # http://localhost:3000
+npm run build && npm run start        # http://localhost:3000  (production mode — fast)
+# npm run dev                         # dev mode: hot reload but noticeably slower pages
 ```
 
 - **Candidate:** `/candidate/role` → pick a role → consent → info → assessment → submitted.
@@ -84,7 +88,7 @@ npx tsc --noEmit           # typecheck
 npx next build             # production build
 
 # End-to-end (dev server + DB running):
-npx tsx scripts/e2e-drive.ts admin "Sara Khan"   # full 77-question run through the real engine
+npx tsx scripts/e2e-drive.ts admin "Sara Khan"   # full 67-question run through the real engine
 npx tsx scripts/pdf-test.ts                      # Puppeteer PDF of the latest report
 npx tsx scripts/shots.ts                         # screenshots incl. Arabic RTL runner
 ```

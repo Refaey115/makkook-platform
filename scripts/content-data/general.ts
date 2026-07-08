@@ -28,24 +28,24 @@ export const LOGIC: MCQ[] = [
   },
   {
     id: "lg_02",
-    en: "Which number continues the sequence: 3, 6, 12, 24, …?",
-    ar: "إيه الرقم اللي يكمّل المتتالية: 3، 6، 12، 24، …؟",
+    en: "Key is to lock as password is to…?",
+    ar: "المفتاح بالنسبة للقفل زي الباسورد بالنسبة لـ…؟",
     options: [
-      { en: "48", ar: "48", score: 1 },
-      { en: "36", ar: "36", score: 0 },
-      { en: "30", ar: "30", score: 0 },
-      { en: "40", ar: "40", score: 0 },
+      { en: "Account", ar: "الحساب", score: 1 },
+      { en: "Keyboard", ar: "الكيبورد", score: 0 },
+      { en: "Computer screen", ar: "شاشة الكمبيوتر", score: 0 },
+      { en: "Internet", ar: "الإنترنت", score: 0 },
     ],
   },
   {
     id: "lg_03",
-    en: "Which number continues the sequence: 2, 3, 5, 8, 12, …?",
-    ar: "إيه الرقم اللي يكمّل المتتالية: 2، 3، 5، 8، 12، …؟",
+    en: "Every file in the red drawer is signed. This contract is NOT signed. What follows?",
+    ar: "كل ملف في الدرج الأحمر موقّع. العقد ده مش موقّع. إيه اللي نستنتجه؟",
     options: [
-      { en: "17", ar: "17", score: 1 },
-      { en: "16", ar: "16", score: 0 },
-      { en: "15", ar: "15", score: 0 },
-      { en: "18", ar: "18", score: 0 },
+      { en: "The contract is not in the red drawer", ar: "العقد مش في الدرج الأحمر", score: 1 },
+      { en: "The contract is in the red drawer", ar: "العقد في الدرج الأحمر", score: 0 },
+      { en: "All signed files are in the red drawer", ar: "كل الملفات الموقّعة في الدرج الأحمر", score: 0 },
+      { en: "Nothing can be concluded", ar: "مفيش استنتاج ممكن", score: 0 },
     ],
   },
   {
@@ -127,13 +127,13 @@ export const LOGIC: MCQ[] = [
   },
   {
     id: "lg_11",
-    en: "In a team of 20 people, 12 know Excel, 9 know SQL, and 4 know both. How many know neither?",
-    ar: "في فريق من 20 شخص: 12 بيعرفوا Excel و9 بيعرفوا SQL و4 بيعرفوا الاتنين. كام واحد مايعرفش ولا واحدة؟",
+    en: "Mona always arrives before Karim. Karim always arrives before Hala. Today Hala arrived before Mona. What follows?",
+    ar: "منى دايمًا بتوصل قبل كريم. وكريم دايمًا بيوصل قبل هالة. النهارده هالة وصلت قبل منى. إيه اللي نستنتجه؟",
     options: [
-      { en: "3", ar: "3", score: 1 },
-      { en: "1", ar: "1", score: 0 },
-      { en: "5", ar: "5", score: 0 },
-      { en: "0", ar: "0", score: 0 },
+      { en: "At least one of the usual rules was broken today", ar: "على الأقل قاعدة من القواعد المعتادة اتكسرت النهارده", score: 1 },
+      { en: "Karim did not come today", ar: "كريم ما جاش النهارده", score: 0 },
+      { en: "Mona was the last to arrive, as usual", ar: "منى وصلت آخر واحدة زي العادة", score: 0 },
+      { en: "Hala always arrives first", ar: "هالة دايمًا بتوصل الأول", score: 0 },
     ],
   },
   {
@@ -145,141 +145,6 @@ export const LOGIC: MCQ[] = [
       { en: "Yes — the kickoff proves the contract", ar: "أيوة — الاجتماع بيثبت وجود العقد", score: 0 },
       { en: "No — X definitely has no contract", ar: "لأ — أكيد X من غير عقد", score: 0 },
       { en: "Yes — every meeting requires a contract", ar: "أيوة — أي اجتماع لازمه عقد", score: 0 },
-    ],
-  },
-];
-
-export const NUMERICAL: MCQ[] = [
-  {
-    id: "nm_01",
-    en: "What is 15% of 240?",
-    ar: "كام 15% من 240؟",
-    options: [
-      { en: "36", ar: "36", score: 1 },
-      { en: "32", ar: "32", score: 0 },
-      { en: "38", ar: "38", score: 0 },
-      { en: "24", ar: "24", score: 0 },
-    ],
-  },
-  {
-    id: "nm_02",
-    en: "A laptop costs 3,600 after a 25% discount. What was the original price?",
-    ar: "لابتوب بقى سعره 3,600 بعد خصم 25%. كان سعره الأصلي كام؟",
-    options: [
-      { en: "4,800", ar: "4,800", score: 1 },
-      { en: "4,500", ar: "4,500", score: 0 },
-      { en: "4,200", ar: "4,200", score: 0 },
-      { en: "5,000", ar: "5,000", score: 0 },
-    ],
-  },
-  {
-    id: "nm_03",
-    en: "A budget of 45,000 is split 3:2 between marketing and operations. How much does operations get?",
-    ar: "ميزانية 45,000 متقسمة 3:2 بين التسويق والعمليات. العمليات هتاخد كام؟",
-    options: [
-      { en: "18,000", ar: "18,000", score: 1 },
-      { en: "27,000", ar: "27,000", score: 0 },
-      { en: "22,500", ar: "22,500", score: 0 },
-      { en: "15,000", ar: "15,000", score: 0 },
-    ],
-  },
-  {
-    id: "nm_04",
-    en: "6 workers finish a job in 12 days. At the same rate, how many days would 9 workers need?",
-    ar: "6 عمال بيخلّصوا شغلانة في 12 يوم. بنفس المعدل، 9 عمال هيخلّصوها في كام يوم؟",
-    options: [
-      { en: "8", ar: "8", score: 1 },
-      { en: "9", ar: "9", score: 0 },
-      { en: "10", ar: "10", score: 0 },
-      { en: "6", ar: "6", score: 0 },
-    ],
-  },
-  {
-    id: "nm_05",
-    en: "The average of four numbers is 25. Three of them are 20, 30, and 22. What is the fourth?",
-    ar: "متوسط أربع أرقام هو 25. تلاتة منهم 20 و30 و22. الرقم الرابع كام؟",
-    options: [
-      { en: "28", ar: "28", score: 1 },
-      { en: "25", ar: "25", score: 0 },
-      { en: "30", ar: "30", score: 0 },
-      { en: "26", ar: "26", score: 0 },
-    ],
-  },
-  {
-    id: "nm_06",
-    en: "An item costs 80 to buy and sells for 100. What is the gross margin as a percentage of the selling price?",
-    ar: "منتج بيتشرى بـ 80 ويتباع بـ 100. الهامش الإجمالي كنسبة من سعر البيع كام؟",
-    options: [
-      { en: "20%", ar: "20%", score: 1 },
-      { en: "25%", ar: "25%", score: 0 },
-      { en: "80%", ar: "80%", score: 0 },
-      { en: "15%", ar: "15%", score: 0 },
-    ],
-  },
-  {
-    id: "nm_07",
-    en: "Revenue grew from 200,000 to 260,000. What is the growth percentage?",
-    ar: "الإيراد زاد من 200,000 لـ 260,000. نسبة النمو كام؟",
-    options: [
-      { en: "30%", ar: "30%", score: 1 },
-      { en: "26%", ar: "26%", score: 0 },
-      { en: "60%", ar: "60%", score: 0 },
-      { en: "23%", ar: "23%", score: 0 },
-    ],
-  },
-  {
-    id: "nm_08",
-    en: "Fixed costs are 30,000 per month and each unit contributes 150. How many units are needed to break even?",
-    ar: "التكاليف الثابتة 30,000 شهريًا وكل وحدة بتساهم بـ 150. محتاجين كام وحدة عشان نوصل لنقطة التعادل؟",
-    options: [
-      { en: "200", ar: "200", score: 1 },
-      { en: "150", ar: "150", score: 0 },
-      { en: "300", ar: "300", score: 0 },
-      { en: "20", ar: "20", score: 0 },
-    ],
-  },
-  {
-    id: "nm_09",
-    en: "A price increases by 10% and then decreases by 10%. What is the net change?",
-    ar: "سعر زاد 10% وبعدين قل 10%. صافي التغيير إيه؟",
-    options: [
-      { en: "1% decrease", ar: "نقص 1%", score: 1 },
-      { en: "No change", ar: "مفيش تغيير", score: 0 },
-      { en: "1% increase", ar: "زيادة 1%", score: 0 },
-      { en: "2% decrease", ar: "نقص 2%", score: 0 },
-    ],
-  },
-  {
-    id: "nm_10",
-    en: "A pack of 12 units costs 90. Buying single units costs 9 each. How much do you save per unit by buying the pack?",
-    ar: "كرتونة فيها 12 وحدة بـ 90. الوحدة لوحدها بـ 9. بتوفر كام في الوحدة لما تشتري الكرتونة؟",
-    options: [
-      { en: "1.50", ar: "1.50", score: 1 },
-      { en: "0.75", ar: "0.75", score: 0 },
-      { en: "2.00", ar: "2.00", score: 0 },
-      { en: "1.00", ar: "1.00", score: 0 },
-    ],
-  },
-  {
-    id: "nm_11",
-    en: "A machine produces 40 units per hour. How many units does it produce in a 7.5-hour shift?",
-    ar: "ماكينة بتنتج 40 وحدة في الساعة. هتنتج كام وحدة في وردية 7.5 ساعة؟",
-    options: [
-      { en: "300", ar: "300", score: 1 },
-      { en: "280", ar: "280", score: 0 },
-      { en: "320", ar: "320", score: 0 },
-      { en: "260", ar: "260", score: 0 },
-    ],
-  },
-  {
-    id: "nm_12",
-    en: "An invoice totals 1,140 including 14% VAT. What is the net amount before VAT?",
-    ar: "فاتورة إجماليها 1,140 شامل 14% ضريبة قيمة مضافة. المبلغ الصافي قبل الضريبة كام؟",
-    options: [
-      { en: "1,000", ar: "1,000", score: 1 },
-      { en: "980", ar: "980", score: 0 },
-      { en: "1,026", ar: "1,026", score: 0 },
-      { en: "960", ar: "960", score: 0 },
     ],
   },
 ];

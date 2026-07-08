@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { B5_ITEMS, LIKERT_LABELS } from "./content-data/bigfive";
-import { LOGIC, NUMERICAL, COMMUNICATION, type MCQ } from "./content-data/general";
+import { LOGIC, COMMUNICATION, type MCQ } from "./content-data/general";
 import { AI_ENGINEER, TECH_LEAD, type GradedItem } from "./content-data/judgment-tech";
 import { HR, CTO } from "./content-data/judgment-biz";
 import { ADMIN_EN_OVERLAY, ADMIN_NEW, type SourceScenarioEn, type NewScenario } from "./content-data/cps-admin";
@@ -214,7 +214,6 @@ function main() {
 
   const generalTitles = {
     logic: { en: "Logical Reasoning", ar: "التفكير المنطقي" },
-    numerical: { en: "Numerical Reasoning", ar: "التفكير العددي" },
     communication: { en: "Communication", ar: "التواصل" },
   };
 
@@ -226,7 +225,6 @@ function main() {
       sections: [
         bigFiveSection(),
         mcqSection("logic", generalTitles.logic, LOGIC.slice(0, 10), 600),
-        mcqSection("numerical", generalTitles.numerical, NUMERICAL.slice(0, 10), 600),
         mcqSection("communication", generalTitles.communication, COMMUNICATION.slice(0, 8), 480),
         ...sourceCpsSections(adminSource, ADMIN_EN_OVERLAY),
         ...newCpsSections(ADMIN_NEW),
@@ -239,7 +237,6 @@ function main() {
       sections: [
         bigFiveSection(),
         mcqSection("logic", generalTitles.logic, LOGIC.slice(0, 10), 600),
-        mcqSection("numerical", generalTitles.numerical, NUMERICAL.slice(0, 10), 600),
         mcqSection("communication", generalTitles.communication, COMMUNICATION.slice(0, 8), 480),
         ...sourceCpsSections(bdSource, BD_EN_OVERLAY),
         ...newCpsSections(BD_NEW),
@@ -261,7 +258,6 @@ function main() {
       sections: [
         bigFiveSection(),
         mcqSection("logic", generalTitles.logic, LOGIC, 720),
-        mcqSection("numerical", generalTitles.numerical, NUMERICAL, 720),
         mcqSection("communication", generalTitles.communication, COMMUNICATION, 720),
         judgmentSection(items),
       ],

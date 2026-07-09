@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Makkook Assessment — Standalone</title>
+<style>
+  :root{
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg:#fff; --fg:#1a1a1a; --muted:#667085; --card:#fff; --border:#e6e8eb;
+    --brand:#DC5B2A; --brand-50:#FDF3EE; --brand-100:#FADFD1; --brand-200:#F4BCA1; --brand-600:#B8481F;
+    --green:#1F9D57; --teal:#0E9AA0; --amber:#E0A800; --red:#D0342C; --err-bg:#fdecea;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#14100e; --fg:#f4f2f0; --muted:#9aa2ac; --card:#1d1815; --border:#322a25; } }
+  :root[data-theme="dark"]{ --bg:#14100e; --fg:#f4f2f0; --muted:#9aa2ac; --card:#1d1815; --border:#322a25; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg); color:var(--fg); font-family:var(--font-sans); line-height:1.5; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .wrap{max-width:1000px; margin:0 auto; padding:24px 20px}
+  .narrow{max-width:640px} .xnarrow{max-width:520px} .mid{max-width:440px}
+  .logo{display:inline-flex; align-items:center; gap:8px}
+  .logo svg{border-radius:8px; display:block}
+  .wordmark{font-size:1.05rem; font-weight:600; letter-spacing:-.01em}
+  .wordmark b{color:var(--brand)}
+  h1{font-size:1.5rem; font-weight:600; letter-spacing:-.01em; margin:0}
+  h2{font-size:1.125rem; font-weight:600; margin:0}
+  .muted{color:var(--muted)} .sm{font-size:.875rem} .xs{font-size:.75rem}
+  .card{border:1px solid var(--border); background:var(--card); border-radius:16px; padding:24px}
+  .btn{background:var(--brand); color:#fff; border:none; border-radius:8px; padding:10px 20px; font-weight:600; font-size:.9rem; cursor:pointer; display:inline-block; text-decoration:none; text-align:center}
+  .btn[disabled]{opacity:.5; cursor:not-allowed}
+  .btn.block{display:block; width:100%}
+  .btn.out{background:var(--card); color:var(--fg); border:1px solid var(--border)}
+  .input{width:100%; border:1px solid var(--border); background:var(--bg); color:var(--fg); border-radius:8px; padding:10px 12px; font-size:.875rem; font-family:inherit}
+  label.field{display:block; font-size:.875rem; font-weight:500; margin-bottom:2px}
+  label.field .input, label.field select.input{margin-top:5px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .col2{grid-column:1/-1}
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr} }
+  .chip{border-radius:9999px; padding:2px 10px; font-size:.72rem; font-weight:700; color:#fff; display:inline-block}
+  .linkb{color:var(--brand); text-decoration:none; font-weight:600; cursor:pointer} .linkb:hover{text-decoration:underline}
+  .err{border:1px solid var(--red); color:var(--red); background:var(--err-bg); border-radius:8px; padding:10px 12px; font-size:.875rem}
+  .center{display:flex; flex-direction:column; align-items:center; text-align:center}
+  /* landing / role cards */
+  .choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; width:100%; max-width:560px; margin-top:20px}
+  @media (max-width:560px){ .choice-grid{grid-template-columns:1fr} }
+  .choice{border-radius:16px; padding:28px 20px; font-weight:600; font-size:1.05rem; text-decoration:none; cursor:pointer; border:1px solid transparent}
+  .choice .s{display:block; font-size:.85rem; font-weight:400; margin-top:6px}
+  .choice.fill{background:var(--brand); color:#fff} .choice.fill .s{opacity:.9}
+  .choice.outl{border-color:var(--border); background:var(--card); color:var(--fg)} .choice.outl .s{color:var(--muted)}
+  .role-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:560px){ .role-grid{grid-template-columns:1fr} }
+  .role-card{border:1px solid var(--border); background:var(--card); border-radius:12px; padding:22px 18px; text-align:center; font-size:1.05rem; font-weight:500; cursor:pointer}
+  .role-card:hover{transform:scale(1.01)}
+  ul.consent{margin:0 0 22px; padding-left:18px; font-size:.875rem; color:var(--muted)} ul.consent li{margin-bottom:8px} ul.consent b{color:var(--fg)}
+  /* runner */
+  .run-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:22px}
+  .lang{display:inline-flex; overflow:hidden; border:1px solid var(--border); border-radius:8px; font-size:.72rem}
+  .lang button{padding:6px 10px; font-weight:600; border:none; background:transparent; color:var(--muted); cursor:pointer}
+  .lang button.on{background:var(--brand); color:#fff}
+  .timer{border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:1.05rem; font-family:ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
+  .timer.low{border-color:var(--red); color:var(--red)}
+  .intro{border:2px solid var(--brand-200); background:var(--brand-50); border-radius:16px; padding:16px; font-size:.875rem; margin-bottom:16px}
+  .intro .k{font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--brand-600); margin-bottom:4px}
+  .qcard{border:1px solid var(--border); border-radius:16px; padding:20px; background:var(--card); margin-bottom:16px}
+  .qcard .prompt{font-weight:500; margin:0 0 12px}
+  .options{display:grid; gap:8px}
+  .option{border:1px solid var(--border); background:transparent; color:var(--fg); border-radius:12px; padding:12px 16px; font-size:.875rem; text-align:left; cursor:pointer}
+  .option.sel{border-color:var(--brand); background:var(--brand); color:#fff}
+  .run-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px}
+  [dir="rtl"] .option{text-align:right}
+  /* app shell / dashboard / report */
+  .appnav{display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid var(--border)}
+  .appnav nav{display:flex; align-items:center; gap:18px; font-size:.875rem}
+  .appnav nav a{cursor:pointer; text-decoration:none} .appnav nav a:hover{text-decoration:underline}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px}
+  @media (max-width:640px){ .kpis{grid-template-columns:1fr 1fr} }
+  .kpi{border:1px solid var(--border); border-radius:16px; padding:18px}
+  .kpi .v{font-size:1.875rem; font-weight:600} .kpi .l{color:var(--muted); font-size:.875rem; margin-top:2px}
+  .feedwrap{border:1px solid var(--border); border-radius:16px; overflow:hidden}
+  .feedhead{padding:12px 20px; border-bottom:1px solid var(--border); font-weight:500}
+  table.feed{width:100%; border-collapse:collapse; font-size:.875rem}
+  table.feed th{color:var(--muted); font-weight:500; text-align:left; padding:12px 20px; border-bottom:1px solid var(--border)}
+  table.feed td{padding:12px 20px; border-top:1px solid var(--border)}
+  .stack>*+*{margin-top:24px}
+  .scorecards{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  @media (max-width:720px){ .scorecards{grid-template-columns:1fr 1fr} }
+  .big{font-size:2.25rem; font-weight:700; line-height:1}
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:820px){ .twocol{grid-template-columns:1fr} }
+  .bar{height:10px; width:100%; border-radius:9999px; background:var(--border); overflow:hidden; margin-top:6px}
+  .bar>i{display:block; height:100%; border-radius:9999px}
+  .barrow{margin-bottom:12px} .barrow .t{display:flex; justify-content:space-between; font-size:.875rem}
+  .pill{border-radius:9999px; padding:4px 12px; font-size:.875rem; font-weight:600; color:#fff; display:inline-block}
+  .flag{border-radius:6px; padding:3px 8px; font-size:.72rem; font-weight:700; color:#fff; background:var(--amber); display:inline-block; margin:0 6px 6px 0}
+  ul.bul{margin:0; padding-left:20px; font-size:.875rem} ul.bul li{margin-bottom:8px}
+  details.qbq{border:1px solid var(--border); border-radius:16px; padding:20px}
+  details.qbq summary{cursor:pointer; font-size:1.125rem; font-weight:600}
+  .qbq-item{border-top:1px solid var(--border); padding:12px 0} .qbq-item:first-of-type{border-top:none}
+  .scorepill{border-radius:6px; padding:2px 8px; font-size:.72rem; font-weight:700; color:#fff}
+  .toggle{border:1px solid var(--border); background:var(--card); color:var(--fg); border-radius:8px; padding:6px 10px; font-size:.78rem; font-weight:600; cursor:pointer}
+  .banner{background:var(--brand-50); border-bottom:1px solid var(--brand-200); color:var(--brand-600); font-size:.75rem; text-align:center; padding:6px 12px}
+  @media print{ .appnav,.banner,.noprint{display:none !important} .wrap{max-width:none} }
+</style>
+</head>
+<body>
+<div class="banner">Standalone offline replica — data is saved only in this browser (localStorage). No server, no real accounts.</div>
+<div id="app"></div>
+
+<script>
+(function(){
+"use strict";
+
+// ============================ EMBEDDED CONTENT ============================
+const CONTENT = /*__EMBED_CONTENT__*/ {};
+
+// ============================ CONFIG (from config/*.yaml) ============================
+const ROLES = [
+  {key:"admin", label:"Admin"},
+  {key:"business_development", label:"Business Development"},
+  {key:"ai_engineer", label:"AI Engineer"},
+  {key:"hr", label:"HR"},
+  {key:"tech_lead", label:"Tech Lead"},
+  {key:"cto", label:"CTO"},
+];
+const WEIGHTS = {
+  admin:{logic:0.25, communication:0.20, role_specific:0.55},
+  business_development:{logic:0.25, communication:0.20, role_specific:0.55},
+  ai_engineer:{logic:0.40, communication:0.20, role_judgment:0.40},
+  tech_lead:{logic:0.30, communication:0.30, role_judgment:0.40},
+  hr:{logic:0.25, communication:0.35, role_judgment:0.40},
+  cto:{logic:0.30, communication:0.30, role_judgment:0.40},
+};
+const BANDS = {exceptional:80, strong:60, threshold:45};
+const GROUP_LABEL = {logic:"Logical Reasoning", communication:"Communication", role_specific:"Role-Specific Judgment", role_judgment:"Professional Judgment"};
+const BAND_COLOR = {Exceptional:"#1F9D57", Strong:"#0E9AA0", Threshold:"#E0A800", Below:"#D0342C"};
+const BAND_SUMMARY = {
+  Exceptional:"Top-tier result — well above the bar across the board.",
+  Strong:"A strong result — above the bar for this role.",
+  Threshold:"At the threshold — usable signal; weigh against other evidence.",
+  Below:"Below the bar for this role on this assessment.",
+};
+const DOMAIN_LABEL = {O:"Openness", C:"Conscientiousness", E:"Extraversion", A:"Agreeableness", N:"Emotional reactivity"};
+const PASSWORD = "Makkook.assessment";
+const ALLOWED_DOMAIN = "makkook.ai";
+const DEADLINE_GRACE_MS = 5000;
+
+// ============================ STORE (localStorage) ============================
+const DB_KEY = "makkook_standalone_db_v1";
+let MEM = null; // in-memory fallback when localStorage is unavailable (e.g. some file:// contexts)
+const HAS_LS = (function(){ try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; }catch(e){ return false; } })();
+function loadDB(){ if(!HAS_LS){ return MEM || (MEM={candidates:[], auth:null}); } try{ return JSON.parse(localStorage.getItem(DB_KEY)) || {candidates:[], auth:null}; }catch(e){ return {candidates:[], auth:null}; } }
+function saveDB(db){ if(!HAS_LS){ MEM=db; return; } try{ localStorage.setItem(DB_KEY, JSON.stringify(db)); }catch(e){ MEM=db; } }
+function uid(p){ return (p||"id")+"_"+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+
+// ============================ CONTENT HELPERS (port of src/lib/content.ts) ============================
+function itemMaxScore(item){ return Math.max(0, ...item.options.map(o=>o.score)); }
+function scoreForChoice(item, optionId){ const o=item.options.find(o=>o.id===optionId); return o? o.score : 0; }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function evalExpr(expr, vars){
+  let e = String(expr).replace(/randint\((\d+)\s*,\s*(\d+)\)/g, (m,a,b)=>{ const lo=+a, hi=+b; return String(lo + Math.floor(Math.random()*(hi-lo+1))); });
+  const names = Object.keys(vars).sort((a,b)=>b.length-a.length);
+  for(const name of names){ e = e.split(name).join("("+vars[name]+")"); }
+  if(!/^[\d\s+\-*/().]+$/.test(e)) throw new Error("bad expr: "+e);
+  return Math.round(Function("return ("+e+");")());
+}
+// resolveGenerated: build the concrete prompt/options for parameterized_numeric items, once per session.
+function resolveGenerated(assessment){
+  const map={};
+  const ids=["A","B","C","D","E","F"];
+  for(const s of assessment.sections){ for(const item of s.items){
+    if(item.type!=="parameterized_numeric" || !item.generator) continue;
+    const g=item.generator, vars={};
+    for(const [name,expr] of Object.entries(g.variables)){ vars[name]=evalExpr(expr, vars); }
+    const sub=(t)=> String(t).replace(/\{(\w+)\}/g, (m,k)=> fmt(vars[k]));
+    const unit = g.unit ? (g.unit.en||"") : "";
+    const options = g.options_template.map((o,i)=>({ id:ids[i], text:{en: fmt(evalExpr(o.value, vars))+(unit?" "+unit:""), ar: fmt(evalExpr(o.value, vars))+(g.unit&&g.unit.ar?" "+g.unit.ar:"")}, score:o.score, rationale:o.rationale }));
+    // NOTE: option values are deterministic given vars, so recomputing per option is stable.
+    map[item.item_id] = { prompt:{en:sub(g.question_template.en), ar:sub(g.question_template.ar)}, options };
+  }}
+  return map;
+}
+function applyItem(item, generated){
+  if(generated && generated[item.item_id]){ return Object.assign({}, item, generated[item.item_id]); }
+  return item;
+}
+
+// ============================ SCORING ENGINE (port of src/lib/scoring + report.ts) ============================
+function bandFor(score){ if(score>=BANDS.exceptional) return "Exceptional"; if(score>=BANDS.strong) return "Strong"; if(score>=BANDS.threshold) return "Threshold"; return "Below"; }
+function scoreRatioColor(score,max){ const r=max>0?score/max:0; if(r>=0.8)return BAND_COLOR.Exceptional; if(r>=0.6)return BAND_COLOR.Strong; if(r>=0.4)return BAND_COLOR.Threshold; return BAND_COLOR.Below; }
+
+// earned: map itemId -> rawScore. Returns {sectionScores, composite, compositeBand}
+function scoreSession(assessment, earned){
+  const weights = WEIGHTS[assessment.role_key] || {};
+  const groups = {}; // key -> {got,max}
+  for(const s of assessment.sections){
+    if(s.scored===false) continue;
+    const key = s.weight_group || s.section_id;
+    const g = groups[key] || (groups[key]={got:0,max:0});
+    for(const item of s.items){ g.got += (earned[item.item_id]||0); g.max += itemMaxScore(item); }
+  }
+  const sectionScores={};
+  for(const key of Object.keys(groups)){ const g=groups[key]; sectionScores[key] = g.max>0 ? Math.round((g.got/g.max)*100) : 0; }
+  let composite=0; for(const key of Object.keys(sectionScores)){ composite += (weights[key]||0)*sectionScores[key]; }
+  composite = Math.round(composite);
+  return {sectionScores, composite, compositeBand:bandFor(composite)};
+}
+function bigFive(assessment, earned){
+  const bySec = assessment.sections.find(s=>s.section_id==="big_five");
+  if(!bySec) return null;
+  const dom={}; for(const item of bySec.items){ const d=item.domain||"?"; const raw=earned[item.item_id]; if(raw==null) continue; (dom[d]||(dom[d]={sum:0,n:0})); dom[d].sum+=raw; dom[d].n++; }
+  const out=[]; for(const d of ["O","C","E","A","N"]){ const v=dom[d]; const pct = v&&v.n>0 ? Math.round((((v.sum/v.n)-1)/4)*100) : 0; out.push({domain:d, label:DOMAIN_LABEL[d], pct}); }
+  return out;
+}
+
+// Build the full report from a candidate record.
+function buildReport(cand){
+  const assessment = applyGeneratedAssessment(CONTENT[cand.roleKey], cand.session.telemetry.generated);
+  const earned={}; const respByItem={};
+  for(const r of cand.responses){ earned[r.itemId]=r.rawScore; respByItem[r.itemId]=r; }
+  const core = scoreSession(assessment, earned);
+  const bf = bigFive(assessment, earned);
+  const stages = (cand.session.telemetry.sections)||[];
+
+  // item review rows + CPS aggregate + timing
+  const rows=[]; let cpsGot=0, cpsMax=0; let timeSum=0, answered=0;
+  const cpsByComp={};
+  for(const s of assessment.sections){
+    if(s.scored===false) continue;
+    const isCps = s.weight_group==="role_specific";
+    for(const item of s.items){
+      const r=respByItem[item.item_id];
+      const mx=itemMaxScore(item);
+      const sc=r? r.rawScore : 0;
+      const best=item.options.reduce((a,b)=> b.score>a.score? b : a, item.options[0]);
+      const chosen=r? item.options.find(o=>o.id===r.optionId) : null;
+      if(r){ timeSum += (r.responseTimeMs||0); answered++; }
+      if(isCps){ cpsGot+=sc; cpsMax+=mx; const comp=(s.competency&&(s.competency.en||s.competency))||s.title&&(s.title.en||s.title)||s.section_id; const c=cpsByComp[comp]||(cpsByComp[comp]={got:0,max:0}); c.got+=sc; c.max+=mx; }
+      rows.push({sectionId:s.section_id, title:(s.title&&(s.title.en||s.title))||s.section_id, scenario:s.scenario_title&&(s.scenario_title.en||s.scenario_title), competency:s.competency&&(s.competency.en||s.competency), stage:s.stage, prompt:item.prompt, chosen:chosen?chosen.text:null, best:best.text, score:sc, maxScore:mx, timeMs:r?r.responseTimeMs:0, isCps});
+    }
+  }
+  const avgTimeMs = answered? Math.round(timeSum/answered) : 0;
+
+  // integrity flags (per-stage snapshots)
+  const flags=[];
+  const timedOut = stages.filter(s=>s.timeout).length;
+  if(timedOut>0) flags.push({label:"Ran out of time ×"+timedOut});
+  const pastes = stages.reduce((a,s)=>a+(s.paste_events||0),0);
+  if(pastes>0) flags.push({label:"Pasted text ×"+pastes});
+  const tabStages = stages.filter(s=>(s.tab_switch_count||0)>2).length;
+  if(tabStages>0) flags.push({label:"Left the test window ×"+tabStages});
+  let fast=0; for(const row of rows){ if(row.isCps && row.timeMs>0 && row.timeMs<8000 && row.score===row.maxScore && row.maxScore>=3) fast++; }
+  if(fast>0) flags.push({label:"Very fast answers ×"+fast});
+
+  // radar
+  let radar=[];
+  const compKeys=Object.keys(cpsByComp);
+  if(compKeys.length){ radar = compKeys.map(k=>({label:k, value: cpsByComp[k].max>0?cpsByComp[k].got/cpsByComp[k].max:0, raw:cpsByComp[k].got+"/"+cpsByComp[k].max})); }
+  else { radar = Object.keys(core.sectionScores).map(k=>({label:GROUP_LABEL[k]||k, value:core.sectionScores[k]/100, raw:core.sectionScores[k]+"%"})); }
+
+  // section bars
+  const bars = Object.keys(core.sectionScores).map(k=>({title:GROUP_LABEL[k]||k, score:core.sectionScores[k], band:bandFor(core.sectionScores[k])}));
+
+  // strengths / weak points (band-gated, port of recommendation.ts)
+  const strengths=[], weak=[];
+  for(const b of bars){ if(b.band==="Exceptional"||b.band==="Strong") strengths.push(b.title+" — "+b.score+"%."); }
+  for(const b of bars.slice().reverse()){ if(b.band==="Threshold"||b.band==="Below") weak.push(b.title+" — "+b.score+"%."); }
+  for(const ax of radar){ if(ax.value>=0.75 && strengths.length<6) strengths.push(ax.label+" ("+ax.raw+")."); }
+  for(const ax of radar){ if(ax.value<0.5 && weak.length<6) weak.push(ax.label+" ("+ax.raw+")."); }
+  if(timedOut===0 && flags.length===0) strengths.push("Finished every section in time, with a clean session.");
+  if(timedOut>0) weak.push("Time management — did not finish "+timedOut+" section(s) in time.");
+
+  // recommendation verdict
+  let verdict, vlabel;
+  const band=core.compositeBand, nf=flags.length;
+  if(band==="Below"){ verdict="not_recommended"; }
+  else if(band==="Threshold"){ verdict = nf>=2? "not_recommended":"hold"; }
+  else if(band==="Strong"){ verdict = nf>0? "hold":"proceed"; }
+  else { verdict = nf>=2? "hold":"proceed"; }
+  vlabel = verdict==="proceed"?"Proceed to interview": verdict==="hold"?"Hold — verify in interview":"Not recommended";
+  const vcolor = verdict==="proceed"?BAND_COLOR.Exceptional: verdict==="hold"?BAND_COLOR.Threshold:BAND_COLOR.Below;
+  const avgSec=Math.round(avgTimeMs/1000);
+  const recSentences=[];
+  recSentences.push("Composite "+core.composite+" ("+band+"). "+BAND_SUMMARY[band]);
+  if(bars.length){ const bestB=bars.reduce((a,b)=>b.score>a.score?b:a); const worstB=bars.reduce((a,b)=>b.score<a.score?b:a); recSentences.push("Strongest area: "+bestB.title+" ("+bestB.score+"%); weakest: "+worstB.title+" ("+worstB.score+"%)."); }
+  recSentences.push(timedOut>0? "Pace is a concern — ran out of time on "+timedOut+" section(s).":"Steady pace at ~"+avgSec+"s per question.");
+  if(flags.length) recSentences.push("Integrity: "+flags.map(f=>f.label).join(", ")+".");
+
+  return {
+    fullName:cand.fullName, email:cand.email, roleLabel:(ROLES.find(r=>r.key===cand.roleKey)||{}).label||cand.roleKey,
+    profile:cand.profile, submittedAt:cand.session.submittedAt, language:cand.session.telemetry.language,
+    minutes: cand.session.submittedAt? Math.max(1, Math.round((new Date(cand.session.submittedAt)-new Date(cand.session.startedAt))/60000)):null,
+    composite:core.composite, compositeBand:core.compositeBand, sectionScores:core.sectionScores,
+    roleSpecific: cpsMax>0? (cpsGot+"/"+cpsMax): null, avgTimeMs, avgSec,
+    bigFive:bf, flags, radar, bars, strengths, weak, rows,
+    verdict, vlabel, vcolor, recSentences,
+    notes: cand.notes||[]
+  };
+}
+function applyGeneratedAssessment(assessment, generated){
+  if(!generated || !Object.keys(generated).length) return assessment;
+  return Object.assign({}, assessment, {sections: assessment.sections.map(s=>Object.assign({}, s, {items: s.items.map(it=>applyItem(it, generated))}))});
+}
+
+// ============================ DOM HELPERS ============================
+const app = document.getElementById("app");
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function L(obj, lang){ if(obj==null) return ""; if(typeof obj==="string") return obj; return obj[lang] || obj.en || obj.ar || ""; }
+function logoSVG(size){ return '<span class="logo"><svg width="'+size+'" height="'+size+'" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#DC5B2A"/><text x="16" y="22" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">m</text></svg><span class="wordmark">makkook<b>.ai</b></span></span>'; }
+function themeToggleBtn(){ return '<button class="toggle" id="themeBtn" type="button">◐ Theme</button>'; }
+function wireTheme(){ const b=document.getElementById("themeBtn"); if(!b) return; b.onclick=function(){ const cur=document.documentElement.getAttribute("data-theme"); const dark = cur==="dark" || (cur!=="light" && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.setAttribute("data-theme", dark?"light":"dark"); }; }
+
+// ============================ ROUTER / STATE ============================
+let state = {view:"landing"};
+function go(view, params){ state = Object.assign({view:view}, params||{}); render(); window.scrollTo(0,0); }
+
+function render(){
+  const v=state.view;
+  if(v==="landing") return viewLanding();
+  if(v==="role") return viewRole();
+  if(v==="consent") return viewConsent();
+  if(v==="info") return viewInfo();
+  if(v==="runner") return viewRunner();
+  if(v==="done") return viewDone();
+  if(v==="login") return viewLogin();
+  if(v==="dashboard") return viewDashboard();
+  if(v==="team") return viewTeam();
+  if(v==="report") return viewReport();
+  viewLanding();
+}
+
+// ---------- Landing ----------
+function viewLanding(){
+  app.innerHTML = '<div class="wrap center" style="padding-top:56px">'
+    + logoSVG(44)
+    + '<h1 style="margin-top:24px">Makkook Assessment</h1>'
+    + '<p class="muted sm" style="margin:6px 0 0">Choose how you’d like to continue.</p>'
+    + '<div class="choice-grid">'
+    +   '<a class="choice fill" id="c-cand">I’m a candidate<span class="s">Take your assessment</span></a>'
+    +   '<a class="choice outl" id="c-rec">I’m a recruiter<span class="s">Invite, review &amp; decide</span></a>'
+    + '</div>'
+    + '<div style="margin-top:28px">'+themeToggleBtn()+'</div>'
+    + '</div>';
+  document.getElementById("c-cand").onclick=()=>go("role");
+  document.getElementById("c-rec").onclick=()=>go("login");
+  wireTheme();
+}
+
+// ---------- Candidate: role ----------
+function viewRole(){
+  app.innerHTML = '<div class="wrap narrow">'
+    + '<div style="margin-bottom:20px">'+logoSVG(30)+'</div>'
+    + '<h1 style="margin-bottom:4px">Which role are you applying for?</h1>'
+    + '<p class="muted sm" style="margin:0 0 18px">Choose the role to begin your assessment.</p>'
+    + '<div class="role-grid">'+ ROLES.map(r=>'<div class="role-card" data-k="'+r.key+'">'+esc(r.label)+'</div>').join("") +'</div>'
+    + '<p style="margin-top:20px"><span class="linkb" id="back">← Back</span></p>'
+    + '</div>';
+  app.querySelectorAll(".role-card").forEach(c=> c.onclick=()=> go("consent",{roleKey:c.getAttribute("data-k")}));
+  document.getElementById("back").onclick=()=>go("landing");
+}
+
+// ---------- Candidate: consent ----------
+function viewConsent(){
+  const role=ROLES.find(r=>r.key===state.roleKey);
+  app.innerHTML = '<div class="wrap narrow"><div style="margin-bottom:20px">'+logoSVG(30)+'</div><div class="card">'
+    + '<h1 style="margin-bottom:4px">Consent</h1>'
+    + '<p class="muted sm" style="margin:0 0 16px">'+esc(role.label)+' assessment</p>'
+    + '<ul class="consent">'
+    +  '<li><b>What’s measured.</b> Your reasoning and role-relevant judgment, from timed multiple-choice questions.</li>'
+    +  '<li><b>Who sees it.</b> The Makkook hiring team, as one input among several.</li>'
+    +  '<li><b>Retention.</b> Your responses are kept for up to 24 months, then anonymized.</li>'
+    +  '<li><b>Your rights.</b> You may withdraw at any time.</li>'
+    + '</ul>'
+    + '<button class="btn" id="ok">I consent — continue</button>'
+    + '</div></div>';
+  document.getElementById("ok").onclick=()=>go("info",{roleKey:state.roleKey});
+}
+
+// ---------- Candidate: info ----------
+function viewInfo(){
+  const role=ROLES.find(r=>r.key===state.roleKey);
+  app.innerHTML = '<div class="wrap xnarrow"><div style="margin-bottom:20px">'+logoSVG(30)+'</div><div class="card">'
+    + '<h1 style="margin-bottom:4px">About you</h1>'
+    + '<p class="muted sm" style="margin:0 0 18px">For the <b>'+esc(role.label)+'</b> role. The next screen starts a timed assessment.</p>'
+    + '<div id="err"></div>'
+    + '<div class="grid2">'
+    +  fld("Full name","fullName","text",true,"col2")
+    +  fld("Email","email","email",true)
+    +  fld("Phone","phone","text",false,"","Optional")
+    +  fld("Age","age","number",true)
+    +  sel("City / area","area",["Cairo","Giza","Alexandria","Other"],true)
+    +  sel("Education level","educationLevel",["High school","Diploma","Bachelor's","Master's","PhD","Other"],true)
+    +  fld("Field of study","fieldOfStudy","text",false,"","Optional")
+    +  sel("Years of experience","yearsExperience",["No experience","Less than 1 year","1–3 years","3–5 years","5–10 years","10+ years"],true)
+    +  sel("Employment status","employmentStatus",["Employed full-time","Employed part-time","Freelancer","Student","Unemployed","Other"],true)
+    +  fld("Current or recent job title","jobTitle","text",false,"col2","Optional")
+    +  '<div class="col2"><button class="btn block" id="start">Start assessment</button></div>'
+    + '</div></div></div>';
+  document.getElementById("start").onclick=startAssessment;
+  function fld(label,name,type,req,cls,ph){ return '<label class="field '+(cls||"")+'">'+esc(label)+(req?' *':'')+'<input class="input" data-n="'+name+'" type="'+type+'" '+(ph?'placeholder="'+ph+'"':'')+'></label>'; }
+  function sel(label,name,opts,req){ return '<label class="field">'+esc(label)+(req?' *':'')+'<select class="input" data-n="'+name+'"><option value="">Select…</option>'+opts.map(o=>'<option>'+esc(o)+'</option>').join("")+'</select></label>'; }
+}
+function startAssessment(){
+  const get=n=> (app.querySelector('[data-n="'+n+'"]')||{}).value||"";
+  const fullName=get("fullName").trim(), email=get("email").trim(), age=get("age");
+  const req={fullName, email, age, area:get("area"), educationLevel:get("educationLevel"), yearsExperience:get("yearsExperience"), employmentStatus:get("employmentStatus")};
+  const missing=Object.keys(req).filter(k=>!req[k]);
+  if(missing.length || !/^\S+@\S+\.\S+$/.test(email) || +age<16 || +age>80){
+    document.getElementById("err").innerHTML='<div class="err" style="margin-bottom:14px">Please complete all required fields (valid email, age 16–80).</div>'; return;
+  }
+  const assessment = CONTENT[state.roleKey];
+  const generated = resolveGenerated(assessment);
+  const now = Date.now();
+  const cand = {
+    id:uid("cand"), roleKey:state.roleKey, fullName, email, phone:get("phone"),
+    profile:{age:+age, area:get("area"), educationLevel:get("educationLevel"), fieldOfStudy:get("fieldOfStudy"), yearsExperience:get("yearsExperience"), employmentStatus:get("employmentStatus"), jobTitle:get("jobTitle")},
+    createdAt:new Date(now).toISOString(), consentAt:new Date(now).toISOString(),
+    responses:[],
+    session:{ status:"started", currentSection:0, startedAt:new Date(now).toISOString(), submittedAt:null,
+      telemetry:{ generated, language:"en",
+        sections:[{index:0, servedAt:now, deadline:now + assessment.sections[0].time_limit_seconds*1000}] } }
+  };
+  const db=loadDB(); db.candidates.push(cand); saveDB(db);
+  go("runner",{candId:cand.id});
+}
+
+// ---------- Candidate: runner ----------
+let runner=null; // {timerId, deadline, chosen:{}, answeredAt:{}, shownAt, tel, lang}
+function currentCand(){ const db=loadDB(); return db.candidates.find(c=>c.id===state.candId); }
+function saveCand(cand){ const db=loadDB(); const i=db.candidates.findIndex(c=>c.id===cand.id); db.candidates[i]=cand; saveDB(db); }
+const PAGE_SIZE=5; // questions per page within a section
+function viewRunner(){ startSection(); }
+function startSection(){
+  const cand=currentCand();
+  const assessment=applyGeneratedAssessment(CONTENT[cand.roleKey], cand.session.telemetry.generated);
+  const idx=cand.session.currentSection;
+  const section=assessment.sections[idx];
+  const secMeta=cand.session.telemetry.sections.find(s=>s.index===idx) || {deadline:Date.now()+section.time_limit_seconds*1000};
+  const lang=(runner&&runner.lang)||cand.session.telemetry.language||"en";
+  // Shuffle options per item, EXCEPT likert (Big Five) — those share one fixed scale.
+  const shuffled = section.items.map(it=>{
+    let opts=it.options.slice();
+    if(it.type!=="likert"){ for(let i=opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=opts[i];opts[i]=opts[j];opts[j]=t; } }
+    return {item:it, opts};
+  });
+  runner = {deadline:secMeta.deadline, chosen:{}, answeredAt:{}, shownAt:Date.now(), lang, page:0,
+            tel:{tab_switch_count:0, focus_loss_events:0, paste_events:0, answer_change_before_submit:0}, shuffled, idx, assessment, section};
+  renderRunner();
+  startTimer();
+}
+// Shell (top bar + intro + empty #qs/#foot). Re-rendered on language switch; runner state preserved.
+function renderRunner(){
+  const {section, assessment, idx, lang}=runner;
+  const rtl=lang==="ar";
+  const total=assessment.sections.length;
+  const compLabel = section.competency? " · "+L(section.competency,lang) : "";
+  const titleTxt = L(section.scenario_title||section.title, lang) || L(section.title,lang) || section.section_id;
+  app.innerHTML = '<div class="wrap narrow" dir="'+(rtl?"rtl":"ltr")+'">'
+    + '<div class="run-top">'
+    +   '<div><div class="muted sm">'+(rtl?"قسم":"Section")+' '+(idx+1)+' '+(rtl?"من":"of")+' '+total+esc(compLabel)+'</div>'
+    +   '<h1 style="font-size:1.25rem; margin-top:2px">'+esc(titleTxt)+'</h1></div>'
+    +   '<div style="display:flex; align-items:center; gap:8px">'
+    +     '<span class="lang"><button data-l="en" class="'+(lang==="en"?"on":"")+'">EN</button><button data-l="ar" class="'+(lang==="ar"?"on":"")+'">ع</button></span>'
+    +     '<span class="timer" id="timer" dir="ltr">--:--</span>'
+    +   '</div>'
+    + '</div>'
+    + (section.intro? '<div class="intro"><div class="k">'+(rtl?"السيناريو":"Scenario")+'</div>'+esc(L(section.intro,lang))+'</div>' : '')
+    + '<div id="qs"></div>'
+    + '<div class="run-foot" id="foot"></div></div>';
+  app.querySelectorAll(".lang button").forEach(b=> b.onclick=()=>{ runner.lang=b.getAttribute("data-l"); const c=currentCand(); c.session.telemetry.language=runner.lang; saveCand(c); renderRunner(); });
+  renderPage();
+}
+function renderPage(){
+  const {shuffled, page, section, lang}=runner;
+  const start=page*PAGE_SIZE;
+  const rows=shuffled.slice(start, start+PAGE_SIZE);
+  document.getElementById("qs").innerHTML = rows.map((row,qi)=> qcard(row, start+qi, section, lang)).join("");
+  document.querySelectorAll("#qs .option").forEach(btn=>{ btn.onclick=()=>{
+    const itemId=btn.getAttribute("data-item"), optId=btn.getAttribute("data-opt");
+    if(runner.chosen[itemId] && runner.chosen[itemId]!==optId) runner.tel.answer_change_before_submit++;
+    if(!runner.answeredAt[itemId]) runner.answeredAt[itemId]=Date.now();
+    runner.chosen[itemId]=optId;
+    document.querySelectorAll('#qs .option[data-item="'+CSS.escape(itemId)+'"]').forEach(o=>o.classList.remove("sel"));
+    btn.classList.add("sel");
+    updateFoot();
+  };});
+  // reflect previously-chosen answers (e.g. when paging back)
+  rows.forEach(row=>{ const sel=runner.chosen[row.item.item_id]; if(sel){ const b=document.querySelector('#qs .option[data-item="'+CSS.escape(row.item.item_id)+'"][data-opt="'+CSS.escape(sel)+'"]'); if(b) b.classList.add("sel"); }});
+  updateFoot();
+}
+function updateFoot(){
+  const {shuffled, page, idx, assessment, lang}=runner;
+  const rtl=lang==="ar";
+  const total=assessment.sections.length;
+  const pageCount=Math.max(1, Math.ceil(shuffled.length/PAGE_SIZE));
+  const start=page*PAGE_SIZE;
+  const rows=shuffled.slice(start, start+PAGE_SIZE);
+  const pageAnswered=rows.every(r=> runner.chosen[r.item.item_id]);
+  const allAnswered=shuffled.every(r=> runner.chosen[r.item.item_id]);
+  const isLast=page>=pageCount-1;
+  const note=rtl?"لا يمكنك الرجوع لهذا القسم بعد الإرسال.":"You can’t return to this section once submitted.";
+  const ind = pageCount>1? '<span class="muted xs">'+(rtl?("صفحة "+(page+1)+" / "+pageCount):("Page "+(page+1)+" / "+pageCount))+'</span>':'';
+  const prev = page>0? '<button class="btn out" id="prev" style="padding:8px 16px">'+(rtl?"السابق":"Previous")+'</button>':'';
+  const main = isLast
+    ? '<button class="btn" id="finish" style="padding:8px 20px"'+(allAnswered?"":" disabled")+'>'+(idx+1>=total?(rtl?"إنهاء":"Finish"):(rtl?"القسم التالي":"Next section"))+'</button>'
+    : '<button class="btn" id="nextp" style="padding:8px 20px"'+(pageAnswered?"":" disabled")+'>'+(rtl?"التالي":"Next")+'</button>';
+  document.getElementById("foot").innerHTML='<span class="muted xs">'+note+'</span><span style="display:flex; align-items:center; gap:8px">'+ind+prev+main+'</span>';
+  const p=document.getElementById("prev"); if(p) p.onclick=()=>{ runner.page=Math.max(0,runner.page-1); renderPage(); };
+  const n=document.getElementById("nextp"); if(n) n.onclick=()=>{ runner.page=Math.min(pageCount-1,runner.page+1); renderPage(); };
+  const f=document.getElementById("finish"); if(f) f.onclick=()=> submitSection(false);
+}
+function qcard(row,qi,section,lang){
+  const it=row.item; const multi=section.items.length>1;
+  return '<div class="qcard"><p class="prompt">'+(multi?(qi+1)+". ":"")+esc(L(it.prompt,lang))+'</p>'
+    + '<div class="options">'+ row.opts.map(o=>'<button class="option" data-item="'+esc(it.item_id)+'" data-opt="'+esc(o.id)+'">'+esc(L(o.text,lang))+'</button>').join("") +'</div></div>';
+}
+function startTimer(){
+  function tick(){
+    const tEl=document.getElementById("timer");
+    const remain=Math.max(0, runner.deadline-Date.now());
+    const s=Math.floor(remain/1000); const mm=String(Math.floor(s/60)).padStart(2,"0"), ss=String(s%60).padStart(2,"0");
+    if(tEl){ tEl.textContent=mm+":"+ss; tEl.classList.toggle("low", remain<=20000); }
+    if(remain<=0){ clearInterval(runner.timerId); submitSection(true); }
+  }
+  tick(); runner.timerId=setInterval(tick, 250);
+}
+function submitSection(auto){
+  if(runner.timerId) clearInterval(runner.timerId);
+  const cand=currentCand();
+  const assessment=runner.assessment;
+  const idx=runner.idx;
+  const section=assessment.sections[idx];
+  const now=Date.now();
+  const secMeta=cand.session.telemetry.sections.find(s=>s.index===idx);
+  const late = !!secMeta && now > secMeta.deadline + DEADLINE_GRACE_MS;
+  const answeredAll = section.items.every(it=> runner.chosen[it.item_id]);
+  const timedOut = late || !answeredAll;
+  // record responses
+  for(const it of section.items){
+    const optId=runner.chosen[it.item_id];
+    if(!optId && !timedOut) continue;
+    const raw = (timedOut||!optId)? 0 : scoreForChoice(it, optId);
+    const rt = runner.answeredAt[it.item_id]? Math.min(runner.answeredAt[it.item_id]-runner.shownAt, section.time_limit_seconds*1000) : (section.time_limit_seconds*1000);
+    cand.responses = cand.responses.filter(r=>r.itemId!==it.item_id);
+    cand.responses.push({itemId:it.item_id, sectionId:section.section_id, optionId:optId||null, rawScore:raw, responseTimeMs:Math.max(0,rt)});
+  }
+  // telemetry stage snapshot
+  if(secMeta){ Object.assign(secMeta, {submittedAt:now, timeMs:now-secMeta.servedAt, timeout:timedOut, section_id:section.section_id,
+    tab_switch_count:runner.tel.tab_switch_count, focus_loss_events:runner.tel.focus_loss_events, paste_events:runner.tel.paste_events, answer_change_before_submit:runner.tel.answer_change_before_submit}); }
+  const nextIndex=idx+1; const isLast=nextIndex>=assessment.sections.length;
+  if(!isLast){
+    cand.session.currentSection=nextIndex;
+    cand.session.telemetry.sections.push({index:nextIndex, servedAt:now, deadline:now+assessment.sections[nextIndex].time_limit_seconds*1000});
+    saveCand(cand); go("runner",{candId:cand.id});
+  } else {
+    cand.session.status="submitted"; cand.session.submittedAt=new Date(now).toISOString();
+    cand.report=buildReport(cand); // precompute + store snapshot
+    saveCand(cand); go("done");
+  }
+}
+// telemetry listeners (global)
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden && runner) runner.tel.tab_switch_count++; });
+window.addEventListener("blur", ()=>{ if(runner) runner.tel.focus_loss_events++; });
+window.addEventListener("paste", ()=>{ if(runner) runner.tel.paste_events++; });
+
+// ---------- Candidate: done ----------
+function viewDone(){
+  app.innerHTML='<div class="wrap mid"><div style="margin-bottom:20px">'+logoSVG(30)+'</div><div class="card">'
+    +'<h1 style="margin-bottom:8px">Assessment submitted</h1>'
+    +'<p class="muted sm" style="margin:0 0 16px">Thank you. Your assessment has been submitted. The Makkook team will contact you.</p>'
+    +'<button class="btn out" id="home">Back to start</button></div></div>';
+  document.getElementById("home").onclick=()=>{ runner=null; go("landing"); };
+}
+
+// ---------- Recruiter: login ----------
+function viewLogin(){
+  app.innerHTML='<div class="wrap mid" style="padding-top:48px">'
+    +'<div class="center" style="margin-bottom:20px">'+logoSVG(36)+'</div>'
+    +'<div class="card"><h1 style="font-size:1.25rem; margin-bottom:4px">Recruiter sign in</h1>'
+    +'<p class="muted sm" style="margin:0 0 18px">Access is limited to allowlisted Makkook recruiters.</p>'
+    +'<div id="lerr"></div>'
+    +'<div style="display:grid; gap:12px">'
+    +'<input class="input" id="email" type="email" placeholder="you@makkook.ai">'
+    +'<input class="input" id="pw" type="password" placeholder="Password">'
+    +'<button class="btn block" id="signin">Sign in</button>'
+    +'<button class="btn out block" id="dev">Dev login (email only)</button>'
+    +'</div>'
+    +'<p class="xs muted" style="margin-top:14px">Demo: any <b>@makkook.ai</b> email + password <b>Makkook.assessment</b></p>'
+    +'<p style="margin-top:8px"><span class="linkb" id="back">← Back</span></p>'
+    +'</div></div>';
+  document.getElementById("back").onclick=()=>go("landing");
+  document.getElementById("signin").onclick=()=>{ const e=document.getElementById("email").value.trim().toLowerCase(); const p=document.getElementById("pw").value; tryLogin(e, p==="Makkook.assessment"); };
+  document.getElementById("dev").onclick=()=>{ const e=document.getElementById("email").value.trim().toLowerCase(); tryLogin(e, true); };
+}
+function tryLogin(email, passOk){
+  const ok = email && email.endsWith("@"+ALLOWED_DOMAIN) && passOk;
+  if(!ok){ document.getElementById("lerr").innerHTML='<div class="err" style="margin-bottom:14px">Sign-in failed. Use an @makkook.ai email and the correct password.</div>'; return; }
+  const db=loadDB(); db.auth={email};
+  db.recruiters = db.recruiters || [{email:"m.elrefaey@makkook.com",role:"admin"},{email:"hegab@makkook.ai",role:"admin"}];
+  if(!db.recruiters.some(r=>r.email===email)) db.recruiters.push({email, role:"admin"}); // all @makkook.ai are admins
+  saveDB(db); go("dashboard");
+}
+function requireAuth(){ const db=loadDB(); if(!db.auth){ go("login"); return null; } return db.auth; }
+function shell(inner, email){
+  return '<div class="appnav">'+logoSVG(28)+'<nav><a id="nav-dash">Dashboard</a><a id="nav-team">Team</a><span class="muted">'+esc(email)+'</span>'+themeToggleBtn()+'<a id="nav-out" class="muted">Sign out</a></nav></div>'+inner;
+}
+
+// ---------- Recruiter: dashboard ----------
+function timeAgo(iso){ if(!iso) return ""; const s=Math.floor((Date.now()-new Date(iso))/1000); if(s<3600) return Math.max(1,Math.floor(s/60))+"m ago"; if(s<86400) return Math.floor(s/3600)+"h ago"; return Math.floor(s/86400)+"d ago"; }
+function viewDashboard(){
+  const auth=requireAuth(); if(!auth) return;
+  const db=loadDB();
+  const subs=db.candidates.filter(c=>c.session&&c.session.status==="submitted");
+  const inprog=db.candidates.filter(c=>c.session&&c.session.status==="started").length;
+  const weekAgo=Date.now()-7*86400000;
+  const week=subs.filter(c=> new Date(c.session.submittedAt)>=weekAgo).length;
+  const monthAgo=Date.now()-30*86400000;
+  const month=db.candidates.filter(c=> new Date(c.createdAt)>=monthAgo).length;
+  const rows = db.candidates.slice().sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt)).slice(0,25).map(c=>{
+    const rep=c.report; const role=(ROLES.find(r=>r.key===c.roleKey)||{}).label||c.roleKey;
+    const status = c.session.status==="submitted"? "Submitted "+timeAgo(c.session.submittedAt) : "In progress";
+    const score = rep? '<b>'+rep.composite+'</b> <span class="chip" style="background:'+BAND_COLOR[rep.compositeBand]+'">'+rep.compositeBand+'</span>' : '<span class="muted">—</span>';
+    const link = rep? '<a class="linkb" data-id="'+c.id+'">View report →</a>' : '<span class="muted xs">—</span>';
+    return '<tr><td>'+esc(c.fullName)+'</td><td class="muted">'+esc(role)+'</td><td class="muted">'+esc(status)+'</td><td>'+score+'</td><td style="text-align:right">'+link+'</td></tr>';
+  }).join("");
+  const inner='<div class="wrap"><h1 style="margin-bottom:22px">Dashboard</h1>'
+    +'<div class="kpis">'
+    +kpi(db.candidates.length,"Total candidates")+kpi(month,"This month")+kpi(inprog,"In progress")+kpi(week,"Submitted this week")
+    +'</div>'
+    +'<div class="feedwrap"><div class="feedhead">Recent activity</div><table class="feed"><thead><tr><th>Candidate</th><th>Role</th><th>Status</th><th>Score</th><th></th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="5" class="muted" style="text-align:center; padding:24px">No candidate attempts yet. Take one from the candidate flow to see it here.</td></tr>')
+    +'</tbody></table></div></div>';
+  app.innerHTML=shell(inner, auth.email);
+  wireShell();
+  app.querySelectorAll('a[data-id]').forEach(a=> a.onclick=()=> go("report",{candId:a.getAttribute("data-id")}));
+  function kpi(v,l){ return '<div class="kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>'; }
+}
+function wireShell(){
+  const d=document.getElementById("nav-dash"); if(d) d.onclick=()=>go("dashboard");
+  const tm=document.getElementById("nav-team"); if(tm) tm.onclick=()=>go("team");
+  const o=document.getElementById("nav-out"); if(o) o.onclick=()=>{ const db=loadDB(); db.auth=null; saveDB(db); go("landing"); };
+  wireTheme();
+}
+
+// ---------- Recruiter: team (add/remove recruiters) ----------
+function viewTeam(){
+  const auth=requireAuth(); if(!auth) return;
+  const db=loadDB(); const recs=db.recruiters||[];
+  const rows=recs.map(r=>'<tr><td>'+esc(r.email)+'</td><td><span class="chip" style="background:'+(r.role==="admin"?BAND_COLOR.Strong:"var(--muted)")+'">'+esc(r.role)+'</span></td><td style="text-align:right">'+(r.email===auth.email?'<span class="muted xs">you</span>':'<a class="linkb" data-rm="'+esc(r.email)+'">Remove</a>')+'</td></tr>').join("");
+  const inner='<div class="wrap"><h1 style="margin-bottom:6px">Team</h1>'
+    +'<p class="muted sm" style="margin:0 0 20px">Anyone on <b>@makkook.ai</b> can sign in and is an admin. Add recruiters from other domains here. <span class="xs">(Demo: this list lives in your browser and does not restrict the demo login.)</span></p>'
+    +'<div class="feedwrap" style="margin-bottom:20px"><table class="feed"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="3" class="muted" style="text-align:center; padding:20px">No recruiters yet.</td></tr>')+'</tbody></table></div>'
+    +'<div class="card"><h2 style="margin-bottom:12px">Add recruiter</h2><div id="terr"></div><div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">'
+    +'<input class="input" id="t-email" style="max-width:280px" type="email" placeholder="name@company.com">'
+    +'<select class="input" id="t-role" style="max-width:160px"><option value="recruiter">recruiter</option><option value="admin">admin</option></select>'
+    +'<button class="btn" id="t-add" style="padding:8px 18px">Add</button></div></div></div>';
+  app.innerHTML=shell(inner, auth.email);
+  wireShell();
+  app.querySelectorAll('a[data-rm]').forEach(a=> a.onclick=()=>{ const db2=loadDB(); db2.recruiters=(db2.recruiters||[]).filter(r=>r.email!==a.getAttribute("data-rm")); saveDB(db2); viewTeam(); });
+  document.getElementById("t-add").onclick=()=>{
+    const email=(document.getElementById("t-email").value||"").trim().toLowerCase();
+    const role=document.getElementById("t-role").value;
+    if(!/^\S+@\S+\.\S+$/.test(email)){ document.getElementById("terr").innerHTML='<div class="err" style="margin-bottom:12px">Enter a valid email.</div>'; return; }
+    const db2=loadDB(); db2.recruiters=db2.recruiters||[]; if(!db2.recruiters.some(r=>r.email===email)) db2.recruiters.push({email, role}); saveDB(db2); viewTeam();
+  };
+}
+
+// ---------- Recruiter: report ----------
+function radarSVG(radar){
+  const cx=170, cy=145, R=110, n=radar.length; if(!n) return "";
+  function pt(i,val){ const ang=-Math.PI/2 + i*2*Math.PI/n; return [cx+R*val*Math.cos(ang), cy+R*val*Math.sin(ang)]; }
+  let rings=""; for(const s of [1/3,2/3,1]){ const p=radar.map((_,i)=>pt(i,s).map(x=>x.toFixed(1)).join(",")).join(" "); rings+='<polygon points="'+p+'" fill="none" stroke="var(--border)"/>'; }
+  let spokes=""; for(let i=0;i<n;i++){ const p=pt(i,1); spokes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--border)"/>'; }
+  const dataP=radar.map((a,i)=>pt(i,a.value).map(x=>x.toFixed(1)).join(",")).join(" ");
+  let dots=""; radar.forEach((a,i)=>{ const p=pt(i,a.value); dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#DC5B2A"/>'; });
+  let labels=""; radar.forEach((a,i)=>{ const p=pt(i,1.16); const anchor= Math.abs(p[0]-cx)<10?"middle":(p[0]>cx?"start":"end"); labels+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="'+anchor+'" font-size="9.5" fill="var(--muted)">'+esc(a.label)+' '+a.raw+'</text>'; });
+  return '<svg width="100%" viewBox="0 0 340 300">'+rings+spokes+'<polygon points="'+dataP+'" fill="#DC5B2A33" stroke="#DC5B2A" stroke-width="2"/>'+dots+labels+'</svg>';
+}
+function viewReport(){
+  const auth=requireAuth(); if(!auth) return;
+  const cand=currentCand(); if(!cand||!cand.report){ go("dashboard"); return; }
+  const r=cand.report;
+  const meta=[r.roleLabel, r.email, r.submittedAt? "submitted "+new Date(r.submittedAt).toISOString().slice(0,10):"", r.minutes? r.minutes+" min":"", "took it in "+(r.language==="ar"?"Arabic":"English")].filter(Boolean).join(" · ");
+  const prof=r.profile||{};
+  const prof2=[prof.age?"Age "+prof.age:"", prof.educationLevel, prof.fieldOfStudy, prof.yearsExperience?prof.yearsExperience+" experience":"", prof.employmentStatus, prof.jobTitle, prof.area].filter(Boolean).join(" · ");
+  const inner='<div class="wrap"><div style="display:flex; justify-content:space-between; margin-bottom:18px" class="noprint">'
+    +'<a class="linkb" id="back">← All candidates</a><button class="btn" id="pdf" style="padding:8px 16px">Download PDF (print)</button></div>'
+    +'<div class="stack">'
+    +'<div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start">'
+    +  '<div><h1>'+esc(r.fullName)+'</h1><div class="muted sm" style="margin-top:4px">'+esc(meta)+'</div>'+(prof2?'<div class="muted sm">'+esc(prof2)+'</div>':'')+'</div>'
+    +  '<span class="chip" style="background:'+BAND_COLOR[r.compositeBand]+'; font-size:.8rem; padding:4px 12px">'+r.compositeBand+'</span>'
+    +'</div>'
+    +'<div class="scorecards">'
+    +  '<div class="card"><div class="big" style="color:'+BAND_COLOR[r.compositeBand]+'">'+r.composite+'</div><div class="muted sm" style="margin-top:8px">Composite (0–100)</div></div>'
+    +  '<div class="card"><span class="chip" style="background:'+BAND_COLOR[r.compositeBand]+'; font-size:1rem; padding:4px 12px">'+r.compositeBand+'</span><div class="muted sm" style="margin-top:10px">'+esc(BAND_SUMMARY[r.compositeBand])+'</div></div>'
+    +  '<div class="card"><div class="big">'+(r.roleSpecific||"—")+'</div><div class="muted sm" style="margin-top:8px">Role-specific score</div></div>'
+    +  '<div class="card"><div class="big">'+r.avgSec+'s</div><div class="muted sm" style="margin-top:8px">Avg time per question</div></div>'
+    +'</div>'
+    +'<div class="twocol">'
+    +  '<div class="card"><h2 style="margin-bottom:8px">Competency radar</h2>'+radarSVG(r.radar)+'</div>'
+    +  '<div class="stack">'
+    +    '<div class="card"><h2 style="margin-bottom:10px">Integrity flags</h2>'
+    +      (r.flags.length? r.flags.map(f=>'<span class="flag">'+esc(f.label)+'</span>').join("") : '<span class="pill" style="background:'+BAND_COLOR.Exceptional+'">Clean session</span>')
+    +      '<p class="muted xs" style="margin:10px 0 0">Flags are interview talking points, not automatic disqualifiers.</p></div>'
+    +    '<div class="card"><h2 style="margin-bottom:12px">Section breakdown</h2>'
+    +      r.bars.map(b=>'<div class="barrow"><div class="t"><b>'+esc(b.title)+'</b><span class="muted">'+b.score+'%</span></div><div class="bar"><i style="width:'+b.score+'%; background:'+BAND_COLOR[b.band]+'"></i></div></div>').join("")
+    +    '</div>'
+    +  '</div>'
+    +'</div>'
+    +'<div class="twocol">'
+    +  '<div class="card"><h2 style="margin-bottom:10px">Key strengths</h2><ul class="bul">'+(r.strengths.length?r.strengths.map(s=>'<li>'+esc(s)+'</li>').join(""):'<li class="muted">None stood out.</li>')+'</ul></div>'
+    +  '<div class="card"><h2 style="margin-bottom:10px">Weak points</h2><ul class="bul">'+(r.weak.length?r.weak.map(s=>'<li>'+esc(s)+'</li>').join(""):'<li class="muted">No significant weak points.</li>')+'</ul></div>'
+    +'</div>'
+    + (r.bigFive? '<div class="card"><h2 style="margin-bottom:4px">Work-style profile (Big Five)</h2><p class="muted xs" style="margin:0 0 14px">Self-reported context — deliberately NOT part of the 0–100 score.</p>'
+        + r.bigFive.map(d=>'<div class="barrow"><div class="t"><b>'+esc(d.label)+'</b><span class="muted">'+d.pct+'</span></div><div class="bar" style="height:8px"><i style="width:'+d.pct+'%; background:var(--brand)"></i></div></div>').join("")
+        +'</div>' : '')
+    +'<details class="qbq"><summary>Question-by-question review ('+r.rows.length+')</summary>'
+    + r.rows.map(row=>'<div class="qbq-item"><div style="display:flex; justify-content:space-between; gap:10px"><b class="sm">'+esc((row.scenario?row.scenario+" · ":"")+(row.title||""))+'</b><span style="display:flex; gap:8px; align-items:center"><span class="scorepill" style="background:'+scoreRatioColor(row.score,row.maxScore)+'">'+row.score+'/'+row.maxScore+'</span><span class="muted xs">'+Math.round((row.timeMs||0)/1000)+'s</span></span></div>'
+        +'<p class="sm" style="margin:6px 0">'+esc(L(row.prompt,"en"))+'</p>'
+        +'<div class="muted sm">Picked: <b>'+esc(row.chosen?L(row.chosen,"en"):"—")+'</b>'+(row.best&&(!row.chosen||L(row.best,"en")!==L(row.chosen,"en"))?' · Best: '+esc(L(row.best,"en")):"")+'</div></div>').join("")
+    +'</details>'
+    +'<div class="card"><div style="display:flex; align-items:center; gap:12px; margin-bottom:10px"><h2>System recommendation</h2><span class="pill" style="background:'+r.vcolor+'">'+esc(r.vlabel)+'</span></div>'
+    + '<p class="sm" style="margin:0 0 8px">'+esc(r.recSentences[0])+'</p><ul class="bul muted">'+r.recSentences.slice(1).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'
+    + '<p class="muted xs" style="margin:10px 0 0">Generated automatically from the assessment answers.</p></div>'
+    +'</div></div>';
+  app.innerHTML=shell(inner, auth.email);
+  wireShell();
+  document.getElementById("back").onclick=()=>go("dashboard");
+  document.getElementById("pdf").onclick=()=>window.print();
+}
+
+// ============================ INIT ============================
+render();
+window.__MAKKOOK__ = {loadDB, saveDB, buildReport, scoreSession, resolveGenerated, CONTENT, go}; // test hook
+})();
+</script>
+</body>
+</html>

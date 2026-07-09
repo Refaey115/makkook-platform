@@ -6,5 +6,8 @@
 .env.production
 /.pgdata
 /shots
+docker-compose.override.yml
+/standalone/dist
+.vercel
 next-env.d.ts
 *.tsbuildinfo

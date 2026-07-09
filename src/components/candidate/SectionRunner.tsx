@@ -19,6 +19,8 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+const PAGE_SIZE = 5; // questions shown per page within a section
+
 export function SectionRunner({
   sessionId,
   sectionIndex,
@@ -37,6 +39,7 @@ export function SectionRunner({
   const router = useRouter();
   const [lang, setLang] = useState<"en" | "ar">(defaultLanguage === "ar" ? "ar" : "en");
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [page, setPage] = useState(0);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const shownAt = useRef(0);
@@ -63,7 +66,13 @@ export function SectionRunner({
   );
   useEffect(() => {
     shownAt.current = Date.now();
-    setOrder(Object.fromEntries(section.items.map((it) => [it.item_id, shuffle(it.options)])));
+    // Likert items (Big Five) share one fixed scale (Very inaccurate → Very
+    // accurate) reused across every item — keep that order; shuffle the rest.
+    setOrder(
+      Object.fromEntries(
+        section.items.map((it) => [it.item_id, it.type === "likert" ? it.options : shuffle(it.options)]),
+      ),
+    );
   }, [section]);
 
   const doSubmit = useCallback(async () => {
@@ -134,6 +143,11 @@ export function SectionRunner({
   }
 
   const allAnswered = section.items.every((it) => answers[it.item_id]);
+  const pageCount = Math.max(1, Math.ceil(section.items.length / PAGE_SIZE));
+  const pageStart = page * PAGE_SIZE;
+  const pageItems = section.items.slice(pageStart, pageStart + PAGE_SIZE);
+  const pageAnswered = pageItems.every((it) => answers[it.item_id]);
+  const isLastPage = page >= pageCount - 1;
   const mm = remaining === null ? "--" : String(Math.floor(remaining / 60)).padStart(2, "0");
   const ss = remaining === null ? "--" : String(remaining % 60).padStart(2, "0");
   const low = remaining !== null && remaining <= 20; // red at 20s (CPS spec §2)
@@ -186,7 +200,7 @@ export function SectionRunner({
       )}
 
       <div className="space-y-4">
-        {section.items.map((it, i) => (
+        {pageItems.map((it, i) => (
           <div
             key={it.item_id}
             className="select-none rounded-2xl border p-5"
@@ -194,7 +208,7 @@ export function SectionRunner({
             onCopy={preventCopy}
           >
             <p className="mb-3 font-medium">
-              {section.items.length > 1 && <span style={{ color: "var(--muted)" }}>{i + 1}. </span>}
+              {section.items.length > 1 && <span style={{ color: "var(--muted)" }}>{pageStart + i + 1}. </span>}
               {t(it.prompt)}
             </p>
             <div className="grid gap-2">
@@ -225,17 +239,43 @@ export function SectionRunner({
         <span className="text-sm" style={{ color: "var(--muted)" }}>
           {rtl ? "لا يمكنك الرجوع لهذا القسم بعد الإرسال." : "You can't return to this section once submitted."}
         </span>
-        <button
-          onClick={() => void doSubmit()}
-          disabled={submitting || !allAnswered}
-          className="rounded-lg bg-brand px-6 py-2.5 font-medium text-white disabled:opacity-50"
-        >
-          {submitting
-            ? rtl ? "جارٍ الإرسال…" : "Submitting…"
-            : sectionIndex + 1 === totalSections
-              ? rtl ? "إنهاء" : "Finish"
-              : rtl ? "القسم التالي" : "Next section"}
-        </button>
+        <div className="flex items-center gap-2">
+          {pageCount > 1 && (
+            <span className="text-sm tabular-nums" style={{ color: "var(--muted)" }}>
+              {rtl ? `صفحة ${page + 1} / ${pageCount}` : `Page ${page + 1} / ${pageCount}`}
+            </span>
+          )}
+          {page > 0 && (
+            <button
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              className="rounded-lg border px-5 py-2.5 font-medium"
+              style={{ borderColor: "var(--border)" }}
+            >
+              {rtl ? "السابق" : "Previous"}
+            </button>
+          )}
+          {isLastPage ? (
+            <button
+              onClick={() => void doSubmit()}
+              disabled={submitting || !allAnswered}
+              className="rounded-lg bg-brand px-6 py-2.5 font-medium text-white disabled:opacity-50"
+            >
+              {submitting
+                ? rtl ? "جارٍ الإرسال…" : "Submitting…"
+                : sectionIndex + 1 === totalSections
+                  ? rtl ? "إنهاء" : "Finish"
+                  : rtl ? "القسم التالي" : "Next section"}
+            </button>
+          ) : (
+            <button
+              onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+              disabled={!pageAnswered}
+              className="rounded-lg bg-brand px-6 py-2.5 font-medium text-white disabled:opacity-50"
+            >
+              {rtl ? "التالي" : "Next"}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

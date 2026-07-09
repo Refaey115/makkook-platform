@@ -4,7 +4,9 @@ A single Next.js 14 app for running candidate assessments at Makkook. Two audien
 landing page: **candidates** self-select a role and take a timed, server-authoritative,
 **bilingual (EN default, Arabic RTL toggle)** assessment; **recruiters** sign in
 (email+password or Google — any **@makkook.ai** address, or allowlisted emails from other
-domains) to review, score, and decide. Deploys to a **Hetzner VM via Docker**.
+domains) to review, score, and decide. Deploys to a **Hetzner VM via Docker**; a
+**standalone single-file replica** (`standalone/makkook.html`) also builds for static
+hosting (e.g. Vercel).
 
 ## Question banks (per candidate)
 
@@ -73,7 +75,9 @@ running after you close every terminal, editor, and assistant session.
 - **Recruiter sign-in:** any **`@makkook.ai`** email + password **`Makkook.assessment`**
   (auto-added to the allowlist on first login), or an individually-added email from another
   domain (e.g. the seeded `m.elrefaey@makkook.com`). With `ENABLE_DEV_LOGIN=true` you can
-  also sign in with just an email (dev only).
+  also sign in with just an email (dev only). **Every `@makkook.ai` address is an admin** —
+  it can add/remove recruiters on the **Team** page (`/recruiter/admin/team`); other-domain
+  emails added there are plain recruiters unless promoted.
 
 <details><summary>Manual commands (what the script runs)</summary>
 
@@ -86,6 +90,27 @@ npm run seed                # allowlist admins + 6 roles + templates
 npm run build && npm run start   # http://localhost:3000 (production mode — fast)
 ```
 </details>
+
+## Standalone single-file replica (offline demo)
+
+`standalone/makkook.html` is a **self-contained, offline** build of the whole app in one
+HTML file — no server, no database. Double-click it (or host it statically) and both journeys
+run entirely in the browser: a candidate picks a role → takes the **real, scored** assessment
+→ a recruiter signs in and reviews the generated report. Data persists in `localStorage`.
+
+- **Rebuild after content/UI edits:** `node standalone/build.mjs` (embeds all six
+  `content/assessments/*.json` into `standalone/makkook.html` and `standalone/dist/index.html`).
+- **Caveat:** because it's fully offline, the answer keys are present in the page source — it's
+  a hiring-team **demo/preview**, not for live candidate testing.
+
+### Deploy the replica to Vercel (static)
+
+The repo ships `vercel.json` that builds **only** the standalone as a static site (no Next.js
+build, no database, no env vars):
+
+- **Import the repo** at vercel.com — it runs `node standalone/build.mjs` and serves
+  `standalone/dist/` (`framework: null`), or
+- **CLI:** `npx vercel --prod` from the repo root.
 
 ## Verify
 
@@ -154,5 +179,8 @@ server log will say "password login is DISABLED" if the hash is empty.
   (never plaintext in git); answer keys never enter the candidate bundle.
 - **Config-driven:** edit `config/scoring_weights.yaml` (weights + bands) and the report changes —
   `configVersion` (a content hash) is stamped on every report for auditable reconstruction.
+- **Docker seeding:** the runtime image ships `src/` so `docker-entrypoint.sh` can run
+  `prisma/seed.ts` (allowlist admins + 6 roles + templates) on first boot when
+  `SEED_ON_START=true`.
 - **Deferred (from §15):** compare views, roles/scoring/audit admin editors, CSV export, S3 PDF
   storage, CI pipeline, percentile scoring — see the build plan.

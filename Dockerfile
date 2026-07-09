@@ -37,6 +37,10 @@ COPY --from=build /app/next.config.mjs ./next.config.mjs
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/config ./config
 COPY --from=build /app/content ./content
+# src + tsconfig are needed at runtime because docker-entrypoint.sh runs the seed
+# via `npx tsx prisma/seed.ts`, which imports ../src/lib/config.
+COPY --from=build /app/src ./src
+COPY --from=build /app/tsconfig.json ./tsconfig.json
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x ./docker-entrypoint.sh
 EXPOSE 3000

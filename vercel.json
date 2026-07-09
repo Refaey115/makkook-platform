@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'standalone static build needs no dependencies'",
+  "buildCommand": "node standalone/build.mjs",
+  "outputDirectory": "standalone/dist"
+}

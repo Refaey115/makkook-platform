@@ -15,14 +15,14 @@ export function Logo({
     <span className="inline-flex items-center gap-2">
       <Image
         src="/makkook-logo.png"
-        alt="makkook"
+        alt="MAKKOOK"
         width={size}
         height={size}
         priority
       />
       {withWordmark && (
-        <span className="text-lg font-semibold tracking-tight">
-          makkook<span className="text-brand">.ai</span>
+        <span className="text-lg font-semibold tracking-wide">
+          MAKKOO<span className="text-brand">K</span>
         </span>
       )}
     </span>

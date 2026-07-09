@@ -154,7 +154,7 @@ export function SectionRunner({
   const preventCopy = (e: React.ClipboardEvent) => e.preventDefault();
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"}>
+    <div dir={rtl ? "rtl" : "ltr"} className="mk-enter">
       <div className="mb-6 flex items-center justify-between gap-3">
         <div>
           <div className="text-sm" style={{ color: "var(--muted)" }}>

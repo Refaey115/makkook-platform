@@ -126,3 +126,17 @@ export async function gradeOpenAnswer(raw: { sessionId: string; itemId: string; 
   revalidatePath(`/recruiter/candidates/${session.candidateId}`);
   revalidatePath("/recruiter/candidates");
 }
+
+/** Change a team member's access level (admin only, not your own). */
+export async function setAllowlistRole(rawEmail: string, rawRole: string): Promise<{ error: string } | void> {
+  const recruiter = await getRecruiter();
+  if (recruiter?.role !== "admin") return { error: "Admins only." };
+  const email = rawEmail.toLowerCase().trim();
+  if (email === recruiter.email) return { error: "You can't change your own access level." };
+  const role = rawRole === "admin" ? "admin" : "recruiter";
+  const before = await prisma.recruiterAllowlist.findUnique({ where: { email } });
+  if (!before) return { error: "Not on the team list." };
+  await prisma.recruiterAllowlist.update({ where: { email }, data: { role } });
+  await writeAudit({ actorEmail: recruiter.email, action: "SET_ROLE", target: email, before: { role: before.role }, after: { role } });
+  revalidatePath("/recruiter/admin/team");
+}

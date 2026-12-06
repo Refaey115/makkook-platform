@@ -64,16 +64,12 @@ function allowedDomains(): string[] {
 }
 
 /**
- * Everyone on an allowed company domain (default @makkook.ai) is an admin — they
- * can manage the recruiter allowlist (Team page). Individually-added recruiters
- * from other domains keep their stored role unless explicitly promoted. This is
- * self-healing: existing domain rows stored as "recruiter" resolve to admin on
- * their next sign-in without a data migration.
+ * Access level comes only from the stored allowlist role. Company-domain users
+ * (default @makkook.ai) are auto-added as recruiters; an admin promotes them on
+ * the Team page.
  */
-function isAdminEmail(email: string, storedRole?: string): boolean {
-  if (storedRole === "admin") return true;
-  const domain = email.toLowerCase().split("@")[1];
-  return !!domain && allowedDomains().includes(domain);
+function roleOf(storedRole?: string | null): RecruiterRole {
+  return storedRole === "admin" ? "admin" : "recruiter";
 }
 
 /**
@@ -87,7 +83,7 @@ export async function findOrCreateAllowed(emailRaw: string) {
   const domain = email.split("@")[1];
   if (domain && allowedDomains().includes(domain)) {
     return prisma.recruiterAllowlist.create({
-      data: { email, role: "admin", addedByEmail: "domain-rule" },
+      data: { email, role: "recruiter", addedByEmail: "domain-rule" },
     });
   }
   return null;
@@ -173,7 +169,7 @@ export const authOptions: NextAuthOptions = {
       if (token.email) {
         const email = token.email.toLowerCase();
         const rec = await prisma.recruiterAllowlist.findUnique({ where: { email } });
-        (token as { role?: string }).role = isAdminEmail(email, rec?.role) ? "admin" : rec?.role ?? "recruiter";
+        (token as { role?: string }).role = roleOf(rec?.role);
       }
       return token;
     },
@@ -191,6 +187,6 @@ export async function getRecruiter(): Promise<RecruiterCtx | null> {
   if (!email) return null;
   const rec = await prisma.recruiterAllowlist.findUnique({ where: { email } });
   if (!rec) return null;
-  const role: RecruiterRole = isAdminEmail(email, rec.role) ? "admin" : (rec.role as RecruiterRole);
+  const role = roleOf(rec.role);
   return { email: rec.email, role, name: session?.user?.name ?? rec.email };
 }

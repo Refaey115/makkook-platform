@@ -60,7 +60,7 @@ async function main() {
 
   const base = process.env.APP_BASE_URL ?? "http://localhost:3000";
   console.log("\nSeed complete.");
-  console.log(`  Allowlist admins : ${ADMINS.join(", ")} (+ any @makkook.ai via domain rule)`);
+  console.log(`  Allowlist admins : ${ADMINS.join(", ")} (other @makkook.ai users join as recruiters)`);
   console.log(`  Roles            : ${loadRolesSeed().map((r) => r.key).join(", ")}`);
   console.log(`  Candidate start  : ${base}/candidate/role`);
   console.log(`  Recruiter login  : ${base}/recruiter/login`);

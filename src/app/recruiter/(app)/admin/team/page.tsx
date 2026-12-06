@@ -17,7 +17,8 @@ export default async function TeamAdmin() {
     <div>
       <h1 className="mb-1 text-2xl font-semibold">Team &amp; allowlist</h1>
       <p className="mb-6 text-sm" style={{ color: "var(--muted)" }}>
-        Anyone on this list can sign in via password or Google. You can&apos;t remove yourself.
+        Anyone on this list can sign in via password or Google. Company-domain users are added as recruiters on their
+        first sign-in; change their access level here. You can&apos;t remove yourself or change your own level.
       </p>
       <TeamManager
         selfEmail={recruiter.email}

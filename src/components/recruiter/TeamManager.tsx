@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { addAllowlist, removeAllowlist } from "@/app/recruiter/actions";
+import { addAllowlist, removeAllowlist, setAllowlistRole } from "@/app/recruiter/actions";
 
 export interface TeamRow {
   email: string;
@@ -63,7 +63,30 @@ export function TeamManager({ rows, selfEmail }: { rows: TeamRow[]; selfEmail: s
             {rows.map((r) => (
               <tr key={r.email} className="border-t" style={{ borderColor: "var(--border)" }}>
                 <td className="px-4 py-3">{r.email}</td>
-                <td className="px-4 py-3">{r.role}</td>
+                <td className="px-4 py-3">
+                  {r.email === selfEmail ? (
+                    r.role
+                  ) : (
+                    <select
+                      value={r.role}
+                      disabled={pending}
+                      aria-label={`Access level for ${r.email}`}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        start(async () => {
+                          setError("");
+                          const res = await setAllowlistRole(r.email, next);
+                          if (res?.error) setError(res.error);
+                        });
+                      }}
+                      className="rounded-lg border px-2 py-1 text-sm"
+                      style={{ borderColor: "var(--border)", background: "var(--bg)", color: "var(--fg)" }}
+                    >
+                      <option value="recruiter">recruiter</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  )}
+                </td>
                 <td className="px-4 py-3" style={{ color: "var(--muted)" }}>{r.addedByEmail ?? "seed"}</td>
                 <td className="px-4 py-3" style={{ color: "var(--muted)" }}>{r.lastLoginAt ? r.lastLoginAt.slice(0, 10) : "—"}</td>
                 <td className="px-4 py-3 text-right">

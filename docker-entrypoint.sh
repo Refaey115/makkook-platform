@@ -11,4 +11,5 @@ if [ "$SEED_ON_START" = "true" ]; then
 fi
 
 echo "→ Starting Next.js on :$PORT…"
-exec npx next start -H 0.0.0.0 -p "${PORT:-3000}"
+exec npx next start -H 0.0.0.0 -p "${PORT:-3001}"
+

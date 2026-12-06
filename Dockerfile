@@ -26,9 +26,9 @@ RUN npm run build
 # ---- runtime ----
 FROM base AS runtime
 ENV NODE_ENV=production \
-    PORT=3000 \
+    PORT=3001 \
     HOSTNAME=0.0.0.0 \
-    PUPPETEER_BASE_URL=http://127.0.0.1:3000
+    PUPPETEER_BASE_URL=http://127.0.0.1:3001
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
@@ -41,7 +41,7 @@ COPY --from=build /app/content ./content
 # via `npx tsx prisma/seed.ts`, which imports ../src/lib/config.
 COPY --from=build /app/src ./src
 COPY --from=build /app/tsconfig.json ./tsconfig.json
-COPY docker-entrypoint.sh ./docker-entrypoint.sh
-RUN chmod +x ./docker-entrypoint.sh
-EXPOSE 3000
-CMD ["./docker-entrypoint.sh"]
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
+EXPOSE 3001
+CMD ["/bin/sh", "/app/docker-entrypoint.sh"]

@@ -36,7 +36,7 @@ export async function getSessionAssessment(session: {
 const InfoZ = z.object({
   roleKey: z.string(),
   fullName: z.string().min(1).max(120),
-  email: z.string().email(),
+  email: z.string().trim().toLowerCase().email(),
   phone: z.string().max(40).optional().or(z.literal("")),
   // About-you background (shown to recruiters on the report).
   age: z.coerce.number().int().min(16).max(80),
@@ -50,10 +50,31 @@ const InfoZ = z.object({
 export type CandidateInfo = z.infer<typeof InfoZ>;
 
 /** Consent + basic info → create Candidate + Session, then enter the runner. */
-export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void> {
-  const input = InfoZ.parse(raw);
+// Errors are RETURNED, not thrown: in production Next.js replaces the message of
+// any error thrown from a server action with a generic one, so candidates would
+// never see why they were blocked.
+const FIELD_LABELS: Record<string, string> = {
+  fullName: "Full name",
+  email: "Email",
+  phone: "Phone",
+  age: "Age",
+  educationLevel: "Education level",
+  fieldOfStudy: "Field of study",
+  yearsExperience: "Years of experience",
+  employmentStatus: "Employment status",
+  jobTitle: "Job title",
+  area: "City / area",
+};
+
+export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<{ error: string } | void> {
+  const parsed = InfoZ.safeParse(raw);
+  if (!parsed.success) {
+    const field = String(parsed.error.issues[0]?.path[0] ?? "");
+    return { error: `Please check this field: ${FIELD_LABELS[field] ?? field}.` };
+  }
+  const input = parsed.data;
   const role = await prisma.role.findUnique({ where: { key: input.roleKey } });
-  if (!role || !role.active) throw new Error("This role is not currently available.");
+  if (!role || !role.active) return { error: "This role is not currently available." };
 
   // Retakes blocked by default (CPS spec §2) — override with RETAKES_ALLOWED=true.
   if (process.env.RETAKES_ALLOWED !== "true") {
@@ -61,7 +82,7 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<void>
       where: { status: "submitted", candidate: { email: input.email.toLowerCase(), roleKey: input.roleKey } },
     });
     if (prior) {
-      throw new Error("You have already completed this assessment. The Makkook team will contact you.");
+      return { error: "You have already completed this assessment. The Makkook team will contact you." };
     }
   }
 

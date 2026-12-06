@@ -8,6 +8,6 @@
 # Caddy obtains and renews the TLS certificate automatically.
 
 assessment.makkook.com {
-	reverse_proxy 127.0.0.1:3000
+	reverse_proxy 127.0.0.1:3001
 	encode gzip
 }

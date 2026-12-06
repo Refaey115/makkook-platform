@@ -40,11 +40,12 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       ENABLE_DEV_LOGIN: ${ENABLE_DEV_LOGIN:-false}
       SEED_ON_START: ${SEED_ON_START:-false}
-      PUPPETEER_BASE_URL: http://127.0.0.1:3000
+      RETAKES_ALLOWED: ${RETAKES_ALLOWED:-false}
+      PUPPETEER_BASE_URL: http://127.0.0.1:3001
     ports:
-      - "3000:3000"
+      - "3001:3001"
     healthcheck:
-      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
       interval: 15s
       timeout: 5s
       retries: 5

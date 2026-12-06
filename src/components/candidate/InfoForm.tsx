@@ -49,7 +49,7 @@ export function InfoForm({ roleKey }: { roleKey: string }) {
         document.documentElement.requestFullscreen?.().catch(() => {});
         start(async () => {
           try {
-            await startAssessment({
+            const res = await startAssessment({
               roleKey,
               fullName: form.fullName,
               email: form.email,
@@ -62,6 +62,7 @@ export function InfoForm({ roleKey }: { roleKey: string }) {
               jobTitle: form.jobTitle,
               area: form.area,
             });
+            if (res?.error) setError(res.error);
           } catch (err) {
             if ((err as { digest?: string })?.digest?.startsWith?.("NEXT_REDIRECT")) throw err;
             setError((err as Error)?.message ?? "Something went wrong. Please check your details and try again.");

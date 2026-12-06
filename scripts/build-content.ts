@@ -14,6 +14,15 @@ import { B5_ITEMS, LIKERT_LABELS } from "./content-data/bigfive";
 import { LOGIC, COMMUNICATION, type MCQ } from "./content-data/general";
 import { AI_ENGINEER, TECH_LEAD, type GradedItem } from "./content-data/judgment-tech";
 import { HR, CTO } from "./content-data/judgment-biz";
+import { SOFTWARE_ENGINEER, SOFTWARE_ENGINEER_OPEN, type OpenItem } from "./content-data/judgment-software";
+import {
+  PRESALES_ENGINEER,
+  PRESALES_ENGINEER_OPEN,
+  SALES,
+  SALES_OPEN,
+  MARKETING,
+  MARKETING_OPEN,
+} from "./content-data/judgment-commercial";
 import { ADMIN_EN_OVERLAY, ADMIN_NEW, type SourceScenarioEn, type NewScenario } from "./content-data/cps-admin";
 import { BD_EN_OVERLAY, BD_NEW } from "./content-data/cps-bd";
 
@@ -58,13 +67,28 @@ function mcqSection(sectionId: string, title: { en: string; ar: string }, items:
   };
 }
 
-function judgmentSection(items: GradedItem[]) {
+// Open-ended items: free text, graded 0–3 by a recruiter (grading guide is
+// interviewer-only). ~4 minutes each.
+const OPEN_ITEM_SECONDS = 240;
+
+function openItem(q: OpenItem) {
+  return {
+    item_id: q.id,
+    type: "open",
+    prompt: { en: q.en, ar: q.ar },
+    options: [],
+    max_score: 3,
+    grading_guide: { en: q.guideEn, ar: q.guideAr },
+  };
+}
+
+function judgmentSection(items: GradedItem[], open: OpenItem[] = []) {
   return {
     section_id: "role_judgment",
     title: { en: "Professional Judgment", ar: "الحكم المهني" },
-    time_limit_seconds: 1080,
+    time_limit_seconds: 1080 + open.length * OPEN_ITEM_SECONDS,
     weight_group: "role_judgment",
-    items: items.map((q) => ({
+    items: [...items.map((q) => ({
       item_id: q.id,
       type: "mcq",
       prompt: { en: q.en, ar: q.ar },
@@ -74,7 +98,7 @@ function judgmentSection(items: GradedItem[]) {
         score: o.score,
         rationale: { en: o.ren, ar: o.rar },
       })),
-    })),
+    })), ...open.map(openItem)],
   };
 }
 
@@ -244,13 +268,18 @@ function main() {
     },
   };
 
-  const judgmentByRole: Record<string, GradedItem[]> = {
+  const judgmentByRole: Record<string, GradedItem[] | [GradedItem[], OpenItem[]]> = {
     ai_engineer: AI_ENGINEER,
     tech_lead: TECH_LEAD,
     hr: HR,
     cto: CTO,
+    software_engineer: [SOFTWARE_ENGINEER, SOFTWARE_ENGINEER_OPEN],
+    presales_engineer: [PRESALES_ENGINEER, PRESALES_ENGINEER_OPEN],
+    sales: [SALES, SALES_OPEN],
+    marketing: [MARKETING, MARKETING_OPEN],
   };
-  for (const [role, items] of Object.entries(judgmentByRole)) {
+  for (const [role, bank] of Object.entries(judgmentByRole)) {
+    const [items, open] = bank.length === 2 && Array.isArray(bank[0]) ? (bank as [GradedItem[], OpenItem[]]) : [bank as GradedItem[], []];
     roles[role] = {
       role_key: role,
       languages: ["en", "ar"],
@@ -259,7 +288,7 @@ function main() {
         bigFiveSection(),
         mcqSection("logic", generalTitles.logic, LOGIC, 720),
         mcqSection("communication", generalTitles.communication, COMMUNICATION, 720),
-        judgmentSection(items),
+        judgmentSection(items, open),
       ],
     };
   }

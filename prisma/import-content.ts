@@ -42,7 +42,7 @@ export async function importContent(prisma: PrismaClient, log: (m: string) => vo
   const existingRoles = new Set((await prisma.role.findMany({ select: { key: true } })).map((r) => r.key));
   for (const [i, r] of seedRoles.entries()) {
     if (existingRoles.has(r.key)) continue;
-    await prisma.role.create({ data: { key: r.key, label: r.label, active: true, sortOrder: i } });
+    await prisma.role.create({ data: { key: r.key, label: r.label, active: r.active ?? true, sortOrder: i } });
     existingRoles.add(r.key);
     log(`  role created: ${r.key}`);
   }

@@ -24,15 +24,19 @@ const Generator = z.object({
 const Item = z
   .object({
     item_id: z.string(),
-    type: z.enum(["mcq", "likert", "parameterized_numeric"]),
+    type: z.enum(["mcq", "likert", "parameterized_numeric", "open"]),
     prompt: LText,
     options: z.array(Option),
     domain: z.string().optional(),
     generator: Generator.optional(),
+    max_score: z.number().int().positive().optional(),
+    grading_guide: LText.optional(),
   })
-  .refine((it) => (it.type === "parameterized_numeric" ? !!it.generator : it.options.length >= 2), {
-    message: "mcq/likert items need ≥2 options; parameterized items need a generator",
-  });
+  .refine(
+    (it) =>
+      it.type === "parameterized_numeric" ? !!it.generator : it.type === "open" ? it.options.length === 0 : it.options.length >= 2,
+    { message: "mcq/likert items need ≥2 options; open items have none; parameterized items need a generator" },
+  );
 const Section = z.object({
   section_id: z.string(),
   title: LText,

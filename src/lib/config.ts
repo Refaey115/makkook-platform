@@ -37,7 +37,9 @@ const FeaturesZ = z.object({
 });
 export type Features = z.infer<typeof FeaturesZ>["features"];
 
-const RolesZ = z.object({ roles: z.array(z.object({ key: z.string(), label: z.string() })) });
+const RolesZ = z.object({
+  roles: z.array(z.object({ key: z.string(), label: z.string(), active: z.boolean().optional() })),
+});
 
 function stableStringify(v: unknown): string {
   if (Array.isArray(v)) return `[${v.map(stableStringify).join(",")}]`;
@@ -70,7 +72,7 @@ export function loadFeatures(): Features {
 }
 
 /** Default roles for the seed (spec §4.1). */
-export function loadRolesSeed(): { key: string; label: string }[] {
+export function loadRolesSeed(): { key: string; label: string; active?: boolean }[] {
   return RolesZ.parse(readYaml("roles.yaml")).roles;
 }
 

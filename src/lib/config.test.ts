@@ -18,10 +18,20 @@ describe("config layer (spec §5.1, §12)", () => {
     expect(loadScoringConfig().configVersion).toBe(configVersion);
   });
 
-  it("loads features and the 6 seed roles", () => {
+  it("loads features and the 10 seed roles (new ones hidden)", () => {
     expect(loadFeatures().password_login).toBe(true);
     expect(loadRolesSeed().map((r) => r.key)).toContain("ai_engineer");
-    expect(loadRolesSeed().length).toBe(6);
+    expect(loadRolesSeed().length).toBe(10);
+    expect(loadRolesSeed().find((r) => r.key === "sales")?.active).toBe(false);
+  });
+
+  it("every seed role has weights summing to 1", () => {
+    const { config } = loadScoringConfig();
+    for (const r of loadRolesSeed()) {
+      const w = config.roles[r.key]?.weights;
+      expect(w, r.key).toBeDefined();
+      expect(Object.values(w!).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 5);
+    }
   });
 
   it("editing a threshold in YAML changes scoring + configVersion, no code deploy", () => {

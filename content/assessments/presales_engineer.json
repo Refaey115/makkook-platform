@@ -1,0 +1,3059 @@
+{
+  "role_key": "presales_engineer",
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "default_language": "en",
+  "sections": [
+    {
+      "section_id": "big_five",
+      "title": {
+        "en": "Work Style",
+        "ar": "أسلوب العمل"
+      },
+      "time_limit_seconds": 600,
+      "scored": false,
+      "items": [
+        {
+          "item_id": "b5_o1",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Have a vivid imagination",
+            "ar": "عندي خيال واسع"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o2",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Believe in the importance of art",
+            "ar": "مؤمن بأهمية الفن"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o3",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Experience my emotions intensely",
+            "ar": "بعيش مشاعري بعمق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o4",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer variety to routine",
+            "ar": "بفضّل التنوع على الروتين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_o5",
+          "type": "likert",
+          "domain": "O",
+          "prompt": {
+            "en": "Prefer to stick with things that I know",
+            "ar": "بفضّل ألتزم بالحاجات اللي أعرفها"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c1",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Complete tasks successfully",
+            "ar": "بخلّص المهام بنجاح"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c2",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Like to tidy up",
+            "ar": "بحب الترتيب والتنظيم"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c3",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Keep my promises",
+            "ar": "بحافظ على وعودي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c4",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Work hard",
+            "ar": "بشتغل بجد"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_c5",
+          "type": "likert",
+          "domain": "C",
+          "prompt": {
+            "en": "Jump into things without thinking",
+            "ar": "بدخل في الحاجات من غير تفكير"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e1",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Make friends easily",
+            "ar": "بكوّن صداقات بسهولة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e2",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Love large parties",
+            "ar": "بحب التجمعات الكبيرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e3",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Take charge",
+            "ar": "بحب أمسك زمام المبادرة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e4",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Am always busy",
+            "ar": "دايمًا مشغول ونشيط"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_e5",
+          "type": "likert",
+          "domain": "E",
+          "prompt": {
+            "en": "Avoid contacts with others",
+            "ar": "بتجنب التواصل مع الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a1",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Trust others",
+            "ar": "بثق في الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a2",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Love to help others",
+            "ar": "بحب أساعد غيري"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a3",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Sympathize with the homeless",
+            "ar": "بتعاطف مع المحتاجين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a4",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Believe that others have good intentions",
+            "ar": "بفترض حسن النية في الآخرين"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_a5",
+          "type": "likert",
+          "domain": "A",
+          "prompt": {
+            "en": "Use others for my own ends",
+            "ar": "بستغل الآخرين لمصلحتي"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n1",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Worry about things",
+            "ar": "بقلق من الحاجات"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n2",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Get angry easily",
+            "ar": "بتعصب بسرعة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n3",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Often feel blue",
+            "ar": "كتير بحس بالضيق"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n4",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Find it difficult to approach others",
+            "ar": "بلاقي صعوبة في التقرب من الناس"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 5
+            }
+          ]
+        },
+        {
+          "item_id": "b5_n5",
+          "type": "likert",
+          "domain": "N",
+          "prompt": {
+            "en": "Rarely overindulge",
+            "ar": "نادرًا ما أبالغ في أي حاجة"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Very inaccurate",
+                "ar": "مش دقيق خالص"
+              },
+              "score": 5
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Moderately inaccurate",
+                "ar": "مش دقيق نوعًا ما"
+              },
+              "score": 4
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Neither accurate nor inaccurate",
+                "ar": "محايد"
+              },
+              "score": 3
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Moderately accurate",
+                "ar": "دقيق نوعًا ما"
+              },
+              "score": 2
+            },
+            {
+              "id": "E",
+              "text": {
+                "en": "Very accurate",
+                "ar": "دقيق جدًا"
+              },
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "logic",
+      "title": {
+        "en": "Logical Reasoning",
+        "ar": "التفكير المنطقي"
+      },
+      "time_limit_seconds": 720,
+      "items": [
+        {
+          "item_id": "lg_01",
+          "type": "mcq",
+          "prompt": {
+            "en": "All team leads attend the weekly review. Some engineers are team leads. Which conclusion MUST be true?",
+            "ar": "كل الـ team leads بيحضروا المراجعة الأسبوعية. بعض المهندسين team leads. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Some engineers attend the weekly review",
+                "ar": "بعض المهندسين بيحضروا المراجعة الأسبوعية"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "All engineers attend the weekly review",
+                "ar": "كل المهندسين بيحضروا المراجعة الأسبوعية"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "No engineer attends the weekly review",
+                "ar": "ولا مهندس بيحضر المراجعة الأسبوعية"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Only engineers attend the weekly review",
+                "ar": "المهندسين بس اللي بيحضروا المراجعة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_02",
+          "type": "mcq",
+          "prompt": {
+            "en": "Key is to lock as password is to…?",
+            "ar": "المفتاح بالنسبة للقفل زي الباسورد بالنسبة لـ…؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Account",
+                "ar": "الحساب"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Keyboard",
+                "ar": "الكيبورد"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Computer screen",
+                "ar": "شاشة الكمبيوتر"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Internet",
+                "ar": "الإنترنت"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "Every file in the red drawer is signed. This contract is NOT signed. What follows?",
+            "ar": "كل ملف في الدرج الأحمر موقّع. العقد ده مش موقّع. إيه اللي نستنتجه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The contract is not in the red drawer",
+                "ar": "العقد مش في الدرج الأحمر"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The contract is in the red drawer",
+                "ar": "العقد في الدرج الأحمر"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "All signed files are in the red drawer",
+                "ar": "كل الملفات الموقّعة في الدرج الأحمر"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Nothing can be concluded",
+                "ar": "مفيش استنتاج ممكن"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "Which one does NOT belong: Circle, Triangle, Square, Cube?",
+            "ar": "مين اللي مالوش علاقة بالباقي: دايرة، مثلث، مربع، مكعب؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Cube — it is a 3D shape",
+                "ar": "المكعب — لأنه شكل مجسّم"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Circle — it has no corners",
+                "ar": "الدايرة — لأن ملهاش زوايا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Triangle — it has three sides",
+                "ar": "المثلث — لأن له ٣ أضلاع"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Square — it has equal sides",
+                "ar": "المربع — لأن أضلاعه متساوية"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "If FISH is written in a code as GJTI (each letter moves one step forward), how is BIRD written?",
+            "ar": "لو كلمة FISH بتتكتب بالشفرة GJTI (كل حرف بيتحرك خطوة لقدام)، إزاي تتكتب BIRD؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "CJSE",
+                "ar": "CJSE"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "CIRE",
+                "ar": "CIRE"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "BJSE",
+                "ar": "BJSE"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "CJRD",
+                "ar": "CJRD"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "Ali is taller than Omar. Omar is taller than Ziad. Who is the shortest?",
+            "ar": "علي أطول من عمر. وعمر أطول من زياد. مين الأقصر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ziad",
+                "ar": "زياد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Omar",
+                "ar": "عمر"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "All roses are flowers. No flower is made of metal. Which conclusion MUST be true?",
+            "ar": "كل الورد زهور. ولا زهرة معمولة من معدن. إيه الاستنتاج اللي لازم يكون صح؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "No rose is made of metal",
+                "ar": "ولا وردة معمولة من معدن"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Some roses are made of metal",
+                "ar": "بعض الورد معمول من معدن"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "All flowers are roses",
+                "ar": "كل الزهور ورد"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Metal things are sometimes flowers",
+                "ar": "الحاجات المعدنية ساعات بتكون زهور"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Doctor is to hospital as teacher is to…?",
+            "ar": "الدكتور بالنسبة للمستشفى زي المدرّس بالنسبة لـ…؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "School",
+                "ar": "المدرسة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Book",
+                "ar": "الكتاب"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Student",
+                "ar": "الطالب"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Lesson",
+                "ar": "الدرس"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "Four colleagues sit in a row. Ali sits between Dina and Sara. Dina is not next to Omar. Who sits next to Omar?",
+            "ar": "أربع زملاء قاعدين في صف. علي قاعد بين دينا وسارة. دينا مش جنب عمر. مين القاعد جنب عمر؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sara",
+                "ar": "سارة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Dina",
+                "ar": "دينا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ali",
+                "ar": "علي"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Cannot be determined",
+                "ar": "مش ممكن نحدد"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "If the day before yesterday was Thursday, what day will tomorrow be?",
+            "ar": "لو أول أمبارح كان الخميس، بكرة هيكون إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Sunday",
+                "ar": "الأحد"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Saturday",
+                "ar": "السبت"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Monday",
+                "ar": "الاتنين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Friday",
+                "ar": "الجمعة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_11",
+          "type": "mcq",
+          "prompt": {
+            "en": "Mona always arrives before Karim. Karim always arrives before Hala. Today Hala arrived before Mona. What follows?",
+            "ar": "منى دايمًا بتوصل قبل كريم. وكريم دايمًا بيوصل قبل هالة. النهارده هالة وصلت قبل منى. إيه اللي نستنتجه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "At least one of the usual rules was broken today",
+                "ar": "على الأقل قاعدة من القواعد المعتادة اتكسرت النهارده"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Karim did not come today",
+                "ar": "كريم ما جاش النهارده"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Mona was the last to arrive, as usual",
+                "ar": "منى وصلت آخر واحدة زي العادة"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Hala always arrives first",
+                "ar": "هالة دايمًا بتوصل الأول"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "lg_12",
+          "type": "mcq",
+          "prompt": {
+            "en": "Every project with a signed contract gets a kickoff meeting. Project X had a kickoff meeting. Does X necessarily have a signed contract?",
+            "ar": "كل مشروع بعقد موقّع بياخد اجتماع kickoff. المشروع X خد اجتماع kickoff. هل X أكيد عنده عقد موقّع؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Not necessarily — kickoffs may happen for other reasons too",
+                "ar": "مش بالضرورة — الـ kickoff ممكن يحصل لأسباب تانية"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Yes — the kickoff proves the contract",
+                "ar": "أيوة — الاجتماع بيثبت وجود العقد"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "No — X definitely has no contract",
+                "ar": "لأ — أكيد X من غير عقد"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Yes — every meeting requires a contract",
+                "ar": "أيوة — أي اجتماع لازمه عقد"
+              },
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "communication",
+      "title": {
+        "en": "Communication",
+        "ar": "التواصل"
+      },
+      "time_limit_seconds": 720,
+      "items": [
+        {
+          "item_id": "cm_01",
+          "type": "mcq",
+          "prompt": {
+            "en": "You need the CEO's approval on a contract by Thursday. Which email subject line is best?",
+            "ar": "محتاج موافقة الـ CEO على عقد قبل الخميس. إيه أفضل عنوان للإيميل؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Approval needed by Thu: Vendor contract (2-min read)",
+                "ar": "مطلوب موافقة قبل الخميس: عقد المورد (قراءة دقيقتين)"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Quick question",
+                "ar": "سؤال سريع"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Contract",
+                "ar": "العقد"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "URGENT!!! PLEASE READ",
+                "ar": "عاجل جدًا!!! أرجو القراءة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_02",
+          "type": "mcq",
+          "prompt": {
+            "en": "You must tell a client their delivery will slip by a week. What is the best opening?",
+            "ar": "لازم تبلّغ عميل إن التسليم هيتأخر أسبوع. إيه أفضل افتتاحية؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "State the delay plainly, its impact, and your recovery plan",
+                "ar": "قول التأخير بوضوح وتأثيره وخطة المعالجة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Start with unrelated good news to soften the mood",
+                "ar": "ابدأ بأخبار كويسة ملهاش علاقة لتلطيف الجو"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Blame the supplier before explaining anything",
+                "ar": "احمّل المورد المسؤولية قبل أي شرح"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Mention the delay briefly at the very end",
+                "ar": "اذكر التأخير بسرعة في آخر الرسالة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "A long email thread has gone in circles. What is the most effective next message?",
+            "ar": "سلسلة إيميلات طويلة لفّت في دواير من غير نتيجة. إيه أفضل رسالة جاية؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Summarize the decisions so far, list open points, and propose next steps with owners",
+                "ar": "لخّص القرارات، واذكر النقاط المفتوحة، واقترح خطوات جاية بمسؤولين محددين"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Reply to every point in every previous email",
+                "ar": "رد على كل نقطة في كل إيميل سابق"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Start a brand-new thread with the same content",
+                "ar": "افتح سلسلة جديدة بنفس المحتوى"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Stop replying until someone else concludes",
+                "ar": "بطّل رد لحد ما حد تاني يلخص"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "In a meeting, a colleague clearly misunderstood your point. What do you do?",
+            "ar": "في اجتماع، زميل فهم كلامك غلط بشكل واضح. تعمل إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Restate the point briefly in different words with a concrete example",
+                "ar": "أعد صياغة النقطة باختصار بكلمات مختلفة مع مثال عملي"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Repeat the same sentence louder",
+                "ar": "كرر نفس الجملة بصوت أعلى"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Let it go and correct the record later by email",
+                "ar": "سيبها وصحّح الموضوع بعدين في إيميل"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Tell them they didn't understand and move on",
+                "ar": "قولهم إنهم مش فاهمين وكمّل"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're writing to a very busy executive. Where should your main request go?",
+            "ar": "بتكتب لمدير تنفيذي مشغول جدًا. طلبك الأساسي يتحط فين؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "In the first line — bottom line up front, details after",
+                "ar": "في أول سطر — الخلاصة الأول والتفاصيل بعدها"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "At the end after full background",
+                "ar": "في الآخر بعد الخلفية الكاملة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "In an attachment",
+                "ar": "في ملف مرفق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Spread throughout the message",
+                "ar": "موزّع على طول الرسالة"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "You receive an ambiguous request from your manager. What is the best move?",
+            "ar": "وصلك طلب مش واضح من مديرك. إيه أفضل تصرف؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ask one or two targeted clarifying questions before starting",
+                "ar": "اسأل سؤال أو اتنين محددين للتوضيح قبل ما تبدأ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Guess the intent and deliver something",
+                "ar": "خمّن المقصود وسلّم أي حاجة"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Wait — they will probably clarify later",
+                "ar": "استنى — غالبًا هيوضحوا بعدين"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Forward it to a colleague to interpret",
+                "ar": "حوّله لزميل يفسره"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "A junior teammate asks for feedback on a weak draft. What's the most useful feedback style?",
+            "ar": "زميل junior طلب رأيك في مسودة ضعيفة. إيه أفضل أسلوب للملاحظات؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Start with what works, then give specific, actionable fixes",
+                "ar": "ابدأ بالنقط الكويسة، وبعدين ملاحظات محددة قابلة للتنفيذ"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Rewrite it yourself and send it back silently",
+                "ar": "اكتبها بنفسك وابعتها من غير كلام"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Say it needs work and leave it at that",
+                "ar": "قول إنها محتاجة شغل وخلاص"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "List every flaw in detail with no positives",
+                "ar": "اذكر كل العيوب بالتفصيل من غير أي إيجابيات"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "You strongly disagree with a decision announced in a public team channel. What do you do first?",
+            "ar": "معترض بشدة على قرار اتعلن في قناة عامة للفريق. تعمل إيه الأول؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Raise it privately with the decision-maker, then share the outcome if needed",
+                "ar": "اتكلم مع صاحب القرار على انفراد، وبعدين شارك النتيجة لو محتاج"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Post a detailed public rebuttal immediately",
+                "ar": "انشر رد مفصّل علني فورًا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Stay silent and comply while frustrated",
+                "ar": "اسكت ونفّذ وأنت متضايق"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Rally colleagues privately against the decision",
+                "ar": "حشّد الزملاء سرًا ضد القرار"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "What is the best structure for a weekly status update?",
+            "ar": "إيه أفضل هيكل لتحديث حالة أسبوعي؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Progress, risks/blockers, next steps — in that order",
+                "ar": "الإنجاز، المخاطر/المعوقات، الخطوات الجاية — بالترتيب ده"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "A chronological diary of everything done each day",
+                "ar": "يوميات زمنية بكل حاجة اتعملت كل يوم"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Only the problems, since good news can wait",
+                "ar": "المشاكل بس، الأخبار الكويسة تستنى"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "A single line saying everything is on track",
+                "ar": "سطر واحد يقول كله تمام"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "Your mistake caused a client-facing error. What should your message to the client include?",
+            "ar": "غلطتك سببت مشكلة ظهرت للعميل. رسالتك للعميل المفروض تتضمن إيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Ownership of the mistake, its impact, the fix, and prevention steps",
+                "ar": "الاعتراف بالغلط، وتأثيره، والحل، وخطوات منع التكرار"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "A technical explanation of why it wasn't really your fault",
+                "ar": "شرح تقني إن الغلط مش غلطك فعلًا"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "An apology only, with no details",
+                "ar": "اعتذار بس من غير تفاصيل"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Nothing — wait to see if they notice",
+                "ar": "ولا حاجة — استنى تشوف هيلاحظوا ولا لأ"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_11",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're inviting five busy people to a decision meeting. The invite should contain…",
+            "ar": "بتدعو خمس أشخاص مشغولين لاجتماع قرار. الدعوة لازم تحتوي على…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "The goal, a short agenda, and any pre-reading — so the meeting starts ready",
+                "ar": "الهدف، وأجندة قصيرة، وأي مواد تتقرا قبلها — عشان الاجتماع يبدأ جاهز"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Just the time and a video link",
+                "ar": "الميعاد ولينك المكالمة وبس"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "The full history of the project",
+                "ar": "التاريخ الكامل للمشروع"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "A note that the agenda will be set during the meeting",
+                "ar": "ملاحظة إن الأجندة هتتحدد أثناء الاجتماع"
+              },
+              "score": 0
+            }
+          ]
+        },
+        {
+          "item_id": "cm_12",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're handing your project to a colleague before a two-week leave. The handover doc should lead with…",
+            "ar": "بتسلّم مشروعك لزميل قبل إجازة أسبوعين. مستند التسليم يبدأ بإيه؟"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Current status, urgent next actions with dates, and key contacts",
+                "ar": "الوضع الحالي، والخطوات العاجلة بتواريخها، وجهات الاتصال المهمة"
+              },
+              "score": 1
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "The project's full history from day one",
+                "ar": "تاريخ المشروع الكامل من أول يوم"
+              },
+              "score": 0
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "A promise to answer messages during leave",
+                "ar": "وعد بالرد على الرسائل أثناء الإجازة"
+              },
+              "score": 0
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Links to every file with no explanation",
+                "ar": "لينكات لكل الملفات من غير أي شرح"
+              },
+              "score": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "role_judgment",
+      "title": {
+        "en": "Professional Judgment",
+        "ar": "الحكم المهني"
+      },
+      "time_limit_seconds": 1560,
+      "weight_group": "role_judgment",
+      "items": [
+        {
+          "item_id": "ps_01",
+          "type": "mcq",
+          "prompt": {
+            "en": "The salesperson wants you to start the demo in the first meeting with a new prospect. You know almost nothing about their problem. You…",
+            "ar": "مسؤول المبيعات عايزك تبدأ الديمو من أول اجتماع مع عميل جديد، وإنت تقريبًا مش عارف حاجة عن مشكلته. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Open with a few discovery questions about their process and pain, then show only the parts that matter to them",
+                "ar": "أبدأ بكام سؤال عن طريقة شغلهم ومشكلتهم، وبعدين أعرض بس الأجزاء اللي تهمهم"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Discovery drives the demo",
+                "ar": "الاكتشاف هو اللي بيوجّه الديمو"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Run the standard full demo so they see everything",
+                "ar": "أعرض الديمو الكامل المعتاد عشان يشوفوا كل حاجة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Generic; misses their real need",
+                "ar": "عام وبيفوّت احتياجهم الحقيقي"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refuse to demo until a separate discovery call is booked",
+                "ar": "أرفض أعمل ديمو لحد ما نحجز مكالمة اكتشاف منفصلة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Right idea, too rigid",
+                "ar": "فكرة صح لكن متشددة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Show the most impressive features, even if unrelated",
+                "ar": "أعرض أكتر الخصائص المبهرة حتى لو مالهاش علاقة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Flash over fit",
+                "ar": "إبهار بدل ملاءمة"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_02",
+          "type": "mcq",
+          "prompt": {
+            "en": "During a demo the client asks if the product integrates with their old ERP system. You're not sure. You say…",
+            "ar": "في نص الديمو العميل سأل لو المنتج بيتكامل مع نظام الـ ERP القديم بتاعهم. إنت مش متأكد. تقول…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "\"I don't want to guess — I'll confirm with our engineers and come back by Thursday with a clear answer\"",
+                "ar": "\"مش عايز أخمّن — هتأكد مع المهندسين وأرجعلك قبل الخميس بإجابة واضحة\""
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Honest, specific follow-up",
+                "ar": "صراحة ومتابعة محددة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "\"Most likely yes, we integrate with most systems\"",
+                "ar": "\"غالبًا أيوه، إحنا بنتكامل مع أغلب الأنظمة\""
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Sounds confident, may be false",
+                "ar": "باين واثق لكن ممكن يطلع غلط"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "\"Yes, definitely\"",
+                "ar": "\"أيوه طبعًا\""
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Overpromising creates a failed deal later",
+                "ar": "وعد زيادة بيجيب فشل بعدين"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Change the subject to another feature",
+                "ar": "أغير الموضوع لخاصية تانية"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Evasive; damages trust",
+                "ar": "تهرّب بيضر الثقة"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_03",
+          "type": "mcq",
+          "prompt": {
+            "en": "A prospect asks for a free 3-month proof of concept with no defined goals. You…",
+            "ar": "عميل محتمل طالب proof of concept مجاني لمدة ٣ شهور من غير أهداف محددة. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Agree on 2–3 measurable success criteria, a short timeline and a decision date before starting",
+                "ar": "نتفق على ٢–٣ معايير نجاح قابلة للقياس، ومدة قصيرة، وميعاد للقرار قبل ما نبدأ"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "A scoped POC leads to a decision",
+                "ar": "الـ POC المحدد بيوصل لقرار"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Agree to 3 months to keep them happy",
+                "ar": "أوافق على ٣ شهور عشان يفضلوا مبسوطين"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Open-ended POCs rarely close",
+                "ar": "الـ POC المفتوح نادرًا ما بيقفل صفقة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Offer one month instead, still with no goals",
+                "ar": "أعرض شهر بدل ٣، برضه من غير أهداف"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Shorter but still undefined",
+                "ar": "أقصر لكن برضه مش محدد"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Refuse any POC",
+                "ar": "أرفض أي POC"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Loses a qualified evaluation",
+                "ar": "بيضيع فرصة تقييم جادة"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_04",
+          "type": "mcq",
+          "prompt": {
+            "en": "Through discovery you realise your product is a poor fit for this client's main need. The quarter is ending. You…",
+            "ar": "من الاكتشاف عرفت إن منتجكم مش مناسب للاحتياج الأساسي للعميل ده. والربع السنوي قرب يخلص. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Tell the salesperson honestly, explain where it does and doesn't fit, and agree together how to handle the client",
+                "ar": "أقول لمسؤول المبيعات بصراحة، وأوضح فين مناسب وفين لأ، ونتفق سوا إزاي نتعامل مع العميل"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Protects reputation and future deals",
+                "ar": "بيحمي السمعة والصفقات الجاية"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Focus the demo only on the parts that fit and avoid the gap",
+                "ar": "أركز في الديمو على الأجزاء المناسبة بس وأتجنب الفجوة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "The gap will surface after purchase",
+                "ar": "الفجوة هتظهر بعد الشرا"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Promise a custom build to close the gap",
+                "ar": "أوعد بتطوير خاص يسد الفجوة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Commitment without engineering agreement",
+                "ar": "التزام من غير موافقة الهندسة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Say nothing — closing is the salesperson's job",
+                "ar": "ما أقولش حاجة — قفل الصفقة شغل المبيعات"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Abandons technical responsibility",
+                "ar": "تخلّي عن المسؤولية التقنية"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_05",
+          "type": "mcq",
+          "prompt": {
+            "en": "The demo environment crashes in front of the client's leadership. You…",
+            "ar": "بيئة الديمو وقعت قدام إدارة العميل. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Stay calm, switch to your backup (recording or slides), and offer a follow-up live session",
+                "ar": "أفضل هادي، وأنتقل للخطة البديلة (تسجيل أو slides)، وأعرض جلسة مباشرة تانية"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Prepared and composed",
+                "ar": "جاهزية وهدوء"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Spend ten minutes trying to fix it live",
+                "ar": "أقضي ١٠ دقايق أحاول أصلحه على الهوا"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Wastes executive time",
+                "ar": "بيضيع وقت الإدارة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Blame the client's network",
+                "ar": "ألوم الشبكة بتاعة العميل"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Unprofessional deflection",
+                "ar": "تهرّب غير احترافي"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "End the meeting immediately",
+                "ar": "أنهي الاجتماع فورًا"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Loses the moment",
+                "ar": "بيضيع الفرصة"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_06",
+          "type": "mcq",
+          "prompt": {
+            "en": "The client's IT team sends a 200-question security questionnaire with a one-week deadline. You…",
+            "ar": "فريق الـ IT عند العميل بعت استبيان أمني فيه ٢٠٠ سؤال ومطلوب خلال أسبوع. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Reuse approved answers where they exist, route the rest to the security owner, and flag anything you can't answer truthfully",
+                "ar": "أستخدم الإجابات المعتمدة اللي موجودة، وأبعت الباقي لمسؤول الأمن، وأوضح أي حاجة مش هقدر أجاوب عليها بصدق"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Organised, accurate, escalates gaps",
+                "ar": "منظم ودقيق وبيصعّد الفجوات"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Answer all questions yourself as best you can",
+                "ar": "أجاوب كل الأسئلة بنفسي على قد ما أقدر"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Risk of inaccurate security claims",
+                "ar": "خطر ادعاءات أمنية غير دقيقة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Answer 'Yes' to everything to keep the deal moving",
+                "ar": "أجاوب \"أيوه\" على كل حاجة عشان الصفقة تمشي"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "False statements; legal exposure",
+                "ar": "تصريحات كاذبة ومخاطرة قانونية"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Ask the client to skip it",
+                "ar": "أطلب من العميل يتجاوزه"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Ignores a legitimate requirement",
+                "ar": "تجاهل لمتطلب مشروع"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_07",
+          "type": "mcq",
+          "prompt": {
+            "en": "A client's technical lead keeps challenging your architecture in front of their team. You…",
+            "ar": "القائد التقني عند العميل بيعترض على الـ architecture بتاعتك قدام فريقه طول الوقت. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Acknowledge valid points, ask what worries them most, and offer a technical deep-dive with them",
+                "ar": "أعترف بالنقاط الصح، وأسأله إيه أكتر حاجة قلقاه، وأعرض جلسة تقنية متعمقة معاه"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Turns a critic into a stakeholder",
+                "ar": "بيحوّل المعترض لشريك"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Defend every point until you win the argument",
+                "ar": "أدافع عن كل نقطة لحد ما أكسب النقاش"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Wins the point, loses the deal",
+                "ar": "بيكسب النقطة ويخسر الصفقة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Ignore him and talk to the business owner only",
+                "ar": "أتجاهله وأتكلم مع صاحب القرار التجاري بس"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "He can block the deal",
+                "ar": "ممكن يوقف الصفقة"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Agree with everything he says",
+                "ar": "أوافق على كل اللي بيقوله"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Loses credibility",
+                "ar": "بيخسر المصداقية"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_08",
+          "type": "mcq",
+          "prompt": {
+            "en": "Several prospects ask for the same missing feature. You…",
+            "ar": "أكتر من عميل محتمل طالبين نفس الخاصية الناقصة. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Collect the cases with deal size and use case, and present them to the product team",
+                "ar": "أجمع الحالات بحجم الصفقات وطريقة الاستخدام، وأعرضها على فريق المنتج"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Evidence-based product feedback",
+                "ar": "ملاحظات للمنتج مبنية على أدلة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Tell each prospect it's on the roadmap",
+                "ar": "أقول لكل عميل إنها في الخطة"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Unfounded promise",
+                "ar": "وعد من غير أساس"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Mention it casually to an engineer",
+                "ar": "أذكرها لمهندس بشكل عابر"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Gets lost",
+                "ar": "بتضيع"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Build a workaround script for each client yourself",
+                "ar": "أعمل script بديل لكل عميل بنفسي"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Unsupported one-offs",
+                "ar": "حلول فردية من غير دعم"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_09",
+          "type": "mcq",
+          "prompt": {
+            "en": "The client asks for an exact implementation timeline in the first call. You…",
+            "ar": "العميل طالب جدول زمني دقيق للتنفيذ من أول مكالمة. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Give a typical range from similar projects and list what you need to know to make it precise",
+                "ar": "أدي مدى معتاد من مشاريع شبهها، وأوضح المعلومات اللي محتاجها عشان أحدده بدقة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Useful and honest",
+                "ar": "مفيد وصريح"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Give the fastest timeline you've ever seen",
+                "ar": "أدي أسرع مدة شفتها قبل كده"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Sets false expectations",
+                "ar": "بيبني توقعات غلط"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Refuse to give any timeline",
+                "ar": "أرفض أدي أي مدة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Unhelpful",
+                "ar": "غير مفيد"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Say the delivery team will answer later",
+                "ar": "أقول إن فريق التنفيذ هيرد بعدين"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Delays a reasonable request",
+                "ar": "بيأخر طلب منطقي"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_10",
+          "type": "mcq",
+          "prompt": {
+            "en": "After a strong POC, the client goes silent for three weeks. You…",
+            "ar": "بعد POC ناجح، العميل اختفى ٣ أسابيع. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Send a short summary of the results against their success criteria and ask what's needed for a decision",
+                "ar": "أبعت ملخص قصير للنتايج مقابل معايير النجاح بتاعتهم، وأسأل إيه المطلوب عشان ياخدوا القرار"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Value-focused follow-up",
+                "ar": "متابعة مركزة على القيمة"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Call every day until they answer",
+                "ar": "أكلمهم كل يوم لحد ما يردوا"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Pushy",
+                "ar": "إلحاح زيادة"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Offer a discount to restart the conversation",
+                "ar": "أعرض خصم عشان أرجّع الكلام"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Gives value away without knowing the blocker",
+                "ar": "تنازل من غير ما نعرف العائق"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Wait for them to reach out",
+                "ar": "أستنى لما هم يكلموني"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Passive",
+                "ar": "سلبية"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_11",
+          "type": "mcq",
+          "prompt": {
+            "en": "The salesperson promised the client a feature that doesn't exist. You find out in a meeting. You…",
+            "ar": "مسؤول المبيعات وعد العميل بخاصية مش موجودة، وإنت عرفت ده في الاجتماع. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Don't contradict him in the room; talk to him right after and agree how to correct it with the client quickly",
+                "ar": "ما أعارضوش قدام العميل، وأكلمه بعد الاجتماع على طول ونتفق نصحح الموضوع مع العميل بسرعة"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Correct the record without public conflict",
+                "ar": "تصحيح من غير صدام علني"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Correct him in front of the client",
+                "ar": "أصححه قدام العميل"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Honest but damages the team",
+                "ar": "صريح لكن بيضر الفريق"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Stay silent and let delivery deal with it",
+                "ar": "أسكت وأسيب فريق التنفيذ يتصرف"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Knowingly lets the client be misled",
+                "ar": "سايب العميل مخدوع وإنت عارف"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Promise engineering will build it",
+                "ar": "أوعد إن الهندسة هتبنيها"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Doubles the false promise",
+                "ar": "بيضاعف الوعد الغلط"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_12",
+          "type": "mcq",
+          "prompt": {
+            "en": "You're preparing a proposal for a large tender. The best approach is technically complex. You…",
+            "ar": "بتجهز عرض لمناقصة كبيرة، وأفضل حل معقد تقنيًا. أنت…"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "en": "Lead with the client's outcomes, explain the solution simply, and keep the technical detail in an appendix",
+                "ar": "أبدأ بالنتايج اللي العميل عايزها، وأشرح الحل ببساطة، وأحط التفاصيل التقنية في ملحق"
+              },
+              "score": 3,
+              "rationale": {
+                "en": "Clear for decision-makers and experts",
+                "ar": "واضح لصاحب القرار وللخبير"
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "en": "Put every technical detail up front to show expertise",
+                "ar": "أحط كل التفاصيل التقنية في الأول عشان أبين الخبرة"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Loses business readers",
+                "ar": "بيخسر القارئ غير التقني"
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "en": "Copy last year's proposal and change the name",
+                "ar": "أنسخ عرض السنة اللي فاتت وأغير الاسم"
+              },
+              "score": 0,
+              "rationale": {
+                "en": "Not tailored",
+                "ar": "مش مخصص للعميل"
+              }
+            },
+            {
+              "id": "D",
+              "text": {
+                "en": "Leave out the complex parts to keep it short",
+                "ar": "أشيل الأجزاء المعقدة عشان يبقى قصير"
+              },
+              "score": 1,
+              "rationale": {
+                "en": "Hides important scope",
+                "ar": "بيخبي نطاق مهم"
+              }
+            }
+          ]
+        },
+        {
+          "item_id": "ps_op_01",
+          "type": "open",
+          "prompt": {
+            "en": "You have 15 minutes with a factory manager who says \"we already use Excel for planning, why change?\". Write the 3–5 discovery questions you would ask and why.",
+            "ar": "معاك ١٥ دقيقة مع مدير مصنع بيقول \"إحنا بنخطط بالـ Excel أصلًا، نغير ليه؟\". اكتب ٣–٥ أسئلة اكتشاف هتسألها وليه."
+          },
+          "options": [],
+          "max_score": 3,
+          "grading_guide": {
+            "en": "Strong (3): open questions that uncover the cost of the current way (time, errors, missed orders), who is affected, and what success looks like; no pitching. Weak (0–1): yes/no questions or jumping straight to features.",
+            "ar": "قوي (٣): أسئلة مفتوحة بتكشف تكلفة الطريقة الحالية (وقت، أخطاء، طلبات متأخرة)، ومين المتأثر، وشكل النجاح؛ من غير بيع. ضعيف (٠–١): أسئلة إجابتها أيوه/لأ أو قفز مباشر للخصائص."
+          }
+        },
+        {
+          "item_id": "ps_op_02",
+          "type": "open",
+          "prompt": {
+            "en": "A client says your solution is too expensive compared with a cheaper competitor. Write how you would respond.",
+            "ar": "عميل بيقول إن الحل بتاعكم غالي مقارنة بمنافس أرخص. اكتب هترد إزاي."
+          },
+          "options": [],
+          "max_score": 3,
+          "grading_guide": {
+            "en": "Strong (3): asks what they are comparing, ties price to measurable value and total cost, is honest about differences, avoids attacking the competitor or discounting immediately. Weak (0–1): instant discount or dismissing the concern.",
+            "ar": "قوي (٣): بيسأل بيقارن بإيه، ويربط السعر بقيمة قابلة للقياس والتكلفة الكلية، وصريح في الفروق، ومن غير ما يهاجم المنافس أو يدي خصم فورًا. ضعيف (٠–١): خصم فوري أو تجاهل للقلق."
+          }
+        }
+      ]
+    }
+  ]
+}

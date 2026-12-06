@@ -1,5 +1,6 @@
-# Default candidate roles seeded on first deploy (spec §4.1, §12). Subsequent
-# changes happen via the admin UI (deferred) / DB.
+# Default candidate roles, created on deploy if missing (spec §4.1, §12). After
+# that, roles are managed in the admin UI (Admin → Roles) — edits here never
+# overwrite them. `active: false` = created hidden from candidates.
 roles:
   - { key: admin, label: "Admin" }
   - { key: business_development, label: "Business Development" }
@@ -7,3 +8,9 @@ roles:
   - { key: hr, label: "HR" }
   - { key: tech_lead, label: "Tech Lead" }
   - { key: cto, label: "CTO" }
+  # Added Dec 2026 — draft questions; created hidden until the hiring team
+  # reviews them (Admin → Questions), then shown from Admin → Roles.
+  - { key: software_engineer, label: "Software Engineer", active: false }
+  - { key: presales_engineer, label: "Pre-Sales Engineer", active: false }
+  - { key: sales, label: "Sales", active: false }
+  - { key: marketing, label: "Marketing", active: false }

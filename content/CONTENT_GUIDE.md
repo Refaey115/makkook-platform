@@ -1,13 +1,39 @@
 # Content guide — editing the assessments
 
-Each role has **one editable file**: `content/assessments/{role}.json`
-(`admin`, `business_development`, `ai_engineer`, `tech_lead`, `hr`, `cto`).
-The app reads these files **on every request** — edits apply live, no rebuild or
-restart. After editing, run:
+> **Day-to-day editing happens in the app: Admin → Questions.** Questions live in
+> the database. The JSON files below are the *starting content*: on every deploy
+> `prisma/import-content.ts` loads any **new** role file (and creates any new
+> role from `config/roles.yaml`), but never overwrites a role that already has
+> questions in the database. Edits apply to candidates who start afterwards;
+> every session is pinned to a snapshot, so past reports never change.
+
+Each role has **one starting file**: `content/assessments/{role}.json`
+(`admin`, `business_development`, `ai_engineer`, `tech_lead`, `hr`, `cto`,
+`software_engineer`, `presales_engineer`, `sales`, `marketing`). After editing
+the banks in `scripts/content-data/`, run:
 
 ```bash
+npx tsx scripts/build-content.ts
 npm run validate:content
 ```
+
+## Question categories by role
+
+Every role shares the **work-style (Big Five)**, **logical reasoning** and
+**communication** sections (the shared bank). The role-specific part covers:
+
+| Role | Competencies covered | Format |
+|---|---|---|
+| Admin, Business Development | Scenario stages (CPS) | 24 timed scenario stages |
+| AI Engineer, Tech Lead, HR, CTO | Role judgment | 12 graded questions |
+| Software Engineer | Debugging & root cause, code review & quality, estimation & delivery, production ownership, security & privacy, collaboration, pragmatism | 12 graded + 2 open-ended |
+| Pre-Sales Engineer | Discovery, solution fit & technical honesty, demos, POC scoping & success criteria, objection handling, security reviews, working with sales & product | 12 graded + 2 open-ended |
+| Sales | Qualification, pipeline & forecast integrity, negotiation & discounting, objection handling, account management, ethics, resilience | 12 graded + 2 open-ended |
+| Marketing | Positioning & segmentation, data & attribution, experimentation, budget & ROI, brand & data-protection compliance, sales alignment, customer insight | 12 graded + 2 open-ended |
+
+The Software Engineer, Pre-Sales, Sales and Marketing questions (added Dec 2026)
+are **drafts** and those roles start hidden. Review them in Admin → Questions,
+then show the role in Admin → Roles.
 
 ## File shape
 
@@ -79,6 +105,19 @@ Scores 1–5 (reverse-keyed items: 5–1).
 ```
 Variables evaluate in order (`randint(a,b)` + arithmetic). The exact values each
 candidate saw are stored with their session and shown in the interviewer report.
+
+**Open-ended** (written answer, graded 0–`max_score` by a recruiter on the report;
+ungraded answers are left out of the score until graded):
+```jsonc
+{
+  "item_id": "se_op_01",
+  "type": "open",
+  "prompt": { "en": "...", "ar": "..." },
+  "options": [],
+  "max_score": 3,
+  "grading_guide": { "en": "...", "ar": "..." }   // recruiter-only
+}
+```
 
 ## Adding questions
 

@@ -65,3 +65,31 @@ export async function removeAllowlist(rawEmail: string): Promise<void> {
   await writeAudit({ actorEmail: recruiter.email, action: "REMOVE_ALLOWLIST", target: email });
   revalidatePath("/recruiter/admin/team");
 }
+
+/** Archive = hide a candidate from lists (restorable) — admin only. */
+export async function archiveCandidate(candidateId: string): Promise<void> {
+  const recruiter = await getRecruiter();
+  if (recruiter?.role !== "admin") throw new Error("Unauthorized");
+  await prisma.candidate.update({
+    where: { id: candidateId },
+    data: { archived: true, archivedAt: new Date(), archivedBy: recruiter.email },
+  });
+  await writeAudit({ actorEmail: recruiter.email, action: "ARCHIVE_CANDIDATE", target: `candidate:${candidateId}` });
+  revalidatePath("/recruiter/candidates");
+  revalidatePath(`/recruiter/candidates/${candidateId}`);
+  revalidatePath("/recruiter/dashboard");
+}
+
+/** Undo an archive — admin only. */
+export async function restoreCandidate(candidateId: string): Promise<void> {
+  const recruiter = await getRecruiter();
+  if (recruiter?.role !== "admin") throw new Error("Unauthorized");
+  await prisma.candidate.update({
+    where: { id: candidateId },
+    data: { archived: false, archivedAt: null, archivedBy: null },
+  });
+  await writeAudit({ actorEmail: recruiter.email, action: "RESTORE_CANDIDATE", target: `candidate:${candidateId}` });
+  revalidatePath("/recruiter/candidates");
+  revalidatePath(`/recruiter/candidates/${candidateId}`);
+  revalidatePath("/recruiter/dashboard");
+}

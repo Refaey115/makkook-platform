@@ -27,11 +27,16 @@ export default async function Dashboard() {
   const weekAgo = new Date(now.getTime() - 7 * 86400_000);
 
   const [total, thisMonth, inProgress, submittedThisWeek, sessions, roles] = await Promise.all([
-    prisma.candidate.count(),
-    prisma.candidate.count({ where: { createdAt: { gte: monthStart } } }),
-    prisma.session.count({ where: { status: "started" } }),
-    prisma.session.count({ where: { submittedAt: { gte: weekAgo } } }),
-    prisma.session.findMany({ orderBy: { startedAt: "desc" }, take: 25, include: { candidate: true } }),
+    prisma.candidate.count({ where: { archived: false } }),
+    prisma.candidate.count({ where: { archived: false, createdAt: { gte: monthStart } } }),
+    prisma.session.count({ where: { status: "started", candidate: { archived: false } } }),
+    prisma.session.count({ where: { submittedAt: { gte: weekAgo }, candidate: { archived: false } } }),
+    prisma.session.findMany({
+      where: { candidate: { archived: false } },
+      orderBy: { startedAt: "desc" },
+      take: 25,
+      include: { candidate: true },
+    }),
     prisma.role.findMany(),
   ]);
 
@@ -51,7 +56,10 @@ export default async function Dashboard() {
       </div>
 
       <div className="rounded-2xl border" style={{ borderColor: "var(--border)" }}>
-        <div className="border-b px-5 py-3 font-medium" style={{ borderColor: "var(--border)" }}>Recent activity</div>
+        <div className="flex items-center justify-between border-b px-5 py-3" style={{ borderColor: "var(--border)" }}>
+          <span className="font-medium">Recent activity</span>
+          <Link href="/recruiter/candidates" className="text-sm font-medium text-brand hover:underline">View all candidates →</Link>
+        </div>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left" style={{ color: "var(--muted)" }}>

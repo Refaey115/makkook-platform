@@ -19,6 +19,7 @@ export default async function RecruiterLayout({ children }: { children: React.Re
           <Link href="/recruiter/dashboard"><Logo size={28} /></Link>
           <nav className="flex items-center gap-5 text-sm">
             <Link href="/recruiter/dashboard" className="hover:underline">Dashboard</Link>
+            <Link href="/recruiter/candidates" className="hover:underline">Candidates</Link>
             {recruiter.role === "admin" && (
               <Link href="/recruiter/admin/team" className="hover:underline">Team</Link>
             )}

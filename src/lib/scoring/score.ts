@@ -75,12 +75,17 @@ export function scoreSession(input: ScoreInput): ScoredReport {
     sectionScores[key] = g.max > 0 ? Math.round((g.got / g.max) * 100) : 0;
   }
 
-  // Weighted composite (weights defined per role in config).
+  // Weighted composite (weights defined per role), normalised over the groups
+  // this test actually has — so a role missing a weighted group (e.g. a new role
+  // with no role-specific questions yet) still scores on a 0–100 scale. With all
+  // groups present and weights summing to 1 this is the plain weighted sum.
   let composite = 0;
+  let weightSum = 0;
   for (const [key, score] of Object.entries(sectionScores)) {
     composite += (weights[key] ?? 0) * score;
+    weightSum += weights[key] ?? 0;
   }
-  composite = Math.round(composite);
+  composite = weightSum > 0 ? Math.round(composite / weightSum) : 0;
   const compositeBand = bandFor(composite, thresholds);
 
   // Strengths = top 2 groups; development areas = bottom 2 (§6).

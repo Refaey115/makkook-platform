@@ -21,7 +21,11 @@ export default async function RecruiterLayout({ children }: { children: React.Re
             <Link href="/recruiter/dashboard" className="hover:underline">Dashboard</Link>
             <Link href="/recruiter/candidates" className="hover:underline">Candidates</Link>
             {recruiter.role === "admin" && (
-              <Link href="/recruiter/admin/team" className="hover:underline">Team</Link>
+              <>
+                <Link href="/recruiter/admin/roles" className="hover:underline">Roles</Link>
+                <Link href="/recruiter/admin/questions" className="hover:underline">Questions</Link>
+                <Link href="/recruiter/admin/team" className="hover:underline">Team</Link>
+              </>
             )}
             <span style={{ color: "var(--muted)" }}>{recruiter.email}</span>
             <SignOutButton />

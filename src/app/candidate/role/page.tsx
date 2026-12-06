@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 // Role picker (spec §4.1) — active roles from the DB, so admins can add/remove
 // without a code change.
 export default async function RolePicker() {
-  const roles = await prisma.role.findMany({ where: { active: true }, orderBy: { label: "asc" } });
+  const roles = await prisma.role.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { label: "asc" }] });
 
   return (
     <PageShell>

@@ -91,3 +91,18 @@ describe("weighted-composite scoring with weight groups", () => {
     expect(partial.sectionScores.role_specific).toBe(0);
   });
 });
+
+describe("composite normalisation", () => {
+  it("uses DB weights when given and rescales over the groups the test has", () => {
+    // role_judgment is weighted but absent from this test → ignored, not counted as 0.
+    const r = scoreSession({
+      assessment: ASSESSMENT,
+      responses: [{ itemId: "logic_1", rawScore: 1 }, { itemId: "logic_2", rawScore: 1 }],
+      roleKey: "ai_engineer",
+      weights: { logic: 0.5, role_judgment: 0.5 },
+      scoring: CONFIG,
+      template: tmpl,
+    });
+    expect(r.composite).toBe(100);
+  });
+});

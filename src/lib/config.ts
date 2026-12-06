@@ -57,6 +57,11 @@ export function loadScoringConfig() {
   return scoringCache;
 }
 
+/** Version stamp for a report scored with DB-stored role weights. */
+export function weightsVersion(bands: ScoringConfig["bands"], weights: Record<string, number>): string {
+  return "cfg-" + createHash("sha256").update(stableStringify({ bands, weights })).digest("hex").slice(0, 8);
+}
+
 let featuresCache: Features | null = null;
 export function loadFeatures(): Features {
   if (featuresCache) return featuresCache;

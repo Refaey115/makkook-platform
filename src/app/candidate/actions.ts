@@ -4,15 +4,14 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import {
-  loadAssessment,
   applyGenerated,
   resolveGenerated,
-  contentVersion,
   scoreForChoice,
   type Assessment,
   type GeneratedMap,
 } from "@/lib/content";
-import { loadScoringConfig } from "@/lib/config";
+import { loadScoringConfig, weightsVersion } from "@/lib/config";
+import { loadRoleAssessment, loadSnapshot, saveSnapshot } from "@/lib/assessments";
 import { scoreSession } from "@/lib/scoring/score";
 
 // The candidate flow is server-authoritative (§4.4, §9): scoring, section
@@ -26,9 +25,12 @@ const clamp = (ms: number, maxMs: number) => Math.max(0, Math.min(ms, maxMs));
 /** The concrete assessment for a session (static bank + per-session generated items). */
 export async function getSessionAssessment(session: {
   telemetry: unknown;
+  contentVersion: string;
   candidate: { roleKey: string };
 }): Promise<Assessment> {
-  const base = loadAssessment(session.candidate.roleKey);
+  // The frozen version this session started on — later question edits never
+  // change what it is scored and reported against.
+  const base = await loadSnapshot(session.contentVersion, session.candidate.roleKey);
   const tel = (session.telemetry as { generated?: GeneratedMap }) ?? {};
   return applyGenerated(base, tel.generated);
 }
@@ -86,7 +88,9 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<{ err
     }
   }
 
-  const assessment = loadAssessment(input.roleKey);
+  const assessment = await loadRoleAssessment(input.roleKey);
+  if (assessment.sections.length === 0) return { error: "This role is not currently available." };
+  const version = await saveSnapshot(assessment);
   // Per-candidate values for parameterized stages — persisted so the interviewer
   // sees the exact numbers the candidate saw (CPS spec §3.1).
   const generated = resolveGenerated(assessment);
@@ -115,7 +119,7 @@ export async function startAssessment(raw: z.infer<typeof InfoZ>): Promise<{ err
   const session = await prisma.session.create({
     data: {
       candidateId: candidate.id,
-      contentVersion: contentVersion(assessment),
+      contentVersion: version,
       currentSection: 0,
       telemetry: {
         generated,
@@ -234,8 +238,9 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
   return { done: true };
 }
 
-/** Score the completed session and write the Report (§5, §6). */
-async function finalizeReport(sessionId: string): Promise<void> {
+/** Score the completed session and write (or re-write, e.g. after grading an
+ *  open answer) the Report (§5, §6); keeps the candidate summary in sync. */
+export async function finalizeReport(sessionId: string): Promise<void> {
   const session = await prisma.session.findUnique({
     where: { id: sessionId },
     include: { candidate: true, responses: true },
@@ -243,6 +248,8 @@ async function finalizeReport(sessionId: string): Promise<void> {
   if (!session) return;
   const assessment = await getSessionAssessment(session);
   const { config, configVersion } = loadScoringConfig();
+  const role = await prisma.role.findUnique({ where: { key: session.candidate.roleKey } });
+  const weights = (role?.weights as Record<string, number> | null) ?? undefined;
   const templates = await prisma.strengthTemplate.findMany();
   const tmap = new Map(templates.map((t) => [`${t.section}|${t.band}`, t.text]));
 
@@ -250,23 +257,32 @@ async function finalizeReport(sessionId: string): Promise<void> {
     assessment,
     responses: session.responses.map((r) => ({ itemId: r.itemId, rawScore: r.rawScore })),
     roleKey: session.candidate.roleKey,
+    weights,
     scoring: config,
     template: (group, band) => tmap.get(`${group}|${band}`) ?? "",
   });
 
+  const data = {
+    sectionScores: scored.sectionScores,
+    composite: scored.composite,
+    compositeBand: scored.compositeBand,
+    strengths: scored.strengths as object,
+    developmentAreas: scored.developmentAreas as object,
+    scoringVersion: scored.scoringVersion,
+    configVersion: weights ? weightsVersion(config.bands, weights) : configVersion,
+  };
   await prisma.report.upsert({
     where: { sessionId },
-    update: {},
-    create: {
-      candidateId: session.candidateId,
-      sessionId,
-      sectionScores: scored.sectionScores,
-      composite: scored.composite,
-      compositeBand: scored.compositeBand,
-      strengths: scored.strengths as object,
-      developmentAreas: scored.developmentAreas as object,
-      scoringVersion: scored.scoringVersion,
-      configVersion,
+    update: data,
+    create: { candidateId: session.candidateId, sessionId, ...data },
+  });
+  await prisma.candidate.update({
+    where: { id: session.candidateId },
+    data: {
+      status: "submitted",
+      submittedAt: session.submittedAt,
+      latestComposite: scored.composite,
+      latestBand: scored.compositeBand,
     },
   });
 }

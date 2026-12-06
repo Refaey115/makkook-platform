@@ -27,10 +27,16 @@ model RecruiterAllowlist {
 model Role {
   key       String   @id // 'admin', 'ai_engineer', ...
   label     String
-  active    Boolean  @default(true)
+  active    Boolean  @default(true) // shown on the candidate role picker
+  sortOrder Int      @default(0)
+  /// Per-group composite weights, e.g. { logic: 0.3, communication: 0.3, role_judgment: 0.4 }.
+  /// null = use config/scoring_weights.yaml for this role key.
+  weights   Json?
   createdAt DateTime @default(now())
 
-  candidates Candidate[]
+  candidates   Candidate[]
+  ownSections  QuestionSection[]
+  sectionLinks RoleSection[]
 }
 
 model Candidate {
@@ -49,23 +55,37 @@ model Candidate {
   sessions Session[]
   reports  Report[]
   notes    InterviewerNote[]
-  archived Boolean  @default(false)
 
-  @@index([roleKey])
+  // Summary of the latest attempt, kept in sync on start/submit/grade so the
+  // candidates list can filter and sort from this table alone.
+  status          String    @default("started") // 'started' | 'submitted'
+  submittedAt     DateTime?
+  latestComposite Int?
+  latestBand      String?
+
+  // Archive = hidden from lists, restorable (admin only).
+  archived   Boolean   @default(false)
+  archivedAt DateTime?
+  archivedBy String?
+
+  @@index([roleKey, createdAt])
+  @@index([archived, createdAt])
+  @@index([fullName(ops: raw("gin_trgm_ops"))], type: Gin, map: "Candidate_fullName_trgm_idx")
+  @@index([email(ops: raw("gin_trgm_ops"))], type: Gin, map: "Candidate_email_trgm_idx")
 }
 
 model Session {
-  id             String    @id @default(cuid())
+  id             String     @id @default(cuid())
   candidateId    String
-  candidate      Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  candidate      Candidate  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
   contentVersion String // hash of the assessment JSON at session start
-  status         String    @default("started") // 'started' | 'submitted' | 'abandoned'
-  startedAt      DateTime  @default(now())
+  status         String     @default("started") // 'started' | 'submitted' | 'abandoned'
+  startedAt      DateTime   @default(now())
   submittedAt    DateTime?
   // Server-authoritative: current section index + per-section server deadlines,
   // shuffle seed, and telemetry (tab switches, focus loss, paste, answer changes).
-  telemetry      Json      @default("{}")
-  currentSection Int       @default(0)
+  telemetry      Json       @default("{}")
+  currentSection Int        @default(0)
   responses      Response[]
 
   @@index([candidateId])
@@ -73,26 +93,31 @@ model Session {
 }
 
 model Response {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   sessionId      String
-  session        Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  session        Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   itemId         String
   sectionId      String
-  chosenOption   String
+  chosenOption   String // option id; "" for open-ended answers
   rawScore       Float // server-computed from the answer key (never trust client)
-  presentedAt    DateTime @default(now())
-  answeredAt     DateTime @default(now())
-  responseTimeMs Int      @default(0)
+  // Open-ended answers: free text, graded 0..max by a recruiter.
+  answerText     String?   @db.Text
+  manualScore    Float?
+  gradedBy       String?
+  gradedAt       DateTime?
+  presentedAt    DateTime  @default(now())
+  answeredAt     DateTime  @default(now())
+  responseTimeMs Int       @default(0)
 
   @@unique([sessionId, itemId])
   @@index([sessionId])
 }
 
 model Report {
-  id               String   @id @default(cuid())
+  id               String    @id @default(cuid())
   candidateId      String
   candidate        Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
-  sessionId        String   @unique
+  sessionId        String    @unique
   sectionScores    Json // { logic: 91, numerical: 52, ... }
   composite        Int
   compositeBand    String
@@ -100,7 +125,7 @@ model Report {
   developmentAreas Json // [{ section, score, text }]
   scoringVersion   String
   configVersion    String
-  generatedAt      DateTime @default(now())
+  generatedAt      DateTime  @default(now())
   pdfUrl           String?
 
   @@index([candidateId])
@@ -149,4 +174,78 @@ model LoginAttempt {
   count       Int       @default(0)
   lockedUntil DateTime?
   updatedAt   DateTime  @updatedAt
+}
+
+// ── Question bank (admin-editable) ───────────────────────────────────────────
+// A role's assessment = its enabled RoleSection links, in order, each with that
+// section's enabled questions. Shared sections (logic, communication, big_five)
+// have no owner and are linked by many roles.
+
+model QuestionSection {
+  id           String   @id @default(cuid())
+  key          String // section_id inside an assessment (unique per assessment)
+  ownerRoleKey String? // null = shared bank
+  ownerRole    Role?    @relation(fields: [ownerRoleKey], references: [key])
+  titleEn      String
+  titleAr      String
+  timeLimitSec Int
+  scored       Boolean  @default(true) // false = shown but not in the composite (Big Five)
+  weightGroup  String?
+  /// CPS metadata: { scenario_id, scenario_title, intro, competency, stage }
+  meta         Json?
+  updatedAt    DateTime @updatedAt
+  updatedBy    String?
+
+  questions Question[]
+  roleLinks RoleSection[]
+
+  @@index([ownerRoleKey])
+}
+
+model RoleSection {
+  roleKey          String
+  role             Role            @relation(fields: [roleKey], references: [key])
+  sectionId        String
+  section          QuestionSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sortOrder        Int             @default(0)
+  enabled          Boolean         @default(true)
+  /// Per-role overrides for shared sections.
+  timeLimitSec     Int?
+  excludedItemKeys String[]        @default([])
+
+  @@id([roleKey, sectionId])
+  @@index([sectionId])
+}
+
+model Question {
+  id           String          @id @default(cuid())
+  sectionId    String
+  section      QuestionSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  itemKey      String          @unique // item_id inside assessments
+  type         String // 'mcq' | 'likert' | 'parameterized_numeric' | 'open'
+  promptEn     String          @db.Text
+  promptAr     String          @db.Text
+  /// [{ id, text: {en, ar}, score, rationale?: {en, ar} }] — read/written as a set.
+  options      Json            @default("[]")
+  domain       String? // Big Five OCEAN tag
+  generator    Json? // parameterized_numeric spec
+  /// Open-ended: { en, ar } guidance for the grader.
+  gradingGuide Json?
+  maxScore     Int? // open-ended max (default 3)
+  sortOrder    Int             @default(0)
+  enabled      Boolean         @default(true)
+  updatedAt    DateTime        @updatedAt
+  updatedBy    String?
+
+  @@index([sectionId, sortOrder])
+}
+
+/// Frozen copy of an assessment as a candidate saw it, keyed by its content hash
+/// (Session.contentVersion). Reports rebuild from this, so later edits never
+/// change past results. One row per distinct version, not per session.
+model AssessmentSnapshot {
+  id        String   @id // contentVersion, e.g. "ct-1a2b3c4d"
+  roleKey   String
+  content   Json
+  createdAt DateTime @default(now())
 }

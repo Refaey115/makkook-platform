@@ -31,6 +31,8 @@ export interface ScoreInput {
   assessment: Assessment;
   responses: { itemId: string; rawScore: number }[];
   roleKey: string;
+  /** Role weights from the DB; falls back to scoring.roles[roleKey]. */
+  weights?: Record<string, number>;
   scoring: ScoringConfig;
   /** Interpretive sentence for (group, band) — from StrengthTemplate (§6). */
   template: (group: string, band: Band) => string;
@@ -53,7 +55,7 @@ export function scoreSession(input: ScoreInput): ScoredReport {
   const { assessment, responses, roleKey, scoring, template } = input;
   const earned = new Map(responses.map((r) => [r.itemId, r.rawScore]));
   const thresholds = scoring.bands;
-  const weights = scoring.roles[roleKey]?.weights ?? {};
+  const weights = input.weights ?? scoring.roles[roleKey]?.weights ?? {};
 
   // Aggregate earned/max per weight group over scored sections only.
   const groups = new Map<string, { got: number; max: number }>();

@@ -15,6 +15,7 @@ import path from "node:path";
  *  - mcq         — options carry graded scores (0/1 or 0–3 partial credit)
  *  - likert      — 1–5 agreement options (Big Five work-style items, OCEAN-tagged)
  *  - parameterized_numeric — generated fresh per candidate from `generator`
+ *  - open        — free-text answer, graded 0..max_score by a recruiter
  */
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "assessments");
@@ -45,12 +46,15 @@ export interface GeneratorSpec {
 
 export interface ContentItem {
   item_id: string;
-  type: "mcq" | "likert" | "parameterized_numeric";
+  type: "mcq" | "likert" | "parameterized_numeric" | "open";
   prompt: LText;
-  options: ContentOption[];
+  options: ContentOption[]; // [] for open-ended
   /** OCEAN tag for likert items: O | C | E | A | N */
   domain?: string;
   generator?: GeneratorSpec;
+  /** Open-ended: top grade (default 3) and grader guidance (interviewer-only). */
+  max_score?: number;
+  grading_guide?: LText;
 }
 
 export interface ContentSection {
@@ -139,6 +143,7 @@ export function publicSection(section: ContentSection): PublicSection {
 
 /** Max attainable score for an item (top option). */
 export function itemMaxScore(item: ContentItem): number {
+  if (item.type === "open") return item.max_score ?? 3;
   return Math.max(0, ...item.options.map((o) => o.score));
 }
 

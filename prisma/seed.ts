@@ -4,6 +4,7 @@
 
 import { PrismaClient } from "@prisma/client";
 import { loadRolesSeed } from "../src/lib/config";
+import { importContent } from "./import-content";
 
 const prisma = new PrismaClient();
 
@@ -42,14 +43,9 @@ async function main() {
     });
   }
 
-  // Candidate roles.
-  for (const r of loadRolesSeed()) {
-    await prisma.role.upsert({
-      where: { key: r.key },
-      update: { label: r.label },
-      create: { key: r.key, label: r.label, active: true },
-    });
-  }
+  // Candidate roles (create missing only — admin renames/hiding are kept) +
+  // the question bank.
+  await importContent(prisma);
 
   // Strength / development templates (replaces any old-band rows).
   await prisma.strengthTemplate.deleteMany();

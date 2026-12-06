@@ -106,3 +106,17 @@ describe("composite normalisation", () => {
     expect(r.composite).toBe(100);
   });
 });
+
+describe("open-ended answers awaiting grading", () => {
+  it("leaves pending answers out of both points and maximum", () => {
+    // logic has 2 items; one answered right, the other pending → 1/1 = 100, not 50.
+    const r = scoreSession({
+      assessment: ASSESSMENT,
+      responses: [{ itemId: "logic_1", rawScore: 1 }, { itemId: "logic_2", rawScore: 0, pending: true }],
+      roleKey: "ai_engineer",
+      scoring: CONFIG,
+      template: tmpl,
+    });
+    expect(r.sectionScores.logic).toBe(100);
+  });
+});

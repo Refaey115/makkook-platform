@@ -83,10 +83,11 @@ export function SectionRunner({
       sessionId,
       sectionIndex,
       answers: section.items
-        .filter((it) => answers[it.item_id])
+        .filter((it) => answers[it.item_id]?.trim())
         .map((it) => ({
           itemId: it.item_id,
-          optionId: answers[it.item_id],
+          optionId: it.type === "open" ? "" : answers[it.item_id],
+          text: it.type === "open" ? answers[it.item_id] : undefined,
           responseTimeMs: Math.max(0, (answeredAt.current[it.item_id] ?? Date.now()) - shownAt.current),
         })),
       telemetry: { ...telemetry.current, language: lang },
@@ -142,11 +143,18 @@ export function SectionRunner({
     answeredAt.current[itemId] = Date.now();
   }
 
-  const allAnswered = section.items.every((it) => answers[it.item_id]);
+  /** Open-ended: free text (timed from the last keystroke). */
+  function write(itemId: string, text: string) {
+    setAnswers((a) => ({ ...a, [itemId]: text }));
+    answeredAt.current[itemId] = Date.now();
+  }
+
+  const isAnswered = (itemId: string) => !!answers[itemId]?.trim();
+  const allAnswered = section.items.every((it) => isAnswered(it.item_id));
   const pageCount = Math.max(1, Math.ceil(section.items.length / PAGE_SIZE));
   const pageStart = page * PAGE_SIZE;
   const pageItems = section.items.slice(pageStart, pageStart + PAGE_SIZE);
-  const pageAnswered = pageItems.every((it) => answers[it.item_id]);
+  const pageAnswered = pageItems.every((it) => isAnswered(it.item_id));
   const isLastPage = page >= pageCount - 1;
   const mm = remaining === null ? "--" : String(Math.floor(remaining / 60)).padStart(2, "0");
   const ss = remaining === null ? "--" : String(remaining % 60).padStart(2, "0");
@@ -211,6 +219,18 @@ export function SectionRunner({
               {section.items.length > 1 && <span style={{ color: "var(--muted)" }}>{pageStart + i + 1}. </span>}
               {t(it.prompt)}
             </p>
+            {it.type === "open" ? (
+              <textarea
+                value={answers[it.item_id] ?? ""}
+                onChange={(e) => write(it.item_id, e.target.value)}
+                maxLength={5000}
+                rows={6}
+                dir="auto"
+                placeholder={rtl ? "اكتب إجابتك هنا…" : "Type your answer here…"}
+                className="w-full select-text rounded-xl border px-4 py-3 text-sm"
+                style={{ borderColor: "var(--border)", background: "var(--bg)", color: "var(--fg)" }}
+              />
+            ) : (
             <div className="grid gap-2">
               {(order[it.item_id] ?? it.options).map((o) => {
                 const selected = answers[it.item_id] === o.id;
@@ -231,6 +251,7 @@ export function SectionRunner({
                 );
               })}
             </div>
+            )}
           </div>
         ))}
       </div>

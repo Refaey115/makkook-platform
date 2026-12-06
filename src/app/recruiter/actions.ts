@@ -5,6 +5,9 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getRecruiter } from "@/lib/auth";
 import { writeAudit } from "@/lib/audit";
+import { itemMaxScore } from "@/lib/content";
+import { getSessionAssessment } from "@/app/candidate/actions";
+import { finalizeReport } from "@/lib/finalize";
 
 const NoteZ = z.object({
   candidateId: z.string(),
@@ -92,4 +95,34 @@ export async function restoreCandidate(candidateId: string): Promise<void> {
   revalidatePath("/recruiter/candidates");
   revalidatePath(`/recruiter/candidates/${candidateId}`);
   revalidatePath("/recruiter/dashboard");
+}
+
+/** Grade an open-ended answer (0..max) and re-score the report. Any recruiter. */
+export async function gradeOpenAnswer(raw: { sessionId: string; itemId: string; score: number }): Promise<{ error: string } | void> {
+  const recruiter = await getRecruiter();
+  if (!recruiter) return { error: "Please sign in again." };
+  const session = await prisma.session.findUnique({ where: { id: raw.sessionId }, include: { candidate: true } });
+  if (!session || session.status !== "submitted") return { error: "This assessment isn't finished yet." };
+  const assessment = await getSessionAssessment(session);
+  const item = assessment.sections.flatMap((s) => s.items).find((i) => i.item_id === raw.itemId);
+  if (!item || item.type !== "open") return { error: "Not an open-ended question." };
+  const max = itemMaxScore(item);
+  if (!Number.isInteger(raw.score) || raw.score < 0 || raw.score > max) return { error: `Grade must be 0–${max}.` };
+  const response = await prisma.response.findUnique({ where: { sessionId_itemId: { sessionId: session.id, itemId: item.item_id } } });
+  if (!response?.answerText) return { error: "The candidate didn't answer this question." };
+
+  await prisma.response.update({
+    where: { id: response.id },
+    data: { manualScore: raw.score, rawScore: raw.score, gradedBy: recruiter.email, gradedAt: new Date() },
+  });
+  await finalizeReport(session.id);
+  await writeAudit({
+    actorEmail: recruiter.email,
+    action: "GRADE_OPEN_ANSWER",
+    target: `candidate:${session.candidateId}`,
+    before: { itemId: item.item_id, score: response.manualScore },
+    after: { itemId: item.item_id, score: raw.score },
+  });
+  revalidatePath(`/recruiter/candidates/${session.candidateId}`);
+  revalidatePath("/recruiter/candidates");
 }

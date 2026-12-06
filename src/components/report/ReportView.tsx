@@ -1,6 +1,7 @@
 import { BandChip } from "@/components/ui/primitives";
 import { BAND_COLOR, type Band } from "@/lib/scoring/bands";
 import { NotesForm } from "@/components/report/NotesForm";
+import { GradeControl } from "@/components/report/GradeControl";
 import type { LoadedReport, RadarAxis } from "@/lib/report";
 
 // Interviewer report (CPS spec §6.1): header → score cards → radar + flags →
@@ -99,6 +100,12 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
 
   return (
     <div className="space-y-6">
+      {data.pendingGrades > 0 && !printMode && (
+        <a href="#review" className="block rounded-2xl border-2 px-5 py-3 text-sm" style={{ borderColor: "#E0A800", background: "rgba(224,168,0,0.08)" }}>
+          <strong>{data.pendingGrades} written answer{data.pendingGrades === 1 ? "" : "s"} awaiting grading.</strong>{" "}
+          The score below leaves {data.pendingGrades === 1 ? "it" : "them"} out until graded — grade in the question review ↓
+        </a>
+      )}
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
@@ -245,7 +252,7 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
 
       {/* Stage-by-stage / item review — on-screen only, excluded from the PDF */}
       {!printMode && (
-      <details className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={data.cpsItems.length > 0}>
+      <details id="review" className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--card)" }} open={data.cpsItems.length > 0 || data.pendingGrades > 0}>
         <summary className="cursor-pointer text-lg font-semibold">
           Question-by-question review ({data.items.length})
         </summary>
@@ -257,17 +264,35 @@ export function ReportView({ data, printMode = false }: { data: LoadedReport; pr
                   {it.isCps ? `${it.scenario} · Stage ${it.stage} — ${it.competency}` : it.sectionTitle}
                 </span>
                 <span className="flex items-center gap-2">
+                  {it.isOpen && it.answerText && !it.graded ? (
+                    <span className="rounded px-2 py-0.5 text-xs font-bold" style={{ background: "rgba(224,168,0,0.2)" }}>Not graded</span>
+                  ) : (
                   <span className="rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: scoreColor(it.score, it.maxScore) }}>
                     {it.score}/{it.maxScore}
                   </span>
+                  )}
                   <span style={{ color: "var(--muted)" }}>{(it.timeMs / 1000).toFixed(1)}s / {it.limitSec}s</span>
                 </span>
               </div>
               <p className="mb-1" dir="auto">{it.prompt}</p>
+              {it.isOpen ? (
+                <>
+                  <p className="whitespace-pre-wrap rounded-lg border px-3 py-2" style={{ borderColor: "var(--border)" }} dir="auto">
+                    {it.answerText ?? <span style={{ color: "var(--muted)" }}>— no answer —</span>}
+                  </p>
+                  {it.gradingGuide && (
+                    <p className="mt-1 text-xs" style={{ color: "var(--muted)" }} dir="auto">Grading guide: {it.gradingGuide}</p>
+                  )}
+                  {it.answerText && (
+                    <GradeControl sessionId={data.sessionId} itemId={it.itemId} max={it.maxScore} current={it.graded ? it.score : null} />
+                  )}
+                </>
+              ) : (
               <p style={{ color: "var(--muted)" }} dir="auto">
                 Picked: <strong>{it.chosenText}</strong>
                 {it.bestText ? <> · Best: {it.bestText}</> : null}
               </p>
+              )}
               {it.rationale && (
                 <p className="mt-1 rounded-lg border px-3 py-1.5 text-xs" style={{ borderColor: "var(--border)", color: "var(--muted)" }} dir="auto">
                   {it.rationale}

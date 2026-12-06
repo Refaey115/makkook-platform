@@ -29,7 +29,8 @@ export interface ScoredReport {
 
 export interface ScoreInput {
   assessment: Assessment;
-  responses: { itemId: string; rawScore: number }[];
+  /** pending = open-ended answer not graded yet → left out of points and max. */
+  responses: { itemId: string; rawScore: number; pending?: boolean }[];
   roleKey: string;
   /** Role weights from the DB; falls back to scoring.roles[roleKey]. */
   weights?: Record<string, number>;
@@ -54,6 +55,7 @@ export function groupLabel(group: string, assessment?: Assessment): string {
 export function scoreSession(input: ScoreInput): ScoredReport {
   const { assessment, responses, roleKey, scoring, template } = input;
   const earned = new Map(responses.map((r) => [r.itemId, r.rawScore]));
+  const pending = new Set(responses.filter((r) => r.pending).map((r) => r.itemId));
   const thresholds = scoring.bands;
   const weights = input.weights ?? scoring.roles[roleKey]?.weights ?? {};
 
@@ -64,6 +66,7 @@ export function scoreSession(input: ScoreInput): ScoredReport {
     const key = section.weight_group ?? section.section_id;
     const g = groups.get(key) ?? { got: 0, max: 0 };
     for (const item of section.items) {
+      if (pending.has(item.item_id)) continue;
       g.got += earned.get(item.item_id) ?? 0;
       g.max += itemMaxScore(item);
     }

@@ -27,6 +27,11 @@ export interface ItemReview {
   timeMs: number;
   limitSec: number;
   isCps: boolean;
+  /** Open-ended: the candidate's text, grader guidance, and whether graded. */
+  isOpen?: boolean;
+  answerText?: string;
+  gradingGuide?: string;
+  graded?: boolean;
 }
 
 export interface IntegrityFlag {
@@ -80,6 +85,26 @@ export async function loadReport(candidateId: string) {
     for (const item of section.items) {
       if (section.scored === false) continue; // big_five handled separately
       const r = respByItem.get(item.item_id);
+      if (item.type === "open") {
+        items.push({
+          itemId: item.item_id,
+          sectionId: section.section_id,
+          sectionTitle: section.title.en,
+          prompt: item.prompt.en,
+          promptAr: item.prompt.ar,
+          chosenText: r?.answerText ?? "— no answer —",
+          score: r?.manualScore ?? 0,
+          maxScore: itemMaxScore(item),
+          timeMs: r?.responseTimeMs ?? stageTel.get(section.section_id)?.timeMs ?? 0,
+          limitSec: section.time_limit_seconds,
+          isCps: false,
+          isOpen: true,
+          answerText: r?.answerText ?? undefined,
+          gradingGuide: item.grading_guide?.en,
+          graded: r?.manualScore != null,
+        });
+        continue;
+      }
       const chosen = item.options.find((o) => o.id === r?.chosenOption);
       const best = item.options.reduce((a, b) => (b.score > a.score ? b : a), item.options[0]);
       items.push({
@@ -261,6 +286,9 @@ export async function loadReport(candidateId: string) {
     timeline,
     language: tel.language ?? "en",
     submittedAt: session.submittedAt ?? null,
+    sessionId: session.id,
+    /** Open answers written but not graded yet (left out of the score). */
+    pendingGrades: items.filter((i) => i.isOpen && i.answerText && !i.graded).length,
   };
 }
 

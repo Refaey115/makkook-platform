@@ -10,9 +10,8 @@ import {
   type Assessment,
   type GeneratedMap,
 } from "@/lib/content";
-import { loadScoringConfig, weightsVersion } from "@/lib/config";
 import { loadRoleAssessment, loadSnapshot, saveSnapshot } from "@/lib/assessments";
-import { scoreSession } from "@/lib/scoring/score";
+import { finalizeReport } from "@/lib/finalize";
 
 // The candidate flow is server-authoritative (§4.4, §9): scoring, section
 // deadlines, generated values, and ordering all live here; the client is never
@@ -137,7 +136,12 @@ const SubmitZ = z.object({
   sessionId: z.string(),
   sectionIndex: z.number().int().nonnegative(),
   answers: z.array(
-    z.object({ itemId: z.string(), optionId: z.string(), responseTimeMs: z.number().int().nonnegative() }),
+    z.object({
+      itemId: z.string(),
+      optionId: z.string(),
+      text: z.string().max(5000).optional(), // open-ended answers
+      responseTimeMs: z.number().int().nonnegative(),
+    }),
   ),
   telemetry: z.object({
     tab_switch_count: z.number().int().nonnegative(),
@@ -181,15 +185,20 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
   for (const a of input.answers) {
     const item = section.items.find((i) => i.item_id === a.itemId);
     if (!item) continue;
-    const rawScore = late ? 0 : scoreForChoice(item, a.optionId);
+    // Open-ended: store the text; it scores 0 until a recruiter grades it.
+    const isOpen = item.type === "open";
+    const answerText = isOpen ? (a.text ?? "").trim() || null : null;
+    const chosenOption = isOpen ? "" : a.optionId;
+    const rawScore = late || isOpen ? 0 : scoreForChoice(item, a.optionId);
     await prisma.response.upsert({
       where: { sessionId_itemId: { sessionId: session.id, itemId: a.itemId } },
-      update: { chosenOption: a.optionId, rawScore, responseTimeMs: clamp(a.responseTimeMs, maxMs) },
+      update: { chosenOption, answerText, rawScore, responseTimeMs: clamp(a.responseTimeMs, maxMs) },
       create: {
         sessionId: session.id,
         itemId: a.itemId,
         sectionId: section.section_id,
-        chosenOption: a.optionId,
+        chosenOption,
+        answerText,
         rawScore,
         responseTimeMs: clamp(a.responseTimeMs, maxMs),
       },
@@ -236,53 +245,4 @@ export async function submitSection(raw: z.infer<typeof SubmitZ>): Promise<{ don
   });
   await finalizeReport(session.id);
   return { done: true };
-}
-
-/** Score the completed session and write (or re-write, e.g. after grading an
- *  open answer) the Report (§5, §6); keeps the candidate summary in sync. */
-export async function finalizeReport(sessionId: string): Promise<void> {
-  const session = await prisma.session.findUnique({
-    where: { id: sessionId },
-    include: { candidate: true, responses: true },
-  });
-  if (!session) return;
-  const assessment = await getSessionAssessment(session);
-  const { config, configVersion } = loadScoringConfig();
-  const role = await prisma.role.findUnique({ where: { key: session.candidate.roleKey } });
-  const weights = (role?.weights as Record<string, number> | null) ?? undefined;
-  const templates = await prisma.strengthTemplate.findMany();
-  const tmap = new Map(templates.map((t) => [`${t.section}|${t.band}`, t.text]));
-
-  const scored = scoreSession({
-    assessment,
-    responses: session.responses.map((r) => ({ itemId: r.itemId, rawScore: r.rawScore })),
-    roleKey: session.candidate.roleKey,
-    weights,
-    scoring: config,
-    template: (group, band) => tmap.get(`${group}|${band}`) ?? "",
-  });
-
-  const data = {
-    sectionScores: scored.sectionScores,
-    composite: scored.composite,
-    compositeBand: scored.compositeBand,
-    strengths: scored.strengths as object,
-    developmentAreas: scored.developmentAreas as object,
-    scoringVersion: scored.scoringVersion,
-    configVersion: weights ? weightsVersion(config.bands, weights) : configVersion,
-  };
-  await prisma.report.upsert({
-    where: { sessionId },
-    update: data,
-    create: { candidateId: session.candidateId, sessionId, ...data },
-  });
-  await prisma.candidate.update({
-    where: { id: session.candidateId },
-    data: {
-      status: "submitted",
-      submittedAt: session.submittedAt,
-      latestComposite: scored.composite,
-      latestBand: scored.compositeBand,
-    },
-  });
 }
